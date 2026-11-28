@@ -1,5 +1,5 @@
 /**
- * V50 — product identity uniqueness ledger (compound advertiserId|productId).
+ * V50 — product identity uniqueness ledger (compound advertiserId|productId, plus a non-empty productVariant).
  * Distinguishes in-run UNIQUE from catalog UNIQUE; never treats "rows processed" as UNIQUE.
  */
 import { compoundIdentity } from "./iu-cj-affiliate-phase3z-durable-price-history-v50.mjs";
@@ -110,7 +110,7 @@ export function buildProductIdentityLedger(opts = {}) {
     runId,
     sha: opts.sha || null,
     note:
-      "UNIQUE = distinct compoundIdentity in this fetch window. A non-empty product variant is part of the key. Same productId across partners is NOT a collision. UNIQUE ≠ fetchedRows unless zero duplicates.",
+      "UNIQUE = distinct compoundIdentity(advertiserId|productId|variant when present) in this fetch window. Same productId across partners is NOT a collision. UNIQUE ≠ fetchedRows unless zero duplicates.",
     accounting: {
       fetchedRowsWithIdentity: fetchedCount,
       uniqueIdentitiesInRun: uniqueInRun,
