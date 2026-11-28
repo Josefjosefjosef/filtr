@@ -128,6 +128,19 @@ assert(keptProd.utf8Normalize?.titleRepaired === true, "LKG carry utf8Normalize 
 assert(isPublicOfferEligible(keptProd) === true, "pending-reverify still public-eligible");
 assert(keptProd.freshnessStatus === "LAST_KNOWN_PENDING_REVERIFY", "pending freshness");
 assert(keptProd.sourceFreshLabelForbidden === true, "no CURRENT label");
+assert(keptProd.freshnessStatus !== "SOURCE_VERIFIED", "pending carry is not source verified");
+assert(Date.parse(keptProd.nextCheckAt) > Date.now(), "missing next check is scheduled");
+const datedPrev = JSON.parse(JSON.stringify(prev));
+datedPrev.sections[0].products[0].nextCheckAt = "2026-11-28T19:49:15.932Z";
+const datedMerged = mergeLkgPublishedProducts(nextShrunk, datedPrev, {
+  incompleteAdvertisers: new Set(["1"]),
+  fetchedAdvertisers: new Set(["1"]),
+  nowIso: "2026-11-28T16:49:15.932Z",
+});
+const datedProd = datedMerged.doc.sections[0].products.find((p) => p.productId === "keep-missing");
+assert(datedProd.nextCheckAt === "2026-11-28T19:49:15.932Z", "existing next check is kept");
+assert(datedProd.freshnessStatus === "LAST_KNOWN_PENDING_REVERIFY", "dated carry stays pending");
+assert(datedProd.sourceFreshLabelForbidden === true, "dated carry forbids current label");
 assert(collectPublicEligibleProductMap(merged.doc).size === 3, "public map size 3");
 
 // Incomplete-window + age exceeded → keep PUBLIC_ELIGIBLE (forbid CURRENT), do not HOLD.
@@ -172,6 +185,8 @@ assert(
   "chronic incomplete → gradual HOLD"
 );
 assert(chronicMerged.heldPublic === 1, "chronic hold counted");
+assert(chronicProd.publicationReady === false, "chronic hold is not publication ready");
+assert(chronicProd.publicOffer === false, "chronic hold is not a public offer");
 assert(chronicProd.freshnessReason === "LKG_NOT_YET_SEEN_MAX_AGE_GRADUAL_HOLD", "chronic hold reason");
 
 // Complete feed (not incomplete) + age exceeded → do not silent-carry as public LKG
@@ -485,6 +500,8 @@ const holdMerged = mergeLkgPublishedProducts(holdNext, holdCollisionPrev, {
 });
 const holdProd = holdMerged.doc.sections[0].products.find((p) => p.productId === "keep-missing");
 assert(holdProd.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD, "collision → HOLD");
+assert(holdProd.publicationReady === false, "collision hold is not publication ready");
+assert(staleProd.publicationReady === true, "pending reverify stays publication ready");
 const released = releaseLkgHoldsAgainstSource(
   holdMerged.doc,
   new Set([compoundProductKey("1", "keep-missing")]),
