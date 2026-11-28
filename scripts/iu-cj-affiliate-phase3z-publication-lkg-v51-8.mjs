@@ -473,6 +473,9 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
   }
 
   const prevMap = collectUniqueProductMap(prevDoc);
+  const carryNowIso = opts.nowIso || new Date().toISOString();
+  const carryNowMs = Date.parse(carryNowIso);
+  const carryRetryMs = 3 * 60 * 60 * 1000;
   let heldPublic = 0;
   let publicEligibleCarried = 0;
   for (const row of delta.removed) {
@@ -534,6 +537,12 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
     const holdPublic = forceHold;
     const ageExceeded = row.ageExceeded === true || (Number(row.ageHours) >= 72);
     const recoveryMode = opts.recoveryMode === true;
+    const priorNextMs = Date.parse(prev.product?.nextCheckAt || "");
+    const nextCheckAt = Number.isFinite(priorNextMs)
+      ? prev.product.nextCheckAt
+      : Number.isFinite(carryNowMs)
+        ? new Date(carryNowMs + carryRetryMs).toISOString()
+        : null;
     // LKG carry must re-apply UTF-8 normalize: prior public titles may still hold
     // CP852 mojibake and toPublicProductCard is not re-run on carried rows.
     const titleN = normalizeCjProductText(prev.product?.title ?? prev.product?.name ?? null);
@@ -590,6 +599,7 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
             : "LKG_CARRIED_PUBLICATION_ELIGIBLE",
       publicationClass: pubClass,
       sourceFreshLabelForbidden: true,
+      nextCheckAt,
     };
     const sectionKeys =
       prev.sectionKeys && prev.sectionKeys.size
