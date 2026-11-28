@@ -1161,6 +1161,18 @@ export function applyPublishedRefreshToDoc(doc, refreshedByKey, nowIso, coverage
 /**
  * Build offers-public document from staging links (+ optional product cards).
  */
+export function crossCategoryPlacementKey(item) {
+  const offerId = String(item?.offerId || "").trim();
+  const productId = String(item?.productId || "").trim();
+  const id = offerId || productId;
+  if (!id) return "";
+  const advertiserId = String(item?.advertiserId || "").trim();
+  const variant = String(item?.productVariant || "").trim();
+  const base = advertiserId ? advertiserId + "|" + id : id;
+  if (offerId || !variant) return base;
+  return base + "|" + variant;
+}
+
 export function buildOffersPublicFromStaging(opts = {}) {
   const staging = opts.staging || { advertisers: [], links: [], apiOutage: true };
   const sectionByAdv = opts.sectionByAdv || {};
@@ -1302,7 +1314,7 @@ export function buildOffersPublicFromStaging(opts = {}) {
     delete sec.seenOfferIds;
     delete sec.seenProductKeys;
     for (const item of [...sec.coupons, ...sec.actions, ...sec.products]) {
-      const oid = item.offerId || item.productId;
+      const oid = crossCategoryPlacementKey(item);
       if (!oid) continue;
       if (!offerIdSections.has(oid)) offerIdSections.set(oid, new Set());
       offerIdSections.get(oid).add(sec.sectionKey);
@@ -2916,15 +2928,15 @@ export async function runOffersLiveSync(opts = {}) {
     // identities are NOT_YET_SEEN (carry) instead of SOURCE_STALE (drop).
     const sourceVerifiedKeys = new Set(productMeta?.sourceVerifiedIdentityKeys || []);
     for (const sp of sourceProducts || []) {
-      const k = compoundProductKey(sp.advertiserId, sp.productId);
+      const k = compoundProductKey(sp.advertiserId, sp.productId, sp.productVariant);
       if (k !== "|") sourceVerifiedKeys.add(k);
     }
     for (const p of products || []) {
-      const k = compoundProductKey(p.advertiserId, p.productId);
+      const k = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (k !== "|") sourceVerifiedKeys.add(k);
     }
     for (const r of productMeta?.fetchedIdentityRows || []) {
-      const k = compoundProductKey(r.advertiserId, r.productId);
+      const k = compoundProductKey(r.advertiserId, r.productId, r.productVariant);
       if (k !== "|") sourceVerifiedKeys.add(k);
     }
     const classifyOpts = {
