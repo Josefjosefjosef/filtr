@@ -214,6 +214,10 @@ async function main() {
     const page = await context.newPage();
     const consoleErrors = [];
     const pageErrors = [];
+    const notFoundUrls = [];
+    page.on("response", (res) => {
+      if (res.status() === 404) notFoundUrls.push(res.url());
+    });
     page.on("console", (m) => {
       if (m.type() !== "error") return;
       const t = String(m.text() || "");
@@ -276,7 +280,8 @@ async function main() {
         pending.push("csp_script_hash_mismatch_pending_deploy");
         report.cspHashMismatchConsole = consoleErrors.slice(0, 3);
       } else {
-        ok("console_errors_zero", consoleErrors.length === 0, consoleErrors.slice(0, 5).join(" | "));
+        const notFoundDetail = notFoundUrls.length ? " urls=" + notFoundUrls.slice(0, 5).join(" ") : "";
+        ok("console_errors_zero", consoleErrors.length === 0, consoleErrors.slice(0, 5).join(" | ") + notFoundDetail);
       }
       ok("page_errors_zero", pageErrors.length === 0, pageErrors.slice(0, 5).join(" | "));
     }
