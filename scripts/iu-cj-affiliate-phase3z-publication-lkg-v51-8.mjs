@@ -49,7 +49,7 @@ export function compoundProductKey(advertiserId, productId) {
 }
 
 export function isPublicOfferEligible(product) {
-  if (!product || product.publicationReady === false) return false;
+  if (!product || product.publicationReady !== true) return false;
   if (product.publicOffer === false) return false;
   if (product.hideAsCurrent === true) return false;
   if (product.lkgPublicHold === true) return false;
