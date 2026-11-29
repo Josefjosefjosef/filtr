@@ -629,9 +629,22 @@ export function applyMissingRefreshAttemptsToDoc(doc, attemptResult, nowIso) {
   };
 }
 
+function pendingReverifyWithoutNextCheck(product) {
+  if (product?.lkgCarried !== true) return false;
+  const freshness = product.freshnessStatus;
+  if (
+    freshness !== "LAST_KNOWN_PENDING_REVERIFY" &&
+    freshness !== "LAST_KNOWN_STALE_PENDING_REVERIFY"
+  ) {
+    return false;
+  }
+  return !Number.isFinite(Date.parse(product.nextCheckAt || ""));
+}
+
 /**
  * Products stamped as a missing-refresh success without a queue row are not
- * source proof. Put them back on the retry queue, spread across 72 hours,
+ * source proof. Carried products with no queue row and no next check are
+ * the same hole. Put both back on the retry queue, spread across 72 hours,
  * and do not rewrite lastSuccessfulRefreshAt.
  */
 export function restoreUnqueuedRefreshStamps(doc, queue, nowIso) {
@@ -640,32 +653,40 @@ export function restoreUnqueuedRefreshStamps(doc, queue, nowIso) {
   const baseMs = Date.parse(stamp);
   let restored = 0;
   const seen = new Set();
+  function enqueue(product, holdReason, restoredFrom) {
+    const key = missingRefreshIdentityKey(product);
+    if (!key || seen.has(key) || next.items[key]) return;
+    seen.add(key);
+    const slot = refreshStampSlot(key, 72);
+    next.items[key] = {
+      key,
+      advertiserId: String(product.advertiserId || ""),
+      productId: String(product.productId || ""),
+      productVariant: String(product.productVariant || "").trim() || null,
+      status: ATTEMPT_STATUS.RETRY_SCHEDULED,
+      queueClass: "ACTIVE_RETRY",
+      identityScope: "advertiserId|productId|productVariant",
+      attemptCount: 0,
+      lastAttemptAt: product.lastRefreshAttemptAt || null,
+      nextAttemptAt: new Date(baseMs + (3 + slot) * 3600000).toISOString(),
+      closed: false,
+      closedReason: null,
+      holdReason,
+      restoredFrom,
+      lastVerifiedAt: product.lastVerifiedAt || null,
+      lastSuccessfulRefreshAt: product.lastSuccessfulRefreshAt || null,
+    };
+    restored += 1;
+  }
   for (const sec of doc?.sections || []) {
     for (const p of sec.products || []) {
-      if (p?.refreshReason !== "missing_refresh_attempt_v51_8") continue;
-      const key = missingRefreshIdentityKey(p);
-      if (!key || seen.has(key) || next.items[key]) continue;
-      seen.add(key);
-      const slot = refreshStampSlot(key, 72);
-      next.items[key] = {
-        key,
-        advertiserId: String(p.advertiserId || ""),
-        productId: String(p.productId || ""),
-        productVariant: String(p.productVariant || "").trim() || null,
-        status: ATTEMPT_STATUS.RETRY_SCHEDULED,
-        queueClass: "ACTIVE_RETRY",
-        identityScope: "advertiserId|productId|productVariant",
-        attemptCount: 0,
-        lastAttemptAt: p.lastRefreshAttemptAt || null,
-        nextAttemptAt: new Date(baseMs + (3 + slot) * 3600000).toISOString(),
-        closed: false,
-        closedReason: null,
-        holdReason: "UNQUEUED_REFRESH_STAMP",
-        restoredFrom: "missing_refresh_attempt_v51_8_without_queue_row",
-        lastVerifiedAt: p.lastVerifiedAt || null,
-        lastSuccessfulRefreshAt: p.lastSuccessfulRefreshAt || null,
-      };
-      restored += 1;
+      if (p?.refreshReason === "missing_refresh_attempt_v51_8") {
+        enqueue(p, "UNQUEUED_REFRESH_STAMP", "missing_refresh_attempt_v51_8_without_queue_row");
+        continue;
+      }
+      if (pendingReverifyWithoutNextCheck(p)) {
+        enqueue(p, "UNQUEUED_LKG_PENDING", "lkg_pending_reverify_without_queue_or_next_check");
+      }
     }
   }
   next.updatedAt = stamp;

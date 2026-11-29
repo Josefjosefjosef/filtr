@@ -401,6 +401,57 @@ const resumed = restoreUnqueuedRefreshStamps(crashed, healed.queue, "2026-11-28T
 expectCase("18-resume-does-not-duplicate", healed.queue.items["5234320|353"].nextAttemptAt, resumed.queue.items["5234320|353"].nextAttemptAt);
 expectCase("19-lkg-carry-kept", true, untouched.lkgCarried === true && untouched.lastSuccessfulRefreshAt === staleIso);
 expectCase("20-stale-not-source-verified", true, untouched.freshnessStatus !== "SOURCE_VERIFIED" && cleared.refreshResult === "SUCCESSFULLY_REFRESHED");
+const pendingDoc = {
+  sections: [{
+    products: [
+      {
+        advertiserId: "7793108",
+        productId: "165567",
+        lkgCarried: true,
+        freshnessStatus: "LAST_KNOWN_PENDING_REVERIFY",
+        refreshReason: "lkg_carry_not_yet_seen_keep_public_pending_reverify",
+        lastSuccessfulRefreshAt: "2026-11-20T00:00:00.000Z",
+        sourceFreshLabelForbidden: true,
+      },
+      {
+        advertiserId: "7793108",
+        productId: "165568",
+        productVariant: "blue",
+        lkgCarried: true,
+        freshnessStatus: "LAST_KNOWN_STALE_PENDING_REVERIFY",
+        lastSuccessfulRefreshAt: "2026-11-20T00:00:00.000Z",
+      },
+      {
+        advertiserId: "7793108",
+        productId: "165568",
+        productVariant: "red",
+        lkgCarried: true,
+        freshnessStatus: "LAST_KNOWN_STALE_PENDING_REVERIFY",
+        lastSuccessfulRefreshAt: "2026-11-20T00:00:00.000Z",
+      },
+      {
+        advertiserId: "7793108",
+        productId: "has-next",
+        lkgCarried: true,
+        freshnessStatus: "LAST_KNOWN_PENDING_REVERIFY",
+        nextCheckAt: "2026-11-29T00:00:00.000Z",
+        lastSuccessfulRefreshAt: "2026-11-20T00:00:00.000Z",
+      },
+    ],
+  }],
+};
+const pendingHealed = restoreUnqueuedRefreshStamps(pendingDoc, emptyRetryQueue("2026-11-28T20:00:00.000Z"), "2026-11-28T20:00:00.000Z");
+expectCase("21-pending-lkg-without-queue", 3, pendingHealed.restored);
+expectCase("22-scheduled-next-check-stays-out", true, pendingHealed.queue.items["7793108|has-next"] == null);
+const pendingResumed = restoreUnqueuedRefreshStamps(pendingDoc, pendingHealed.queue, "2026-11-28T21:00:00.000Z");
+expectCase("23-pending-resume-does-not-move", pendingHealed.queue.items["7793108|165567"].nextAttemptAt, pendingResumed.queue.items["7793108|165567"].nextAttemptAt);
+expectCase(
+  "24-pending-variants-stay-distinct",
+  true,
+  Boolean(pendingHealed.queue.items["7793108|165568|blue"]) && Boolean(pendingHealed.queue.items["7793108|165568|red"])
+);
+expectCase("25-pending-does-not-rewrite-success", "2026-11-20T00:00:00.000Z", pendingDoc.sections[0].products[0].lastSuccessfulRefreshAt);
+expectCase("26-pending-not-source-verified", true, pendingDoc.sections[0].products[0].freshnessStatus === "LAST_KNOWN_PENDING_REVERIFY");
 assert(crashed.sections[0].products[0].lastSuccessfulRefreshAt === "2026-11-20T00:00:00.000Z", "restore does not rewrite last success");
 assert(endedApplied.doc.sections[0].products[0].lastSuccessfulRefreshAt === "2026-11-01T00:00:00.000Z", "ended partnership does not rewrite last success");
 assert(variantApplied.doc.sections[0].products[1].lkgCarried === true, "variant sibling stays carried");
