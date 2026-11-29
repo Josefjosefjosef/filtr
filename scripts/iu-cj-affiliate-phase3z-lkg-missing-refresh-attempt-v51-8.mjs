@@ -31,6 +31,16 @@ export const RETRY_QUEUE_SCHEMA = "iu-cj-affiliate-phase3z-lkg-refresh-retry-que
 export const RETRY_QUEUE_FILENAME = "iu-affiliate-cj-lkg-refresh-retry-queue-v51-8.json";
 const DEFAULT_RETRY_HOURS = 3;
 const MAX_RETRY_ATTEMPTS = 12;
+export const LONG_TERM_RECHECK_MS = 7 * 24 * 60 * 60 * 1000;
+
+export function missingRefreshIdentityKey(row) {
+  const advertiserId = String(row?.advertiserId || "").trim();
+  const productId = String(row?.productId || "").trim();
+  if (!advertiserId || !productId) return "";
+  const variant = String(row?.productVariant || "").trim();
+  const base = advertiserId + "|" + productId;
+  return variant ? base + "|" + variant : base;
+}
 
 /**
  * Map V38 probe row → attempt status (honest, no PASS renaming).
@@ -43,12 +53,17 @@ export function classifyAttemptStatus(probe, opts = {}) {
   }
   if (p.recovered === true) return ATTEMPT_STATUS.REFRESHED;
   const api = String(p.apiResult || "");
+  if (/(429|rate[_ -]?limit|too many requests)/i.test(api)) return ATTEMPT_STATUS.RETRY_SCHEDULED;
+  if (/(timeout|timed out|\baborted\b)/i.test(api)) return ATTEMPT_STATUS.TECHNICAL_FAILURE;
   if (api === "skipped_no_credentials_or_empty") return ATTEMPT_STATUS.RETRY_SCHEDULED;
   if (api === "scoped_error" || /error/i.test(api)) return ATTEMPT_STATUS.TECHNICAL_FAILURE;
   if (p.identityRepair || api.includes("collision") || api.includes("different_advertiser")) {
     return ATTEMPT_STATUS.INVALID_DATA;
   }
   if (opts.emptyApiPartner === true) return ATTEMPT_STATUS.SOURCE_UNAVAILABLE;
+  if (opts.incompleteFeed === true || opts.surveyComplete === false) {
+    return ATTEMPT_STATUS.RETRY_SCHEDULED;
+  }
   if (
     api === "scoped_productIds_miss" ||
     api === "omitPartner_productIds_miss" ||
@@ -86,13 +101,14 @@ export function selectMissingRefreshTargets(docOrAudit, opts = {}) {
     const adv = String(row.advertiserId || "").trim();
     const pid = String(row.productId || "").trim();
     if (!adv || !pid) continue;
-    const key = `${adv}|${pid}`;
-    if (seen.has(key)) continue;
+    const key = missingRefreshIdentityKey(row);
+    if (!key || seen.has(key)) continue;
     seen.add(key);
     keys.push({
       key,
       advertiserId: adv,
       productId: pid,
+      productVariant: String(row.productVariant || "").trim() || null,
       title: row.title || null,
       partnershipStatus: row.partnershipStatus || null,
       causeCode: row.causeCode,
@@ -121,14 +137,64 @@ export function emptyRetryQueue(nowIso = new Date().toISOString()) {
   };
 }
 
+export function migrateClosedRetryHistory(queue, nowIso = new Date().toISOString()) {
+  const nextAt = new Date(Date.parse(nowIso) + LONG_TERM_RECHECK_MS).toISOString();
+  let exhaustedMigrated = 0;
+  let collisionMigrated = 0;
+  const items = queue.items || {};
+  for (const [key, item] of Object.entries(items)) {
+    if (!item || !item.advertiserId || !item.productId) continue;
+    if (item.confirmedAbsent === true || item.queueClass === "SOURCE_NOT_FOUND_CONFIRMED") continue;
+    if (item.queueClass === "LONG_TERM_RECHECK" || item.queueClass === "IDENTITY_COLLISION_HOLD") continue;
+    const exhaustedClosed =
+      item.closed === true &&
+      item.status === ATTEMPT_STATUS.PRODUCT_NOT_FOUND &&
+      Number(item.attemptCount || 0) >= MAX_RETRY_ATTEMPTS;
+    if (exhaustedClosed) {
+      items[key] = {
+        ...item,
+        key,
+        status: ATTEMPT_STATUS.RETRY_SCHEDULED,
+        queueClass: "LONG_TERM_RECHECK",
+        identityScope: "advertiserId|productId",
+        closed: false,
+        closedReason: null,
+        holdReason: "RETRY_EXHAUSTED",
+        nextAttemptAt: nextAt,
+        migratedFrom: "MAX_RETRY_EXHAUSTED",
+      };
+      exhaustedMigrated += 1;
+      continue;
+    }
+    if (item.status === ATTEMPT_STATUS.INVALID_DATA && item.closed === true) {
+      items[key] = {
+        ...item,
+        key,
+        status: ATTEMPT_STATUS.INVALID_DATA,
+        queueClass: "IDENTITY_COLLISION_HOLD",
+        identityScope: "advertiserId|productId",
+        closed: false,
+        closedReason: null,
+        holdReason: "IDENTITY_COLLISION_HOLD",
+        nextAttemptAt: nextAt,
+        migratedFrom: "IDENTITY_COLLISION",
+      };
+      collisionMigrated += 1;
+    }
+  }
+  queue.migration = { exhaustedMigrated, collisionMigrated, at: nowIso };
+  return queue;
+}
+
 export function loadRetryQueue(raw) {
   if (!raw || typeof raw !== "object") return emptyRetryQueue();
-  return {
+  const queue = {
     ...emptyRetryQueue(raw.updatedAt || undefined),
     ...raw,
     schema: RETRY_QUEUE_SCHEMA,
     items: raw.items && typeof raw.items === "object" ? raw.items : {},
   };
+  return migrateClosedRetryHistory(queue, raw.updatedAt || new Date().toISOString());
 }
 
 export function readRetryQueueFile(absPath) {
@@ -147,7 +213,7 @@ export function mergeTargetsWithRetryQueue(selectedTargets, queue, opts = {}) {
   const nowMs = opts.nowMs != null ? Number(opts.nowMs) : Date.now();
   const byKey = new Map();
   for (const t of selectedTargets || []) {
-    const key = t.key || `${t.advertiserId}|${t.productId}`;
+    const key = t.key || missingRefreshIdentityKey(t);
     byKey.set(key, { ...t, key, fromQueue: false });
   }
   let dueFromQueue = 0;
@@ -159,7 +225,8 @@ export function mergeTargetsWithRetryQueue(selectedTargets, queue, opts = {}) {
     // INVALID_DATA stays tracked but is not auto-retried unless forceRetryInvalid.
     if (
       item.status === ATTEMPT_STATUS.INVALID_DATA &&
-      opts.forceRetryInvalid !== true
+      opts.forceRetryInvalid !== true &&
+      item.queueClass !== "IDENTITY_COLLISION_HOLD"
     ) {
       continue;
     }
@@ -167,7 +234,8 @@ export function mergeTargetsWithRetryQueue(selectedTargets, queue, opts = {}) {
     const due =
       item.status === ATTEMPT_STATUS.RETRY_SCHEDULED ||
       item.status === ATTEMPT_STATUS.TECHNICAL_FAILURE ||
-      item.status === ATTEMPT_STATUS.PRODUCT_NOT_FOUND;
+      item.status === ATTEMPT_STATUS.PRODUCT_NOT_FOUND ||
+      (item.status === ATTEMPT_STATUS.INVALID_DATA && item.queueClass === "IDENTITY_COLLISION_HOLD");
     if (!due) continue;
     if (Number.isFinite(nextMs) && nextMs > nowMs) {
       // Honor backoff: never re-attempt via selectedOnly MISSING_REFRESH while not due.
@@ -224,7 +292,7 @@ export function updateRetryQueueFromAttempts(priorQueue, attempts, opts = {}) {
   let scheduled = 0;
   let invalidHeld = 0;
   for (const a of attempts || []) {
-    const key = a.key || `${a.advertiserId}|${a.productId}`;
+    const key = a.key || missingRefreshIdentityKey(a);
     const prev = next.items[key] || {};
     const attemptCount = Number(prev.attemptCount || 0) + 1;
     if (a.status === ATTEMPT_STATUS.REFRESHED) {
@@ -233,6 +301,7 @@ export function updateRetryQueueFromAttempts(priorQueue, attempts, opts = {}) {
         key,
         advertiserId: a.advertiserId,
         productId: a.productId,
+        productVariant: a.productVariant || prev.productVariant || null,
         status: ATTEMPT_STATUS.REFRESHED,
         attemptCount,
         lastAttemptAt: a.attemptedAt || nowIso,
@@ -250,14 +319,18 @@ export function updateRetryQueueFromAttempts(priorQueue, attempts, opts = {}) {
         key,
         advertiserId: a.advertiserId,
         productId: a.productId,
+        productVariant: a.productVariant || prev.productVariant || null,
         title: a.title || prev.title || null,
         feedId: a.feedId || prev.feedId || null,
         status: ATTEMPT_STATUS.INVALID_DATA,
+        queueClass: "IDENTITY_COLLISION_HOLD",
+        identityScope: "advertiserId|productId",
         attemptCount,
         lastAttemptAt: a.attemptedAt || nowIso,
-        nextAttemptAt: null,
-        closed: true,
-        closedReason: "IDENTITY_COLLISION_OR_INVALID_DATA",
+        nextAttemptAt: new Date(Date.parse(nowIso) + LONG_TERM_RECHECK_MS).toISOString(),
+        closed: false,
+        closedReason: null,
+        holdReason: "IDENTITY_COLLISION_HOLD",
         apiResult: a.apiResult || null,
         identityRepair: a.identityRepair || null,
         priorCauseCode: a.priorCauseCode || prev.priorCauseCode || null,
@@ -274,6 +347,7 @@ export function updateRetryQueueFromAttempts(priorQueue, attempts, opts = {}) {
         key,
         advertiserId: a.advertiserId,
         productId: a.productId,
+        productVariant: a.productVariant || prev.productVariant || null,
         status: a.status,
         attemptCount,
         lastAttemptAt: a.attemptedAt || nowIso,
@@ -286,26 +360,35 @@ export function updateRetryQueueFromAttempts(priorQueue, attempts, opts = {}) {
       continue;
     }
     const exhausted = attemptCount >= maxAttempts;
-    next.items[key] = {
-      ...prev,
-      key,
-      advertiserId: a.advertiserId,
-      productId: a.productId,
-      title: a.title || prev.title || null,
-      feedId: a.feedId || prev.feedId || null,
-      status: exhausted ? ATTEMPT_STATUS.PRODUCT_NOT_FOUND : ATTEMPT_STATUS.RETRY_SCHEDULED,
+    const confirmedAbsent = a.confirmedAbsent === true;
+      next.items[key] = {
+        ...prev,
+        key,
+        advertiserId: a.advertiserId,
+        productId: a.productId,
+        productVariant: a.productVariant || prev.productVariant || null,
+        title: a.title || prev.title || null,
+        feedId: a.feedId || prev.feedId || null,
+        status: confirmedAbsent ? ATTEMPT_STATUS.PRODUCT_NOT_FOUND : ATTEMPT_STATUS.RETRY_SCHEDULED,
+      queueClass: confirmedAbsent ? "SOURCE_NOT_FOUND_CONFIRMED" : exhausted ? "LONG_TERM_RECHECK" : "ACTIVE_RETRY",
+      identityScope: "advertiserId|productId",
       attemptCount,
       lastAttemptAt: a.attemptedAt || nowIso,
-      nextAttemptAt: exhausted ? null : nextAttemptAt,
-      closed: exhausted,
-      closedReason: exhausted ? "MAX_RETRY_EXHAUSTED" : null,
+      nextAttemptAt: confirmedAbsent
+        ? null
+        : exhausted
+          ? new Date(Date.parse(nowIso) + LONG_TERM_RECHECK_MS).toISOString()
+          : nextAttemptAt,
+      closed: confirmedAbsent,
+      closedReason: confirmedAbsent ? "SOURCE_NOT_FOUND_CONFIRMED" : null,
+      holdReason: confirmedAbsent ? "SOURCE_NOT_FOUND_CONFIRMED" : exhausted ? "RETRY_EXHAUSTED" : "RETRY_WAIT",
       apiResult: a.apiResult || null,
       evidence: a.evidence || null,
       priorCauseCode: a.priorCauseCode || prev.priorCauseCode || null,
       lastVerifiedAt: a.priorLastVerifiedAt || prev.lastVerifiedAt || null,
       dataAgeHours: a.priorDataAgeHours ?? prev.dataAgeHours ?? null,
     };
-    if (exhausted) closed += 1;
+    if (confirmedAbsent) closed += 1;
     else scheduled += 1;
   }
   next.counts = {
@@ -329,7 +412,7 @@ export function stampAttemptMetaOnDoc(doc, attempts, nowIso) {
   for (const sec of doc?.sections || []) {
     const products = [];
     for (const p of sec.products || []) {
-      const key = String(p.advertiserId || "") + "|" + String(p.productId || "");
+      const key = missingRefreshIdentityKey(p);
       const a = byKey.get(key);
       if (!a || a.status === ATTEMPT_STATUS.REFRESHED) {
         products.push(p);
@@ -380,8 +463,8 @@ export async function attemptMissingRefreshBatch(opts = {}) {
       : new Set(opts.incompleteAdvertiserIds || []);
   const titleByKey = opts.titleByKey instanceof Map ? opts.titleByKey : new Map();
   for (const t of targets) {
-    if (t.title && !titleByKey.has(t.key || `${t.advertiserId}|${t.productId}`)) {
-      titleByKey.set(t.key || `${t.advertiserId}|${t.productId}`, t.title);
+    if (t.title && !titleByKey.has(t.key || missingRefreshIdentityKey(t))) {
+      titleByKey.set(t.key || missingRefreshIdentityKey(t), t.title);
     }
   }
   const missKeys = targets.map((t) => ({
@@ -404,7 +487,7 @@ export async function attemptMissingRefreshBatch(opts = {}) {
   for (const s of Object.values(ATTEMPT_STATUS)) byStatus[s] = 0;
   const attempts = [];
   for (const t of targets) {
-    const key = t.key || `${t.advertiserId}|${t.productId}`;
+    const key = t.key || missingRefreshIdentityKey(t);
     const probe = re.probeByKey.get(key) || { recovered: false, apiResult: "no_probe_row" };
     const emptyApiPartner = emptyApiByAdvertiser.has(String(t.advertiserId));
     const incomplete = incompleteByAdvertiser.has(String(t.advertiserId));
@@ -426,6 +509,7 @@ export async function attemptMissingRefreshBatch(opts = {}) {
       key,
       advertiserId: t.advertiserId,
       productId: t.productId,
+      productVariant: t.productVariant || null,
       feedId: t.feedId || null,
       title: t.title || titleByKey.get(key) || null,
       priorCauseCode: t.causeCode || LKG_CAUSE.MISSING_REFRESH,
@@ -469,7 +553,25 @@ export async function attemptMissingRefreshBatch(opts = {}) {
  * Apply successful attempts onto an offers doc (clear LKG on REFRESHED).
  * Local apply — avoids circular import with offers-live-sync.
  */
+function refreshStampSlot(key, span) {
+  let hash = 0;
+  const text = String(key || "");
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 33 + text.charCodeAt(i)) >>> 0;
+  return hash % span;
+}
+
+/**
+ * A historical refreshedByKey entry is not a new successful verification.
+ * Only an attempt row from this run with status REFRESHED may update source clocks.
+ */
 export function applyMissingRefreshAttemptsToDoc(doc, attemptResult, nowIso) {
+  const attempts = Array.isArray(attemptResult?.ledger?.attempts) ? attemptResult.ledger.attempts : [];
+  const refreshedAttempts = new Map();
+  for (const attempt of attempts) {
+    if (!attempt || attempt.status !== ATTEMPT_STATUS.REFRESHED) continue;
+    const key = attempt.key || missingRefreshIdentityKey(attempt);
+    if (key) refreshedAttempts.set(key, attempt);
+  }
   const refreshedByKey =
     attemptResult?.refreshedByKey instanceof Map
       ? attemptResult.refreshedByKey
@@ -477,13 +579,13 @@ export function applyMissingRefreshAttemptsToDoc(doc, attemptResult, nowIso) {
   const stamp = nowIso || new Date().toISOString();
   let merged = 0;
   let unchanged = 0;
-  if (refreshedByKey.size === 0) {
+  if (refreshedAttempts.size === 0) {
     return {
       doc,
       stats: {
         merged: 0,
         unchanged: 0,
-        attempted: attemptResult?.ledger?.targetCount || 0,
+        attempted: attempts.length,
         refreshed: 0,
       },
     };
@@ -492,9 +594,10 @@ export function applyMissingRefreshAttemptsToDoc(doc, attemptResult, nowIso) {
   for (const sec of doc?.sections || []) {
     const products = [];
     for (const p of sec.products || []) {
-      const key = String(p.advertiserId || "") + "|" + String(p.productId || "");
+      const key = missingRefreshIdentityKey(p);
+      const attempt = refreshedAttempts.get(key);
       const ref = refreshedByKey.get(key);
-      if (!ref) {
+      if (!attempt || !ref) {
         products.push(p);
         continue;
       }
@@ -507,7 +610,8 @@ export function applyMissingRefreshAttemptsToDoc(doc, attemptResult, nowIso) {
         lkgPublicHold: false,
         lkgHold: false,
         lastVerifiedAt: stamp,
-        lastRefreshAttemptAt: stamp,
+        lastRefreshAttemptAt: attempt.attemptedAt || stamp,
+        lastSuccessfulRefreshAt: out.card.lastSuccessfulRefreshAt || stamp,
         refreshResult: REFRESH_RESULT.SUCCESSFULLY_REFRESHED,
         refreshReason: "missing_refresh_attempt_v51_8",
       });
@@ -519,10 +623,54 @@ export function applyMissingRefreshAttemptsToDoc(doc, attemptResult, nowIso) {
     stats: {
       merged,
       unchanged,
-      attempted: attemptResult?.ledger?.targetCount || 0,
-      refreshed: attemptResult?.ledger?.byStatus?.[ATTEMPT_STATUS.REFRESHED] || 0,
+      attempted: attempts.length,
+      refreshed: merged,
     },
   };
+}
+
+/**
+ * Products stamped as a missing-refresh success without a queue row are not
+ * source proof. Put them back on the retry queue, spread across 72 hours,
+ * and do not rewrite lastSuccessfulRefreshAt.
+ */
+export function restoreUnqueuedRefreshStamps(doc, queue, nowIso) {
+  const stamp = nowIso || new Date().toISOString();
+  const next = loadRetryQueue(queue || emptyRetryQueue(stamp));
+  const baseMs = Date.parse(stamp);
+  let restored = 0;
+  const seen = new Set();
+  for (const sec of doc?.sections || []) {
+    for (const p of sec.products || []) {
+      if (p?.refreshReason !== "missing_refresh_attempt_v51_8") continue;
+      const key = missingRefreshIdentityKey(p);
+      if (!key || seen.has(key) || next.items[key]) continue;
+      seen.add(key);
+      const slot = refreshStampSlot(key, 72);
+      next.items[key] = {
+        key,
+        advertiserId: String(p.advertiserId || ""),
+        productId: String(p.productId || ""),
+        productVariant: String(p.productVariant || "").trim() || null,
+        status: ATTEMPT_STATUS.RETRY_SCHEDULED,
+        queueClass: "ACTIVE_RETRY",
+        identityScope: "advertiserId|productId|productVariant",
+        attemptCount: 0,
+        lastAttemptAt: p.lastRefreshAttemptAt || null,
+        nextAttemptAt: new Date(baseMs + (3 + slot) * 3600000).toISOString(),
+        closed: false,
+        closedReason: null,
+        holdReason: "UNQUEUED_REFRESH_STAMP",
+        restoredFrom: "missing_refresh_attempt_v51_8_without_queue_row",
+        lastVerifiedAt: p.lastVerifiedAt || null,
+        lastSuccessfulRefreshAt: p.lastSuccessfulRefreshAt || null,
+      };
+      restored += 1;
+    }
+  }
+  next.updatedAt = stamp;
+  next.restore = { restored, at: stamp, spreadHours: 72, backoffHours: 3 };
+  return { queue: next, restored };
 }
 
 /**
@@ -538,7 +686,8 @@ export async function runMissingRefreshAttemptsOnOffersDoc(doc, opts = {}) {
     includeHoldMissing: opts.includeHoldMissing === true,
     includeSourceTimestampCarry: opts.includeSourceTimestampCarry === true,
   });
-  const priorQueue = opts.retryQueue || emptyRetryQueue(nowIso);
+  const restoredQueue = restoreUnqueuedRefreshStamps(doc, opts.retryQueue || emptyRetryQueue(nowIso), nowIso);
+  const priorQueue = restoredQueue.queue;
   const merged = mergeTargetsWithRetryQueue(selected.targets, priorQueue, { nowMs });
   const result = await attemptMissingRefreshBatch({
     targets: merged.targets,
@@ -582,6 +731,7 @@ export async function runMissingRefreshAttemptsOnOffersDoc(doc, opts = {}) {
     applyStats,
     selectedCount: selected.targets.length,
     retryQueue: nextQueue,
+    restoredUnqueuedStamps: restoredQueue.restored,
   };
 }
 
