@@ -127,7 +127,7 @@ export function reconstructDeferredCandidatesFromDurable(opts = {}) {
     if (!raw) continue;
     if (String(raw.publicationEligibility || "") !== "PUBLICATION_ELIGIBLE") continue;
     if (raw.publicOffer === false) continue;
-    if (raw.publicationReady === false) continue;
+    if (raw.publicationReady !== true) continue;
     if (raw.hideAsCurrent === true || raw.lkgPublicHold === true) continue;
     durablePeTotal += 1;
     if (publicMap.has(key)) continue;
@@ -200,7 +200,7 @@ export function validateShadowCandidate(product, opts = {}) {
   if (product?.publicationEligibility === "PUBLICATION_BLOCKED") {
     return { ok: false, hold: false, rejectReason: "PUBLICATION_BLOCKED", category, partner, key };
   }
-  if (product?.publicationReady === false || product?.publicOffer === false) {
+  if (product?.publicationReady !== true || product?.publicOffer === false) {
     return { ok: false, hold: true, rejectReason: "NOT_PUBLIC_READY", category, partner, key };
   }
   return { ok: true, hold: false, rejectReason: null, category, partner, key };
@@ -242,7 +242,7 @@ function toOfferProduct(raw) {
     availability: raw.availability || raw.availabilityClass || "IN_STOCK",
     availabilityClass: raw.availabilityClass || null,
     affiliateUrl: raw.affiliateUrl,
-    publicationReady: raw.publicationReady !== false,
+    publicationReady: raw.publicationReady === true,
     publicOffer: raw.publicOffer !== false,
     publicationEligibility: raw.publicationEligibility || "PUBLICATION_ELIGIBLE",
     hideAsCurrent: raw.hideAsCurrent === true,
