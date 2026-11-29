@@ -824,6 +824,17 @@ assert(
   assert(bigMerge.carried >= 1, "large LKG merge carries without Invalid string length");
 }
 
+{
+  assert(isPublicOfferEligible({ publicationReady: true }) === true, "explicit true eligible");
+  assert(isPublicOfferEligible({}) === false, "omitted publicationReady not eligible");
+  for (const value of [false, null, "", "true", "false", 0, 1]) {
+    assert(
+      isPublicOfferEligible({ publicationReady: value }) === false,
+      "probe " + String(value) + " not eligible"
+    );
+  }
+}
+
 console.log(
   JSON.stringify({
     IU_CJ_PUBLICATION_LKG_V51_8_SELFTEST: "PASS",
@@ -844,5 +855,6 @@ console.log(
       routineKept: routine.doc.sections[0].products.length,
     },
     largeCatalogClone: "PASS",
+    publicationReadyOnlyBooleanTrue: true,
   })
 );
