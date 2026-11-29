@@ -23,6 +23,11 @@ const now = Date.parse("2026-11-03T12:00:00Z");
 expect("expired_coupon", isOfferExpiredAt({ validTo: "2026-11-01T00:00:00Z" }, now).expired === true);
 expect("future_coupon", isOfferExpiredAt({ validTo: "2099-01-01T00:00:00Z" }, now).expired === false);
 expect(
+  "not_yet_active_is_not_expired",
+  isOfferExpiredAt({ validFrom: "2026-12-01T00:00:00Z", validTo: "2026-12-31T00:00:00Z" }, now).notYetActive === true &&
+    isOfferExpiredAt({ validFrom: "2026-12-01T00:00:00Z", validTo: "2026-12-31T00:00:00Z" }, now).expired === false
+);
+expect(
   "unknown_validity_not_unlimited",
   isOfferExpiredAt({ couponCode: "X" }, now).unknownValidity === true
 );
@@ -45,6 +50,34 @@ expect(
   clocks.sourceUpdatedAtStatus === "SOURCE_TIMESTAMP_UNAVAILABLE" && clocks.sourceTrusted === false
 );
 expect("next_check_clock", typeof clocks.nextCheckAt === "string");
+expect("missing_publication_ready_not_eligible", clocks.publicationEligible === false);
+const explicitReady = productCurrencyClocks(
+  {
+    lastSuccessfulRefreshAt: "2026-11-03T11:00:00Z",
+    publicationReady: true,
+  },
+  now
+);
+expect("explicit_publication_ready_eligible", explicitReady.publicationEligible === true);
+const blockedReady = productCurrencyClocks(
+  {
+    lastSuccessfulRefreshAt: "2026-11-03T11:00:00Z",
+    publicationReady: true,
+    publicationEligibility: "PUBLICATION_BLOCKED",
+  },
+  now
+);
+expect("blocked_ready_not_eligible", blockedReady.publicationEligible === false);
+for (const value of [false, null, "", "true", "false", 0, 1]) {
+  const probed = productCurrencyClocks(
+    {
+      lastSuccessfulRefreshAt: "2026-11-03T11:00:00Z",
+      publicationReady: value,
+    },
+    now
+  );
+  expect("publication_ready_probe_" + String(value), probed.publicationEligible === false);
+}
 
 const sourceFresh = classifyProductFreshness(
   {
@@ -95,6 +128,7 @@ const doc = {
         { offerId: "c1", validTo: "2020-01-01", publicationReady: true },
         { offerId: "c2", validTo: "2099-01-01", publicationReady: true },
         { offerId: "c3", publicationReady: true },
+        { offerId: "c4", validFrom: "2026-12-01T00:00:00Z", validTo: "2026-12-31T00:00:00Z", publicationReady: true, currency: "EUR" },
       ],
       actions: [{ offerId: "a1", validTo: "2099-06-01", publicationReady: true }],
       products: [
@@ -121,7 +155,16 @@ const doc = {
 const applied = applyFreshnessToOffersDocument(doc, { nowMs: now });
 expect("coupon_expired_hidden", applied.stats.couponsExpiredHidden === 1);
 expect("coupon_unknown_hidden", applied.stats.couponsUnknownValidityHidden === 1);
-expect("coupon_kept", applied.doc.sections[0].coupons.length === 1);
+expect("coupon_not_yet_active", applied.stats.couponsNotYetActiveRetained === 1);
+expect("coupon_kept", applied.doc.sections[0].coupons.length === 4);
+const expiredCoupon = applied.doc.sections[0].coupons.find((row) => row.offerId === "c1");
+const futureCoupon = applied.doc.sections[0].coupons.find((row) => row.offerId === "c4");
+const activeCoupon = applied.doc.sections[0].coupons.find((row) => row.offerId === "c2");
+expect("expired_row_unpublished", expiredCoupon.publicationReady === false && expiredCoupon.blockers[0] === "EXPIRED");
+expect("expired_row_no_source_clock", expiredCoupon.lastSuccessfulVerificationAt == null);
+expect("future_row_unpublished", futureCoupon.publicationReady === false && futureCoupon.validityStatus === "NOT_YET_ACTIVE");
+expect("future_row_keeps_currency", futureCoupon.currency === "EUR");
+expect("active_coupon_stays_ready", activeCoupon.publicationReady === true);
 expect("stale_product_hidden", applied.stats.productsPriceHidden === 1);
 expect("fresh_product_kept", applied.doc.sections[0].products.length === 1);
 expect(

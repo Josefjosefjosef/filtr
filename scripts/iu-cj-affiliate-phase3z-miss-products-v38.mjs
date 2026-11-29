@@ -14,6 +14,15 @@ export const MISS_DECISION = Object.freeze({
   UNVERIFIED: "UNVERIFIED",
 });
 
+export function missIdentityKey(row) {
+  const advertiserId = String(row?.advertiserId || "").trim();
+  const productId = String(row?.productId || "").trim();
+  if (!advertiserId || !productId) return "";
+  const variant = String(row?.productVariant || "").trim();
+  const base = advertiserId + "|" + productId;
+  return variant ? base + "|" + variant : base;
+}
+
 export const MISS_CAUSE = Object.freeze({
   NOT_IN_CJ_FOR_PUBLISHER: "PRODUCT_NOT_IN_CJ_FOR_PUBLISHER",
   IDENTITY_CHANGED: "PRODUCT_CHANGED_IDENTIFIER",
@@ -165,6 +174,15 @@ export function decideMissProduct(row = {}, opts = {}) {
   };
 }
 
+/** Missing verification flags stay false. */
+export function missRowVerificationFlags(product = {}, decided = {}) {
+  return {
+    publicationReady: product.publicationReady === true,
+    classificationVerified: decided.classificationVerified === true,
+    publicationSafe: decided.publicationSafe === true,
+  };
+}
+
 /**
  * Build individual miss audit rows from published products + optional probe results.
  */
@@ -194,8 +212,8 @@ export function buildMissProductAudit(opts = {}) {
   for (const p of products) {
     const advertiserId = String(p.advertiserId || "");
     const productId = String(p.productId || "");
-    const key = advertiserId + "|" + productId;
-    if (!advertiserId || !productId) continue;
+    const key = missIdentityKey(p);
+    if (!key) continue;
     const isMiss =
       p.refreshResult === "NOT_IN_SCAN_WINDOW" ||
       String(p.refreshReason || "").includes("productIds_query_miss");
@@ -222,15 +240,17 @@ export function buildMissProductAudit(opts = {}) {
       { nowMs, hideAfterHours: opts.hideAfterHours, hideAfterConsecutiveMisses: opts.hideAfterConsecutiveMisses }
     );
 
+    const flags = missRowVerificationFlags(p, decided);
     const row = {
       schema: MISS_SCHEMA,
       sourceIdentity: key,
       advertiserId,
       productId,
+      productVariant: String(p.productVariant || "").trim() || null,
       partnerName: p.partnerName || null,
       title: p.title || p.name || null,
       sectionKey: p.sectionKey || null,
-      publicationReady: p.publicationReady !== false,
+      publicationReady: flags.publicationReady,
       lastSuccessfulRefreshAt: p.lastSuccessfulRefreshAt || null,
       lastRefreshAttemptAt: p.lastRefreshAttemptAt || nowIso,
       lastConfirmedPrice: p.currentPrice ?? p.price ?? null,
@@ -248,11 +268,11 @@ export function buildMissProductAudit(opts = {}) {
       originalMissCause:
         decided.originalMissCause != null ? decided.originalMissCause : MISS_CAUSE.UNVERIFIED,
       originalMissCauseVerified: decided.originalMissCauseVerified === true,
-      classificationVerified: decided.classificationVerified !== false,
+      classificationVerified: flags.classificationVerified,
       rootCauseVerified: decided.rootCauseVerified === true,
       decision: decided.decision,
       hidePrice: decided.hidePrice === true,
-      publicationSafe: decided.publicationSafe !== false,
+      publicationSafe: flags.publicationSafe,
       note: decided.note,
       probe: probe
         ? {
