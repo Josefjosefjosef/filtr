@@ -27,7 +27,7 @@ function makeProduct(advertiserId, productId, opts = {}) {
     affiliateUrl:
       opts.affiliateUrl ||
       `https://www.kqzyfj.com/click-101883843-${advertiserId}-${productId}`,
-    publicationReady: opts.publicationReady !== false,
+    publicationReady: opts.publicationReady === true,
     publicOffer: opts.publicOffer !== false,
     publicationEligibility: opts.publicationEligibility || "PUBLICATION_ELIGIBLE",
     availability: opts.availability || "IN_STOCK",
@@ -38,6 +38,10 @@ function makeProduct(advertiserId, productId, opts = {}) {
   };
 }
 
+function ready(advertiserId, productId, opts = {}) {
+  return makeProduct(advertiserId, productId, { ...opts, publicationReady: true });
+}
+
 function makePrev(n = 10) {
   return {
     liveEnabled: true,
@@ -46,7 +50,7 @@ function makePrev(n = 10) {
         sectionKey: "aff-elektro",
         coupons: [{ id: "paid-c1", code: "SAVE", url: "https://www.kqzyfj.com/click-paid" }],
         actions: [{ id: "paid-a1", title: "Act", url: "https://www.kqzyfj.com/click-act" }],
-        products: Array.from({ length: n }, (_, i) => makeProduct(1, `live-${i}`)),
+        products: Array.from({ length: n }, (_, i) => ready(1, `live-${i}`)),
       },
     ],
     publicGrowthBudget: { deferredNew: 42 },
@@ -54,10 +58,23 @@ function makePrev(n = 10) {
 }
 
 {
-  const ok = validateShadowCandidate(makeProduct(1, "x"));
+  const omitted = makeProduct(1, "missing");
+  const explicit = ready(1, "yes");
+  const probes = [false, null, "", "true", "false", 0, 1].every(
+    (value) => makeProduct(1, "probe", { publicationReady: value }).publicationReady === false,
+  );
+  assert.equal(omitted.publicationReady, false);
+  assert.equal(explicit.publicationReady, true);
+  assert.equal(probes, true);
+}
+
+{
+  const ok = validateShadowCandidate(ready(1, "x"));
   assert.equal(ok.ok, true);
+  const notReady = validateShadowCandidate(makeProduct(1, "z"));
+  assert.equal(notReady.rejectReason, "NOT_PUBLIC_READY");
   const bad = validateShadowCandidate(
-    makeProduct(1, "y", { affiliateUrl: "https://evil.example/click" }),
+    ready(1, "y", { affiliateUrl: "https://evil.example/click" }),
   );
   assert.equal(bad.rejectReason, "BAD_AFFILIATE_URL");
 }
@@ -67,7 +84,7 @@ function makePrev(n = 10) {
     sections: [
       {
         sectionKey: "s",
-        products: Array.from({ length: 50 }, (_, i) => makeProduct(1, `l${i}`)),
+        products: Array.from({ length: 50 }, (_, i) => ready(1, `l${i}`)),
       },
     ],
   };
@@ -76,8 +93,8 @@ function makePrev(n = 10) {
       {
         sectionKey: "s",
         products: [
-          ...Array.from({ length: 50 }, (_, i) => makeProduct(1, `l${i}`)),
-          ...Array.from({ length: 30 }, (_, i) => makeProduct(2, `n${i}`)),
+          ...Array.from({ length: 50 }, (_, i) => ready(1, `l${i}`)),
+          ...Array.from({ length: 30 }, (_, i) => ready(2, `n${i}`)),
         ],
       },
     ],
@@ -103,8 +120,9 @@ function makePrev(n = 10) {
 {
   const offers = makePrev(10);
   const durable = {};
-  for (let i = 0; i < 10; i++) durable[compoundProductKey(1, `live-${i}`)] = makeProduct(1, `live-${i}`);
-  for (let i = 0; i < 12; i++) durable[compoundProductKey(2, `def-${i}`)] = makeProduct(2, `def-${i}`);
+  for (let i = 0; i < 10; i++) durable[compoundProductKey(1, `live-${i}`)] = ready(1, `live-${i}`);
+  for (let i = 0; i < 12; i++) durable[compoundProductKey(2, `def-${i}`)] = ready(2, `def-${i}`);
+  durable[compoundProductKey(2, "omit-ready")] = makeProduct(2, "omit-ready");
   const recon = reconstructDeferredCandidatesFromDurable({ offersDoc: offers, durableProducts: durable });
   assert.equal(recon.reconstructedNotInPublic, 12);
   assert.equal(recon.gap, 30); // reported deferredNew=42 from makePrev
@@ -120,16 +138,17 @@ const joined = [
 
 const durableProducts = {};
 for (let i = 0; i < 40; i++) {
-  durableProducts[`2|new-${i}`] = makeProduct(2, `new-${i}`);
+  durableProducts[`2|new-${i}`] = ready(2, `new-${i}`);
 }
-durableProducts["2|bad-url"] = makeProduct(2, "bad-url", {
+durableProducts["2|bad-url"] = ready(2, "bad-url", {
   affiliateUrl: "http://insecure.example/click",
 });
-durableProducts["2|oos"] = makeProduct(2, "oos", {
+durableProducts["2|oos"] = ready(2, "oos", {
   availability: "out of stock",
   availabilityClass: "OUT_OF_STOCK",
 });
-durableProducts["7417963|onbuy-1"] = makeProduct(7417963, "onbuy-1", { czEligible: false });
+durableProducts["7417963|onbuy-1"] = ready(7417963, "onbuy-1", { czEligible: false });
+durableProducts["2|not-ready"] = makeProduct(2, "not-ready");
 
 const report = runGrowthShadowMode({
   offersDoc: makePrev(20),
@@ -171,5 +190,7 @@ console.log(
     hold: report.hold,
     duplicates: report.duplicates,
     growthGateStillLocked: true,
+    publicationReadyOnlyBooleanTrue: true,
+    wroteProjectsData: false,
   }),
 );
