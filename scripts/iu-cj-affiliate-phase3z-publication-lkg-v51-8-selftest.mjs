@@ -128,6 +128,19 @@ assert(keptProd.utf8Normalize?.titleRepaired === true, "LKG carry utf8Normalize 
 assert(isPublicOfferEligible(keptProd) === true, "pending-reverify still public-eligible");
 assert(keptProd.freshnessStatus === "LAST_KNOWN_PENDING_REVERIFY", "pending freshness");
 assert(keptProd.sourceFreshLabelForbidden === true, "no CURRENT label");
+assert(keptProd.freshnessStatus !== "SOURCE_VERIFIED", "pending carry is not source verified");
+assert(Date.parse(keptProd.nextCheckAt) > Date.now(), "missing next check is scheduled");
+const datedPrev = JSON.parse(JSON.stringify(prev));
+datedPrev.sections[0].products[0].nextCheckAt = "2026-11-28T19:49:15.932Z";
+const datedMerged = mergeLkgPublishedProducts(nextShrunk, datedPrev, {
+  incompleteAdvertisers: new Set(["1"]),
+  fetchedAdvertisers: new Set(["1"]),
+  nowIso: "2026-11-28T16:49:15.932Z",
+});
+const datedProd = datedMerged.doc.sections[0].products.find((p) => p.productId === "keep-missing");
+assert(datedProd.nextCheckAt === "2026-11-28T19:49:15.932Z", "existing next check is kept");
+assert(datedProd.freshnessStatus === "LAST_KNOWN_PENDING_REVERIFY", "dated carry stays pending");
+assert(datedProd.sourceFreshLabelForbidden === true, "dated carry forbids current label");
 assert(collectPublicEligibleProductMap(merged.doc).size === 3, "public map size 3");
 
 // Incomplete-window + age exceeded → keep PUBLIC_ELIGIBLE (forbid CURRENT), do not HOLD.
@@ -811,6 +824,17 @@ assert(
   assert(bigMerge.carried >= 1, "large LKG merge carries without Invalid string length");
 }
 
+{
+  assert(isPublicOfferEligible({ publicationReady: true }) === true, "explicit true eligible");
+  assert(isPublicOfferEligible({}) === false, "omitted publicationReady not eligible");
+  for (const value of [false, null, "", "true", "false", 0, 1]) {
+    assert(
+      isPublicOfferEligible({ publicationReady: value }) === false,
+      "probe " + String(value) + " not eligible"
+    );
+  }
+}
+
 console.log(
   JSON.stringify({
     IU_CJ_PUBLICATION_LKG_V51_8_SELFTEST: "PASS",
@@ -831,5 +855,6 @@ console.log(
       routineKept: routine.doc.sections[0].products.length,
     },
     largeCatalogClone: "PASS",
+    publicationReadyOnlyBooleanTrue: true,
   })
 );
