@@ -125,6 +125,7 @@ import { persistDeferredNewKeys } from "./iu-cj-affiliate-deferred-new-keys-pers
 import {
   mergeIntoDurableCatalog,
   seedDurableCatalogFromOffersPublic,
+  retainMissingPublicSnapshotIdentities,
   evaluatePublicPopulationGates,
   applyAvailabilityPublicationHolds,
   publicationEligibilityFromAvailability,
@@ -545,9 +546,16 @@ function toPublicProductCard(p, sectionKey) {
 }
 
 /**
- * Union published product cards from primary + secondary docs (dedupe by advertiserId|productId).
- * Primary fields win on collision. Used so refresh covers LIVE LKG keys before LKG merge.
+ * Union published product cards from primary + secondary docs.
+ * A non-empty variant stays in the key. Primary fields win on collision.
+ * Used so refresh covers LIVE LKG keys before LKG merge.
  */
+function refreshUnionProductKey(product) {
+  const base = String(product?.advertiserId || "") + "|" + String(product?.productId || "");
+  const variant = String(product?.productVariant || "").trim();
+  return variant ? base + "|" + variant : base;
+}
+
 export function unionPublishedSectionsForRefresh(primary, secondary) {
   const byKey = new Map();
   const sectionMeta = new Map();
@@ -565,7 +573,7 @@ export function unionPublishedSectionsForRefresh(primary, secondary) {
         });
       }
       for (const p of sec?.products || []) {
-        const key = String(p?.advertiserId || "") + "|" + String(p?.productId || "");
+        const key = refreshUnionProductKey(p);
         if (key === "|") continue;
         if (preferExisting && byKey.has(key)) continue;
         byKey.set(key, { ...p, _sectionKey: sk });
@@ -612,6 +620,21 @@ export function unionPublishedSectionsForRefresh(primary, secondary) {
       secondaryKeys: collectPublishedProductKeys(secondary).length,
     },
   };
+}
+
+/**
+ * Published coverage identity. A non-empty variant stays in the key.
+ * A short sourceIdentity does not hide that variant.
+ */
+export function publishedCoverageKey(row) {
+  const base = String(row?.advertiserId || "") + "|" + String(row?.productId || "");
+  const variant = String(row?.productVariant || "").trim();
+  const full = variant ? base + "|" + variant : base;
+  const explicit = String(row?.sourceIdentity || "").trim();
+  if (!explicit) return full;
+  if (!variant) return explicit;
+  if (explicit === full || explicit.endsWith("|" + variant)) return explicit;
+  return full;
 }
 
 /**
@@ -986,7 +1009,7 @@ export async function refreshPublishedProductsFromCj(opts = {}) {
     nowIso,
     runId: env.GITHUB_RUN_ID || opts.runId || null,
     refreshMode: meta.refreshMode,
-    publishedKeys: keys.map((k) => k.advertiserId + "|" + k.productId),
+    publishedKeys: keys.map((k) => publishedCoverageKey(k)),
     matchedKeys,
     apiRequests: meta.apiRequests,
     errors: meta.errors,
@@ -1016,6 +1039,13 @@ export async function refreshPublishedProductsFromCj(opts = {}) {
   return { refreshedByKey, meta, refreshCheckpoint, coverageLedger: ledger };
 }
 
+function backfillIdentityKey(product) {
+  const base = String(product?.advertiserId || "") + "|" + String(product?.productId || "");
+  const variant = String(product?.productVariant || "").trim();
+  if (!variant || base === "|") return base;
+  return base + "|" + variant;
+}
+
 /**
  * When a fresh source row omits availability, retain the last known non-empty value
  * from previous LIVE (do not invent in_stock; do not wipe a known value to null).
@@ -1026,7 +1056,7 @@ export function backfillAvailabilityFromPrevious(doc, prevPublic, opts = {}) {
   const prev = new Map();
   for (const sec of prevPublic?.sections || []) {
     for (const p of sec.products || []) {
-      const key = String(p.advertiserId || "") + "|" + String(p.productId || "");
+      const key = backfillIdentityKey(p);
       if (!key || key === "|") continue;
       const a = p.availability;
       if (a == null || String(a).trim() === "") continue;
@@ -1071,7 +1101,7 @@ export function backfillAvailabilityFromPrevious(doc, prevPublic, opts = {}) {
       if (!p) continue;
       inspected += 1;
       if (p.availability != null && String(p.availability).trim() !== "") continue;
-      const key = String(p.advertiserId || "") + "|" + String(p.productId || "");
+      const key = backfillIdentityKey(p);
       const carry = prev.get(key);
       if (!carry) continue;
       p.availability = carry.availability;
@@ -1149,6 +1179,18 @@ export function applyPublishedRefreshToDoc(doc, refreshedByKey, nowIso, coverage
 /**
  * Build offers-public document from staging links (+ optional product cards).
  */
+export function crossCategoryPlacementKey(item) {
+  const offerId = String(item?.offerId || "").trim();
+  const productId = String(item?.productId || "").trim();
+  const id = offerId || productId;
+  if (!id) return "";
+  const advertiserId = String(item?.advertiserId || "").trim();
+  const variant = String(item?.productVariant || "").trim();
+  const base = advertiserId ? advertiserId + "|" + id : id;
+  if (offerId || !variant) return base;
+  return base + "|" + variant;
+}
+
 export function buildOffersPublicFromStaging(opts = {}) {
   const staging = opts.staging || { advertisers: [], links: [], apiOutage: true };
   const sectionByAdv = opts.sectionByAdv || {};
@@ -1290,7 +1332,7 @@ export function buildOffersPublicFromStaging(opts = {}) {
     delete sec.seenOfferIds;
     delete sec.seenProductKeys;
     for (const item of [...sec.coupons, ...sec.actions, ...sec.products]) {
-      const oid = item.offerId || item.productId;
+      const oid = crossCategoryPlacementKey(item);
       if (!oid) continue;
       if (!offerIdSections.has(oid)) offerIdSections.set(oid, new Set());
       offerIdSections.get(oid).add(sec.sectionKey);
@@ -2552,7 +2594,7 @@ export async function runOffersLiveSync(opts = {}) {
         let notInScanWindow = 0;
         let notAttempted = 0;
         const rows = coverageLedger.rows.map((r) => {
-          const key = r.sourceIdentity || r.advertiserId + "|" + r.productId;
+          const key = publishedCoverageKey(r);
           const cov = coverageByKey.get(key);
           const next = cov
             ? {
@@ -2603,7 +2645,7 @@ export async function runOffersLiveSync(opts = {}) {
             .filter(([, row]) => row?.refreshResult === REFRESH_RESULT.SUCCESSFULLY_REFRESHED)
             .map(([k]) => k);
           const publishedKeys = (coverageLedger.rows || []).map(
-            (r) => r.sourceIdentity || r.advertiserId + "|" + r.productId
+            (r) => publishedCoverageKey(r)
           );
           cpDoc.cumulative = updateCumulativeCoverage(cpDoc.cumulative, {
             nowIso,
@@ -2904,15 +2946,15 @@ export async function runOffersLiveSync(opts = {}) {
     // identities are NOT_YET_SEEN (carry) instead of SOURCE_STALE (drop).
     const sourceVerifiedKeys = new Set(productMeta?.sourceVerifiedIdentityKeys || []);
     for (const sp of sourceProducts || []) {
-      const k = compoundProductKey(sp.advertiserId, sp.productId);
+      const k = compoundProductKey(sp.advertiserId, sp.productId, sp.productVariant);
       if (k !== "|") sourceVerifiedKeys.add(k);
     }
     for (const p of products || []) {
-      const k = compoundProductKey(p.advertiserId, p.productId);
+      const k = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (k !== "|") sourceVerifiedKeys.add(k);
     }
     for (const r of productMeta?.fetchedIdentityRows || []) {
-      const k = compoundProductKey(r.advertiserId, r.productId);
+      const k = compoundProductKey(r.advertiserId, r.productId, r.productVariant);
       if (k !== "|") sourceVerifiedKeys.add(k);
     }
     const classifyOpts = {
@@ -3347,6 +3389,11 @@ export async function runOffersLiveSync(opts = {}) {
     }
     if (!priorDurable?.products && prevPublic?.sections) {
       priorDurable = seedDurableCatalogFromOffersPublic(prevPublic, {
+        nowIso: new Date().toISOString(),
+      }).doc;
+    }
+    if (prevPublic?.sections) {
+      priorDurable = retainMissingPublicSnapshotIdentities(priorDurable, prevPublic, {
         nowIso: new Date().toISOString(),
       }).doc;
     }

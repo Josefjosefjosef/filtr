@@ -15,10 +15,10 @@ import {
   PUBLICATION_ELIGIBILITY,
   CATALOG_STATUS,
 } from "./iu-cj-affiliate-phase3z-publication-lkg-v51-8.mjs";
+import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
 
 function trustedUrl(url) {
-  const s = String(url || "");
-  return /^https:\/\/(www\.)?(kqzyfj|jdoqocy|tkqlhce|dpbolvw|anrdoezrs|pjatr)\.(com|net)\//i.test(s);
+  return isCjTrackingUrl(url);
 }
 
 /**
@@ -92,6 +92,7 @@ export const DURABLE_CATALOG_GIT_WORKFLOW_GATE_BYTES = 99_000_000;
 export const DURABLE_CATALOG_ENTRY_KEYS = [
   "advertiserId",
   "productId",
+  "productVariant",
   "partnerName",
   "sectionKey",
   "title",
@@ -311,6 +312,13 @@ function productAgeHours(entry, nowMs) {
   return (nowMs - ms) / 3600000;
 }
 
+function durableIdentityKey(row) {
+  const base = compoundProductKey(row?.advertiserId, row?.productId);
+  const variant = String(row?.productVariant || "").trim();
+  if (!variant || base === "|") return base;
+  return base + "|" + variant;
+}
+
 /**
  * Upsert source-verified rows into durable catalog; retain unseen identities.
  */
@@ -358,7 +366,8 @@ export function mergeIntoDurableCatalog(priorDoc, sourceRows, opts = {}) {
     const adv = String(row.advertiserId || "");
     const pid = String(row.productId || "");
     if (!adv || !pid) continue;
-    const key = compoundProductKey(adv, pid);
+    const variant = String(row.productVariant || "").trim();
+    const key = durableIdentityKey(row);
     seen.add(key);
     const prev = doc.products[key] || {};
     const url = row.affiliateUrl || prev.affiliateUrl || null;
@@ -381,6 +390,7 @@ export function mergeIntoDurableCatalog(priorDoc, sourceRows, opts = {}) {
     doc.products[key] = normalizeDurableCatalogEntry({
       advertiserId: adv,
       productId: pid,
+      ...(variant ? { productVariant: variant } : {}),
       partnerName: row.partnerName || prev.partnerName || null,
       sectionKey: row.sectionKey || prev.sectionKey || null,
       title: row.title || row.name || prev.title || null,
@@ -637,7 +647,7 @@ export function evaluatePublicPopulationGates(prevPublicDoc, nextPublicDoc, opts
         if (p.publicOffer === false || p.lkgPublicHold === true) continue;
         if (p.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD) continue;
         if (p.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_BLOCKED) continue;
-        const key = compoundProductKey(p.advertiserId, p.productId);
+        const key = durableIdentityKey(p);
         if (!m.has(key)) m.set(key, p);
       }
     }
@@ -717,6 +727,7 @@ export function seedDurableCatalogFromOffersPublic(offersDoc, opts = {}) {
       rows.push({
         advertiserId: p.advertiserId,
         productId: p.productId,
+        productVariant: p.productVariant,
         partnerName: p.partnerName || sec.partnerName,
         sectionKey: p.sectionKey || sec.sectionKey,
         title: p.title || p.name,
@@ -735,4 +746,53 @@ export function seedDurableCatalogFromOffersPublic(offersDoc, opts = {}) {
     nowIso,
     incompleteAdvertisers: new Set(),
   });
+}
+
+/**
+ * Keep a prior public identity that the durable catalog never stored.
+ * This is not a source read: clocks that mean source verification stay empty.
+ * Merge decides whether a previously live identity stays pending reverify.
+ */
+export function retainMissingPublicSnapshotIdentities(priorDoc, offersDoc, opts = {}) {
+  const nowIso = opts.nowIso || new Date().toISOString();
+  const doc = priorDoc?.products ? priorDoc : emptyDurableCatalog(nowIso);
+  if (!doc.products) doc.products = {};
+  let added = 0;
+  for (const sec of offersDoc?.sections || []) {
+    for (const p of sec.products || []) {
+      const adv = String(p?.advertiserId || "");
+      const pid = String(p?.productId || "");
+      if (!adv || !pid) continue;
+      const key = compoundProductKey(adv, pid);
+      if (doc.products[key]) continue;
+      const entry = normalizeDurableCatalogEntry({
+        advertiserId: adv,
+        productId: pid,
+        partnerName: p.partnerName || sec.partnerName || null,
+        sectionKey: p.sectionKey || sec.sectionKey || null,
+        title: p.title || p.name || null,
+        imageUrl: p.imageUrl || null,
+        currentPrice: p.currentPrice ?? null,
+        originalPrice: p.originalPrice ?? null,
+        currency: p.currency || null,
+        availability: p.availability ?? null,
+        affiliateUrl: p.affiliateUrl || null,
+        feedId: p.feedId || null,
+        catalogStatus: CATALOG_STATUS.CATALOG_RETAINED,
+        publicationEligibility: PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD,
+        publicOffer: false,
+        lkgPublicHold: true,
+        hideAsCurrent: true,
+        publicationReady: false,
+        sourceFreshLabelForbidden: true,
+        freshnessStatus: "LAST_KNOWN_PENDING_REVERIFY",
+        freshnessReason: "RETAINED_FROM_PRIOR_PUBLIC_SNAPSHOT_NOT_SOURCE_VERIFIED",
+        updatedAt: p.updatedAt || nowIso,
+      });
+      if (!entry) continue;
+      doc.products[key] = entry;
+      added += 1;
+    }
+  }
+  return { doc, added };
 }
