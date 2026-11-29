@@ -26,6 +26,8 @@ import {
   runProductPublicationPipeline,
 } from "./iu-cj-affiliate-phase2-publication-pipeline.mjs";
 import { loadPhase1Artifacts, mergeLinkWithEnrichment } from "./iu-cj-affiliate-phase2-lib.mjs";
+import { landingBatchDiagnosticRow } from "./iu-cj-affiliate-phase2-landing-batch-diagnostic.mjs";
+import { reevalProductIdRef, reevalProductStatusRow } from "./iu-cj-reeval-product-status-row.mjs";
 
 const stateDir = defaultStateDir();
 const histPath = path.join(stateDir, "cj-phase2-coupon-product-bindings.json");
@@ -140,7 +142,7 @@ for (const row of historical.bindings || []) {
     bump(ev.eligibility, ev.eligibilityReason);
     if (legacyPublishableProductBlock(ev, couponEval)) legacyPublishableProductBlockRows += 1;
     if (ev.eligibility === "eligible") couponProductEligibleRows += 1;
-    const batchKey = landingBatchKey(row.linkId, prod.productId);
+    const batchKey = landingBatchKey(row.linkId, prod.productId, prod.productVariant);
     const pipeline = await runProductPublicationPipeline({
       bindingRow: row,
       product: prod,
@@ -206,21 +208,13 @@ for (const row of historical.bindings || []) {
     displayProducts,
     additionalPublishableProductIds:
       cardTypeInfo.type === COUPON_PUBLICATION_CARD_TYPE.LIMITED_SORTIMENT
-        ? publicationReadyProducts.slice(3).map((p) => p.productId)
+        ? publicationReadyProducts.slice(3).map((p) => reevalProductIdRef(p))
         : [],
     eligibleCount: eligible.length,
     publishableProductCount: publishable.length,
     publicationReadyProductCount: publicationReadyProducts.length,
-    unknownProductRows: unknown.map((p) => ({
-      productId: p.productId,
-      eligibility: p.eligibility,
-      reason: p.eligibilityReason,
-    })),
-    ineligibleProductRows: ineligible.map((p) => ({
-      productId: p.productId,
-      eligibility: p.eligibility,
-      reason: p.eligibilityReason,
-    })),
+    unknownProductRows: unknown.map((p) => reevalProductStatusRow(p)),
+    ineligibleProductRows: ineligible.map((p) => reevalProductStatusRow(p)),
     ineligibleCount: ineligible.length,
     unknownCount: unknown.length,
     publicProductBlockPolicy: IU_CJ_ELIGIBILITY_POLICY,
@@ -271,17 +265,7 @@ const eligibleRowsLandingBatchDiagnostics = [];
 for (const b of reevaluatedBindings) {
   for (const p of b.productRowsEvaluated || []) {
     if (p.eligibility !== "eligible") continue;
-    const v = p.landingBatchVerify;
-    eligibleRowsLandingBatchDiagnostics.push({
-      linkId: b.linkId,
-      productId: p.productId != null ? String(p.productId) : null,
-      landingBatchReason: v?.reason || p.landingIdentity?.reason || null,
-      linkageLayer: v?.linkageLayer || null,
-      productIdentityLinkage: v?.productIdentityLinkage || null,
-      offerActionLinkage: v?.offerActionLinkage || null,
-      diagnostics: v?.diagnostics || null,
-      landingSource: p.landingSource || null,
-    });
+    eligibleRowsLandingBatchDiagnostics.push(landingBatchDiagnosticRow(b, p));
   }
 }
 
