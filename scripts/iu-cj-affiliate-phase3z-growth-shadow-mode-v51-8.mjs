@@ -127,7 +127,7 @@ export function reconstructDeferredCandidatesFromDurable(opts = {}) {
     if (!raw) continue;
     if (String(raw.publicationEligibility || "") !== "PUBLICATION_ELIGIBLE") continue;
     if (raw.publicOffer === false) continue;
-    if (raw.publicationReady === false) continue;
+    if (raw.publicationReady !== true) continue;
     if (raw.hideAsCurrent === true || raw.lkgPublicHold === true) continue;
     durablePeTotal += 1;
     if (publicMap.has(key)) continue;
@@ -200,7 +200,7 @@ export function validateShadowCandidate(product, opts = {}) {
   if (product?.publicationEligibility === "PUBLICATION_BLOCKED") {
     return { ok: false, hold: false, rejectReason: "PUBLICATION_BLOCKED", category, partner, key };
   }
-  if (product?.publicationReady === false || product?.publicOffer === false) {
+  if (product?.publicationReady !== true || product?.publicOffer === false) {
     return { ok: false, hold: true, rejectReason: "NOT_PUBLIC_READY", category, partner, key };
   }
   return { ok: true, hold: false, rejectReason: null, category, partner, key };
@@ -228,9 +228,11 @@ function ensureSection(doc, product, partner) {
 }
 
 function toOfferProduct(raw) {
+  const variant = String(raw.productVariant || "").trim();
   return {
     advertiserId: String(raw.advertiserId),
     productId: String(raw.productId),
+    ...(variant ? { productVariant: variant } : {}),
     partnerName: raw.partnerName || null,
     sectionKey: raw.sectionKey || null,
     title: raw.title || `P-${raw.productId}`,
@@ -242,7 +244,7 @@ function toOfferProduct(raw) {
     availability: raw.availability || raw.availabilityClass || "IN_STOCK",
     availabilityClass: raw.availabilityClass || null,
     affiliateUrl: raw.affiliateUrl,
-    publicationReady: raw.publicationReady !== false,
+    publicationReady: raw.publicationReady === true,
     publicOffer: raw.publicOffer !== false,
     publicationEligibility: raw.publicationEligibility || "PUBLICATION_ELIGIBLE",
     hideAsCurrent: raw.hideAsCurrent === true,
@@ -516,6 +518,7 @@ export function runGrowthShadowMode(opts = {}) {
     wroteProjectsData: false,
     uncappedShadow: uncappedShadow === true,
     growthGateStillLocked: true,
+    shadowDoc: working,
     productionNote:
       "Shadow mode never sets IU_CJ_PUBLIC_GROWTH_UNCAPPED and never publishes deferred products to production.",
     iterations: iterationRows.length,
