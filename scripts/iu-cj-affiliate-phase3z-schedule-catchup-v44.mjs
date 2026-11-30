@@ -13,6 +13,10 @@
  *   CATCHUP_COOLDOWN_HOURS_MULTI_MISS so recovery is not frozen behind a 2h wait
  *   while later slots keep vanishing — daycap still bounds storms.
  * - Only when there is a real SLOT_MISS (not mere PENDING_OBSERVATION).
+ * - Do not dispatch inside the natural slot reserve. The reserve is 25 minutes
+ *   before each :17 slot and 20 minutes after it, so a catch-up cannot hold
+ *   the single catalog concurrency group while GitHub is due to create the
+ *   schedule run. The cap stays 6.
  * - Catch-up joins the same concurrency group as catalog-sync (caller must
  *   dispatch that workflow; cancel-in-progress remains false).
  * - Diagnostic / manual workflow_dispatch MUST NOT consume the catch-up budget
@@ -27,6 +31,9 @@ export const CATCHUP_COOLDOWN_HOURS = 2;
 /** Softened cooldown when ≥2 SLOT_MISS are open (cascading GHA undelivery). */
 export const CATCHUP_COOLDOWN_HOURS_MULTI_MISS = 1;
 export const MAX_CATCHUPS_PER_UTC_DAY = 6;
+export const SLOT_HOURS_UTC = [0, 3, 6, 9, 12, 15, 18, 21];
+export const SLOT_RESERVE_BEFORE_MIN = 25;
+export const SLOT_RESERVE_AFTER_MIN = 20;
 export const CATCHUP_DISPATCH_MARKER = "CATCHUP_DISPATCH_NOT_SCHEDULE";
 
 /** True when a catalog run is an audit-honest catch-up (not diagnostic dispatch). */
@@ -65,6 +72,25 @@ export const CATALOG_BUSY_STATUSES = new Set([
 export function isCatalogRunBusy(run) {
   if (!run || typeof run !== "object") return false;
   return CATALOG_BUSY_STATUSES.has(String(run.status || ""));
+}
+
+export function slotReserveActive(
+  now,
+  beforeMin = SLOT_RESERVE_BEFORE_MIN,
+  afterMin = SLOT_RESERVE_AFTER_MIN,
+) {
+  const t = now instanceof Date ? now : new Date(now);
+  const ms = t.getTime();
+  if (Number.isNaN(ms)) return false;
+  const dayStart = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+  for (const dayOffset of [-1, 0, 1]) {
+    for (const hour of SLOT_HOURS_UTC) {
+      const expected = dayStart + dayOffset * 86400000 + hour * 3600000 + 17 * 60000;
+      const deltaMin = (ms - expected) / 60000;
+      if (deltaMin >= -beforeMin && deltaMin <= afterMin) return true;
+    }
+  }
+  return false;
 }
 
 export function decideScheduleCatchup(opts = {}) {
@@ -115,6 +141,17 @@ export function decideScheduleCatchup(opts = {}) {
       mode: null,
       evidenceClass: "CURRENT_PRODUCTION",
       note: "PENDING_OBSERVATION alone must not trigger catch-up",
+    };
+  }
+  if (slotReserveActive(now)) {
+    return {
+      allow: false,
+      reason: "SLOT_WINDOW_RESERVED",
+      mode: null,
+      reserveBeforeMin: SLOT_RESERVE_BEFORE_MIN,
+      reserveAfterMin: SLOT_RESERVE_AFTER_MIN,
+      evidenceClass: "CURRENT_PRODUCTION",
+      note: "Natural :17 slot is inside the reserve window. Catch-up must not take the catalog concurrency group.",
     };
   }
 
