@@ -111,8 +111,8 @@ export function buildFeedInventoryDocument(opts = {}) {
     partnerSummaries.push({
       advertiserId: adv,
       partnerName: p.title || p.partnerName || p.displayNameCs || p.cjName || inv?.partnerName || null,
-      active: p.active !== false,
-      joined: p.joined !== false,
+      active: p.active === true,
+      joined: p.joined === true,
       hasFeed: Boolean(inv && inv.feedCount > 0),
       feedCount: inv?.feedCount || 0,
       declaredProductCountSum: inv?.declaredProductCountSum || 0,
