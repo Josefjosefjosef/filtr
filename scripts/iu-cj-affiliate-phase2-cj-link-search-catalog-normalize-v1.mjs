@@ -167,6 +167,7 @@ export function normalizeCjLinkToCatalogRecord(link, opts = {}) {
     blockers.push("untrusted_or_undocumented_affiliate_url");
   }
   if (timeWindow === "expired") blockers.push("expired");
+  else if (timeWindow !== "time_active") blockers.push(timeWindow);
   if (recordKind === CATALOG_RECORD_KIND.incomplete) blockers.push("incomplete_fields");
   if (partnerMap.manualReviewRequired) blockers.push("partner_manual_review");
   for (const b of assessment.publishBlockers || []) blockers.push(b);
