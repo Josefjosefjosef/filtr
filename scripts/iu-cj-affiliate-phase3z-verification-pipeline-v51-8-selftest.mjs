@@ -27,7 +27,7 @@ const full = {
   currentPrice: 1290,
   currency: "CZK",
   availability: "IN_STOCK",
-  affiliateUrl: "https://www.anrdoezrs.net/click-1",
+  affiliateUrl: "https://www.anrdoezrs.net/click-101883843-1-1",
   imageUrl: "https://cdn.example/lamp.jpg",
   language: "cs",
   sectionId: "aff-dum-zahrada",
@@ -52,6 +52,12 @@ const eligible = attestEligibility(
   { relationship: "joined", sourceRecord: full, czEligible: true, termsAccepted: true }
 );
 expect("full_record_eligible", eligible.verifiedEligible === true && eligible.state === VERIFICATION_STATE.VERIFIED_ELIGIBLE);
+
+const plainHttps = attestEligibility(
+  { advertiserId: "9", productId: "plain" },
+  { relationship: "joined", sourceRecord: { ...full, affiliateUrl: "https://example.com/item" }, czEligible: true, termsAccepted: true }
+);
+expect("plain_https_not_cj_click", plainHttps.verifiedEligible === false && plainHttps.missing.includes("affiliateUrl"));
 
 const backorder = attestEligibility(
   { advertiserId: "9", productId: "bo" },
