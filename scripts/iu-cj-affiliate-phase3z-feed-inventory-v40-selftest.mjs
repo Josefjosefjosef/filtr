@@ -48,6 +48,19 @@ const disabled = buildFeedInventoryDocument({
 assert(disabled.inventoryEnabled === false, "honest disabled");
 assert(disabled.counts.feedRows === 0, "no invented feeds");
 assert(disabled.partners[0].inventoryStatus === PARTNER_INVENTORY_STATUS.NOT_YET_INVENTORIED, "not yet");
+assert(disabled.partners[0].active === false, "missing active is not active");
+assert(disabled.partners[0].joined === false, "missing joined is not joined");
+
+const flags = buildFeedInventoryDocument({
+  inventoryEnabled: false,
+  feeds: [],
+  partners: [
+    { advertiserId: "8", title: "On", active: true, joined: true },
+    { advertiserId: "7", title: "Off", active: false, joined: false },
+  ],
+});
+assert(flags.partners[0].active === true && flags.partners[0].joined === true, "explicit joined");
+assert(flags.partners[1].active === false && flags.partners[1].joined === false, "explicit false");
 
 const merged = mergeFeedInventoryDocuments(
   doc,
