@@ -1,6 +1,7 @@
 import {
   decideScheduleCatchup,
   decideGapDeepen,
+  slotReserveActive,
   CATCHUP_COOLDOWN_HOURS,
   CATCHUP_COOLDOWN_HOURS_MULTI_MISS,
   MAX_CATCHUPS_PER_UTC_DAY,
@@ -337,5 +338,43 @@ const gapDispatchNo = decideGapDeepen({
   latestScheduleAgeHours: 8,
 });
 assert(gapDispatchNo.deepen === false && gapDispatchNo.reason === "NOT_SCHEDULE_OR_CATCHUP_REFRESH", "diagnostic no deepen");
+
+const reserveMiss = {
+  counts: { miss: 2 },
+  slots: [
+    { classification: "SLOT_MISS", hour: 18, expectedUtc: "2026-11-29T18:17:00Z" },
+    { classification: "SLOT_MISS", hour: 21, expectedUtc: "2026-11-29T21:17:00Z" },
+  ],
+};
+const denyBeforeSlot = decideScheduleCatchup({
+  now: new Date("2026-11-30T03:08:05Z"),
+  catalogInProgressCount: 0,
+  slotReport: reserveMiss,
+});
+assert(
+  denyBeforeSlot.allow === false && denyBeforeSlot.reason === "SLOT_WINDOW_RESERVED",
+  "03:08 reserve before 03:17",
+);
+const denyAfterSlot = decideScheduleCatchup({
+  now: new Date("2026-11-30T03:30:00Z"),
+  catalogInProgressCount: 0,
+  slotReport: reserveMiss,
+});
+assert(
+  denyAfterSlot.allow === false && denyAfterSlot.reason === "SLOT_WINDOW_RESERVED",
+  "03:30 still inside post-slot reserve",
+);
+const allowAfterReserve = decideScheduleCatchup({
+  now: new Date("2026-11-30T04:00:00Z"),
+  catalogInProgressCount: 0,
+  slotReport: reserveMiss,
+});
+assert(
+  allowAfterReserve.allow === true && allowAfterReserve.reason === "SLOT_MISS_BOUNDED_CATCHUP",
+  "04:00 catch-up allowed after reserve",
+);
+assert(slotReserveActive(new Date("2026-11-30T03:08:05Z")) === true, "reserve helper before");
+assert(slotReserveActive(new Date("2026-11-30T04:00:00Z")) === false, "reserve helper after");
+assert(MAX_CATCHUPS_PER_UTC_DAY === 6, "cap stays 6");
 
 console.log("PASS iu-cj-affiliate-phase3z-schedule-catchup-v44-selftest");
