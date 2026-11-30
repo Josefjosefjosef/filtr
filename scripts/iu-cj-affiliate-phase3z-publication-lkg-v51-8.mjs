@@ -44,12 +44,14 @@ export const LKG_VALIDATION_CLASS = Object.freeze({
   LKG_BLOCKED: "LKG_BLOCKED",
 });
 
-export function compoundProductKey(advertiserId, productId) {
-  return String(advertiserId || "") + "|" + String(productId || "");
+export function compoundProductKey(advertiserId, productId, productVariant) {
+  const base = String(advertiserId || "") + "|" + String(productId || "");
+  const variant = String(productVariant || "").trim();
+  return variant ? base + "|" + variant : base;
 }
 
 export function isPublicOfferEligible(product) {
-  if (!product || product.publicationReady === false) return false;
+  if (!product || product.publicationReady !== true) return false;
   if (product.publicOffer === false) return false;
   if (product.hideAsCurrent === true) return false;
   if (product.lkgPublicHold === true) return false;
@@ -76,7 +78,7 @@ export function collectUniqueProductMap(doc) {
       const adv = String(p.advertiserId || "");
       const pid = String(p.productId || "");
       if (!adv || !pid) continue;
-      const key = compoundProductKey(adv, pid);
+      const key = compoundProductKey(adv, pid, p.productVariant);
       if (!map.has(key)) {
         map.set(key, {
           key,
@@ -471,6 +473,9 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
   }
 
   const prevMap = collectUniqueProductMap(prevDoc);
+  const carryNowIso = opts.nowIso || new Date().toISOString();
+  const carryNowMs = Date.parse(carryNowIso);
+  const carryRetryMs = 3 * 60 * 60 * 1000;
   let heldPublic = 0;
   let publicEligibleCarried = 0;
   for (const row of delta.removed) {
@@ -532,6 +537,12 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
     const holdPublic = forceHold;
     const ageExceeded = row.ageExceeded === true || (Number(row.ageHours) >= 72);
     const recoveryMode = opts.recoveryMode === true;
+    const priorNextMs = Date.parse(prev.product?.nextCheckAt || "");
+    const nextCheckAt = Number.isFinite(priorNextMs)
+      ? prev.product.nextCheckAt
+      : Number.isFinite(carryNowMs)
+        ? new Date(carryNowMs + carryRetryMs).toISOString()
+        : null;
     // LKG carry must re-apply UTF-8 normalize: prior public titles may still hold
     // CP852 mojibake and toPublicProductCard is not re-run on carried rows.
     const titleN = normalizeCjProductText(prev.product?.title ?? prev.product?.name ?? null);
@@ -551,7 +562,7 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
         descriptionReason: descN.reason,
         appliedAt: "lkg_carry",
       },
-      publicationReady: true,
+      publicationReady: !holdPublic,
       publishable: !holdPublic,
       publicOffer: !holdPublic,
       lkgCarried: true,
@@ -588,6 +599,7 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
             : "LKG_CARRIED_PUBLICATION_ELIGIBLE",
       publicationClass: pubClass,
       sourceFreshLabelForbidden: true,
+      nextCheckAt,
     };
     const sectionKeys =
       prev.sectionKeys && prev.sectionKeys.size
@@ -626,10 +638,10 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
     for (const p of sec.products || []) {
       if (p.publicationReady === false) continue;
       products += 1;
-      unique.add(compoundProductKey(p.advertiserId, p.productId));
+      unique.add(compoundProductKey(p.advertiserId, p.productId, p.productVariant));
       if (isPublicOfferEligible(p)) {
         productsPublicEligible += 1;
-        uniquePublic.add(compoundProductKey(p.advertiserId, p.productId));
+        uniquePublic.add(compoundProductKey(p.advertiserId, p.productId, p.productVariant));
       }
     }
   }
@@ -1018,13 +1030,14 @@ export function releaseLkgHoldsAgainstSource(doc, sourceVerifiedKeys, opts = {})
 
   for (const sec of out.sections || []) {
     for (const p of sec.products || []) {
-      if (!p || p.publicationReady === false) continue;
-      const key = compoundProductKey(p.advertiserId, p.productId);
+      if (!p) continue;
       const isHold =
         p.lkgPublicHold === true ||
         p.publicOffer === false ||
         p.hideAsCurrent === true ||
         p.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD;
+      if (p.publicationReady === false && !isHold) continue;
+      const key = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (!isHold && !p.lkgCarried) continue;
       const firstSeen = !seen.has(key);
       if (firstSeen) seen.add(key);
@@ -1061,6 +1074,7 @@ export function releaseLkgHoldsAgainstSource(doc, sourceVerifiedKeys, opts = {})
       p.hideAsCurrent = false;
       p.publicOffer = true;
       p.publishable = true;
+      p.publicationReady = true;
       p.publicationEligibility = PUBLICATION_ELIGIBILITY.PUBLICATION_ELIGIBLE;
       p.freshnessStatus = "SOURCE_VERIFIED";
       p.freshnessReason = "LKG_HOLD_RELEASED_SOURCE_MATCH";
@@ -1092,7 +1106,7 @@ export function releaseLkgHoldsAgainstSource(doc, sourceVerifiedKeys, opts = {})
     for (const p of sec.products || []) {
       if (!isPublicOfferEligible(p)) continue;
       productsPublicEligible += 1;
-      uniquePublic.add(compoundProductKey(p.advertiserId, p.productId));
+      uniquePublic.add(compoundProductKey(p.advertiserId, p.productId, p.productVariant));
     }
   }
   out.stats = {
@@ -1131,6 +1145,9 @@ export const PUBLIC_GROWTH_BUDGET_SCHEMA = "iu-cj-affiliate-phase3z-public-growt
 /** Sidecar artifact — full deferred-new keys (offers JSON keeps sample ≤200). */
 export const DEFERRED_NEW_LEDGER_SCHEMA = "iu-affiliate-cj-deferred-new-ledger-v51";
 export const DEFERRED_NEW_LEDGER_FILENAME = "iu-affiliate-cj-deferred-new-ledger-v51.json";
+/** Keys-only gzip companion (see iu-cj-affiliate-deferred-new-keys-persist-v51-8.mjs). */
+export const DEFERRED_NEW_KEYS_JSONL_GZ = "iu-affiliate-cj-deferred-new-keys-v51.jsonl.gz";
+export const DEFERRED_NEW_KEYS_META_FILENAME = "iu-affiliate-cj-deferred-new-keys-v51.meta.json";
 
 /**
  * Build durable deferred-new ledger document (keys + reasons).
@@ -1304,7 +1321,7 @@ export function applyPublicGrowthBudget(nextDoc, prevDoc, opts = {}) {
   for (const sec of doc.sections || []) {
     for (const p of sec.products || []) {
       if (!isPublicOfferEligible(p)) continue;
-      const key = compoundProductKey(p.advertiserId, p.productId);
+      const key = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (!key || key === "|" || prevMap.has(key) || seenNew.has(key)) continue;
       if (requirePrice && !(Number(p.currentPrice) > 0)) continue;
       seenNew.add(key);
@@ -1335,7 +1352,7 @@ export function applyPublicGrowthBudget(nextDoc, prevDoc, opts = {}) {
     if (!Array.isArray(sec.products)) continue;
     sec.products = sec.products.filter((p) => {
       if (!p || p.publicationReady === false) return true;
-      const key = compoundProductKey(p.advertiserId, p.productId);
+      const key = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (prevMap.has(key)) return true;
       // LKG carry / unauthorized-loss recovery restores prior public identities — not DEFERRED_NEW growth.
       if (p.lkgCarried === true || p.lkgRecovered === true) return true;
@@ -1351,7 +1368,7 @@ export function applyPublicGrowthBudget(nextDoc, prevDoc, opts = {}) {
   for (const sec of doc.sections || []) {
     for (const p of sec.products || []) {
       if (!isPublicOfferEligible(p)) continue;
-      u.add(compoundProductKey(p.advertiserId, p.productId));
+      u.add(compoundProductKey(p.advertiserId, p.productId, p.productVariant));
     }
   }
   uniquePublic = u.size;
@@ -1376,7 +1393,7 @@ export function applyPublicGrowthBudget(nextDoc, prevDoc, opts = {}) {
   for (const sec of doc.sections || []) {
     for (const p of sec.products || []) {
       if (!p) continue;
-      const k = compoundProductKey(p.advertiserId, p.productId);
+      const k = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (k && k !== "|") productsByKey.set(k, p);
     }
   }
@@ -1403,7 +1420,11 @@ export function applyPublicGrowthBudget(nextDoc, prevDoc, opts = {}) {
     deferredDecisionLedgerSample: deferredLedgerSample,
     deferredNewLedgerSchema: DEFERRED_NEW_LEDGER_SCHEMA,
     deferredNewLedgerFile: DEFERRED_NEW_LEDGER_FILENAME,
+    deferredNewKeysFile: DEFERRED_NEW_KEYS_JSONL_GZ,
+    deferredNewKeysMetaFile: DEFERRED_NEW_KEYS_META_FILENAME,
     deferredNewKeysPersistedInOffers: opts.attachDeferredNewKeys === true,
+    deferredNewKeysPersistedSidecar: false,
+    deferredNewKeysForPublicPages: false,
     note:
       deferredNew.length > 0
         ? "ROUTINE_SAFE_NEW_PRODUCT capped; remainder is EXCEPTIONAL_GROWTH (owner approval / cumulative budget)."

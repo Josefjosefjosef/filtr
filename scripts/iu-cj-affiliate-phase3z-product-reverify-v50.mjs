@@ -25,10 +25,23 @@ export const REVERIFY_CLASS = Object.freeze({
   KEEP_PENDING: "KEEP_PENDING",
 });
 
+export function reverifyIdentityKey(advertiserId, productId, productVariant) {
+  const base = compoundIdentity(advertiserId, productId);
+  const variant = String(productVariant || "").trim();
+  return variant ? base + "|" + variant : base;
+}
+
 function mapGet(m, k) {
   if (!m) return null;
   if (typeof m.get === "function") return m.get(k) || null;
   return m[k] || null;
+}
+
+function refreshCoversDueCheck(ref, product, nowMs) {
+  const due = Date.parse(product?.nextCheckAt || "");
+  if (!Number.isFinite(due) || due > nowMs) return true;
+  const stamp = Date.parse(ref?.fetchedAt || ref?.verifiedAt || ref?.at || "");
+  return Number.isFinite(stamp) && stamp >= due;
 }
 
 /**
@@ -36,6 +49,7 @@ function mapGet(m, k) {
  */
 export function buildProductReverifyLedger(opts = {}) {
   const nowIso = opts.nowIso || new Date().toISOString();
+  const nowMs = Date.parse(nowIso);
   const runId = opts.runId != null ? String(opts.runId) : null;
   const sha = opts.sha || null;
   const doc = opts.doc || {};
@@ -52,7 +66,7 @@ export function buildProductReverifyLedger(opts = {}) {
       const adv = p.advertiserId != null ? String(p.advertiserId) : "";
       const pid = p.productId != null ? String(p.productId) : "";
       if (!adv || !pid) continue;
-      const key = compoundIdentity(adv, pid);
+      const key = reverifyIdentityKey(adv, pid, p.productVariant);
       if (seen.has(key)) continue;
       seen.add(key);
 
@@ -90,7 +104,7 @@ export function buildProductReverifyLedger(opts = {}) {
       let sourceMatchResult = "NOT_ATTEMPTED";
       let reverifyAttempted = false;
       let publicationDecision =
-        p.publicationReady === false ? "HOLD_OR_HIDE" : "KEEP_PUBLISHED";
+        p.publicationReady === true ? "KEEP_PUBLISHED" : "HOLD_OR_HIDE";
       let economicChange = false;
       let formatOnlyChange = false;
       let availabilityChange = false;
@@ -104,6 +118,10 @@ export function buildProductReverifyLedger(opts = {}) {
       } else if (p.keepPending === true || p.freshnessReason === "KEEP_PENDING") {
         classification = REVERIFY_CLASS.KEEP_PENDING;
         publicationDecision = "KEEP_PENDING";
+      } else if (ref && !refreshCoversDueCheck(ref, p, nowMs)) {
+        classification = REVERIFY_CLASS.RETRY_PENDING;
+        sourceMatchResult = "OLD_REFRESH_NOT_CURRENT";
+        reverifyAttempted = false;
       } else if (ref) {
         sourceMatchResult = "SOURCE_MATCHED";
         reverifyAttempted = true;
@@ -196,6 +214,7 @@ export function buildProductReverifyLedger(opts = {}) {
       rows.push({
         advertiserId: adv,
         productId: pid,
+        productVariant: String(p.productVariant || "").trim() || null,
         compoundIdentity: key,
         feedId: p.feedId != null ? p.feedId : null,
         sectionKey: sec.sectionKey || null,
@@ -238,7 +257,7 @@ export function buildProductReverifyLedger(opts = {}) {
 
   const previouslyKnown = [...previousByKey.keys?.() ? previousByKey.keys() : Object.keys(previousByKey || {})].length;
   // Honest attempted: coverage or refresh presence
-  const attemptedReverify = rows.filter((r) => mapGet(coverageByKey, r.compoundIdentity) || mapGet(refreshedByKey, r.compoundIdentity)).length;
+  const attemptedReverify = rows.filter((r) => r.reverifyAttempted === true).length;
   const sourceMatched = rows.filter((r) => r.sourceMatchResult === "SOURCE_MATCHED").length;
   const successfullyReverified = rows.filter((r) => r.successfullyReverified).length;
   const crossRunPriceComparable = rows.filter((r) => r.crossRunPriceComparable).length;
@@ -691,7 +710,7 @@ export function indexProductsByCompoundIdentity(doc) {
       const adv = p.advertiserId != null ? String(p.advertiserId) : "";
       const pid = p.productId != null ? String(p.productId) : "";
       if (!adv || !pid) continue;
-      const key = compoundIdentity(adv, pid);
+      const key = reverifyIdentityKey(adv, pid, p.productVariant);
       if (!m.has(key)) m.set(key, p);
     }
   }

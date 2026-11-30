@@ -37,8 +37,8 @@ function availabilityOk(product) {
   if (cls === "IN_STOCK" || cls === "PREORDER" || cls === "BACKORDER") return true;
   if (cls === "OUT_OF_STOCK" || cls === "OOS" || cls === "UNAVAILABLE") return false;
   const raw = String(product?.availability || "");
-  if (!raw) return true; // missing → do not hard-reject in shadow (HOLD path handles)
-  if (/(out[_ ]?of[_ ]?stock|sold[_ ]?out|nedostupn|unavailable)/i.test(raw)) return false;
+  if (!raw) return false;
+  if (/(out[_ ]?of[_ ]?stock|sold[_ ]?out|nedostupn|unavailable|not[_ ]?in[_ ]?stock|not[_ ]?available|není skladem|neni skladem)/i.test(raw)) return false;
   return IN_STOCK_RE.test(raw) || raw.toLowerCase() === "in_stock";
 }
 
@@ -55,12 +55,19 @@ function czEligibilityOk(product) {
   return true;
 }
 
+export function shadowIdentityKey(product) {
+  const base = compoundProductKey(product?.advertiserId, product?.productId);
+  const variant = String(product?.productVariant || "").trim();
+  if (!variant || base === "|") return base;
+  return base + "|" + variant;
+}
+
 function normalizeDurableMap(durableProducts) {
   if (!durableProducts) return {};
   if (Array.isArray(durableProducts)) {
     const map = {};
     for (const p of durableProducts) {
-      const key = compoundProductKey(p?.advertiserId, p?.productId);
+      const key = shadowIdentityKey(p);
       if (key && key !== "|") map[key] = p;
     }
     return map;
@@ -120,7 +127,7 @@ export function reconstructDeferredCandidatesFromDurable(opts = {}) {
     if (!raw) continue;
     if (String(raw.publicationEligibility || "") !== "PUBLICATION_ELIGIBLE") continue;
     if (raw.publicOffer === false) continue;
-    if (raw.publicationReady === false) continue;
+    if (raw.publicationReady !== true) continue;
     if (raw.hideAsCurrent === true || raw.lkgPublicHold === true) continue;
     durablePeTotal += 1;
     if (publicMap.has(key)) continue;
@@ -163,7 +170,7 @@ export function validateShadowCandidate(product, opts = {}) {
   const partners = opts.partnerById instanceof Map ? opts.partnerById : partnerIndex(opts.joinedPartners);
   const adv = String(product?.advertiserId || "");
   const pid = String(product?.productId || "");
-  const key = compoundProductKey(adv, pid);
+  const key = shadowIdentityKey(product);
   const partner = partners.get(adv) || null;
   const category =
     product?.sectionKey ||
@@ -193,7 +200,7 @@ export function validateShadowCandidate(product, opts = {}) {
   if (product?.publicationEligibility === "PUBLICATION_BLOCKED") {
     return { ok: false, hold: false, rejectReason: "PUBLICATION_BLOCKED", category, partner, key };
   }
-  if (product?.publicationReady === false || product?.publicOffer === false) {
+  if (product?.publicationReady !== true || product?.publicOffer === false) {
     return { ok: false, hold: true, rejectReason: "NOT_PUBLIC_READY", category, partner, key };
   }
   return { ok: true, hold: false, rejectReason: null, category, partner, key };
@@ -221,9 +228,11 @@ function ensureSection(doc, product, partner) {
 }
 
 function toOfferProduct(raw) {
+  const variant = String(raw.productVariant || "").trim();
   return {
     advertiserId: String(raw.advertiserId),
     productId: String(raw.productId),
+    ...(variant ? { productVariant: variant } : {}),
     partnerName: raw.partnerName || null,
     sectionKey: raw.sectionKey || null,
     title: raw.title || `P-${raw.productId}`,
@@ -235,7 +244,7 @@ function toOfferProduct(raw) {
     availability: raw.availability || raw.availabilityClass || "IN_STOCK",
     availabilityClass: raw.availabilityClass || null,
     affiliateUrl: raw.affiliateUrl,
-    publicationReady: raw.publicationReady !== false,
+    publicationReady: raw.publicationReady === true,
     publicOffer: raw.publicOffer !== false,
     publicationEligibility: raw.publicationEligibility || "PUBLICATION_ELIGIBLE",
     hideAsCurrent: raw.hideAsCurrent === true,
@@ -427,7 +436,7 @@ export function runGrowthShadowMode(opts = {}) {
         if (!Array.isArray(sec.products)) continue;
         sec.products = sec.products.filter((p) => {
           if (!isPublicOfferEligible(p)) return true;
-          const k = compoundProductKey(p.advertiserId, p.productId);
+          const k = shadowIdentityKey(p);
           if (prevPublicKeys.has(k)) return true;
           if (p.lkgCarried === true || p.lkgRecovered === true) return true;
           return !drop.has(k);
@@ -509,6 +518,7 @@ export function runGrowthShadowMode(opts = {}) {
     wroteProjectsData: false,
     uncappedShadow: uncappedShadow === true,
     growthGateStillLocked: true,
+    shadowDoc: working,
     productionNote:
       "Shadow mode never sets IU_CJ_PUBLIC_GROWTH_UNCAPPED and never publishes deferred products to production.",
     iterations: iterationRows.length,
