@@ -22,7 +22,9 @@ export function catalogIdentity(item) {
           ? item.offerId
           : ""
   ).trim();
-  return { kind, advertiserId, itemId, key: kind + "|" + advertiserId + "|" + itemId };
+  const variant = String(item && item.productVariant != null ? item.productVariant : "").trim();
+  const key = kind + "|" + advertiserId + "|" + itemId + (variant ? "|" + variant : "");
+  return { kind, advertiserId, itemId, key };
 }
 
 function dueMs(item, nowMs) {
@@ -245,7 +247,9 @@ export function propagateIdentityVerification(rows, result) {
       next.push(row);
       continue;
     }
-    if (row.productVariant && String(row.productVariant) !== String(result.productVariant || "")) {
+    const rowVariant = String(row.productVariant || "").trim();
+    const resultVariant = String(result.productVariant || "").trim();
+    if (rowVariant !== resultVariant) {
       next.push(row);
       continue;
     }

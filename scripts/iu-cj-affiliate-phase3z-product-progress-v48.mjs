@@ -445,6 +445,7 @@ export function collectChangeRowsFromOffersDoc(doc, opts = {}) {
     for (const p of sec.products || []) {
       const adv = p.advertiserId != null ? String(p.advertiserId) : "";
       const pid = p.productId != null ? String(p.productId) : "";
+      const variant = String(p.productVariant || "").trim();
       if (!adv || !pid) continue;
 
       const stampedEconomic = Boolean(p.priceChangedAt && p.previousPrice != null);
@@ -467,6 +468,7 @@ export function collectChangeRowsFromOffersDoc(doc, opts = {}) {
           const row = {
             advertiserId: adv,
             productId: pid,
+            ...(variant ? { productVariant: variant } : {}),
             previousRawPrice: prevRaw,
             currentRawPrice: p.currentPrice,
             previousPrice: prevRaw,
@@ -483,7 +485,7 @@ export function collectChangeRowsFromOffersDoc(doc, opts = {}) {
             publicationTimestamp: nowIso,
             runId,
             changeClassification: classification,
-            publicationResult: p.publicationReady === false ? "NOT_READY" : "PUBLISHED_CARD",
+            publicationResult: p.publicationReady === true ? "PUBLISHED_CARD" : "NOT_READY",
           };
 
           if (economic || classification === PRICE_CHANGE_CLASS.PRICE_CHANGED) {
@@ -506,12 +508,13 @@ export function collectChangeRowsFromOffersDoc(doc, opts = {}) {
           availabilityChanges.push({
             advertiserId: adv,
             productId: pid,
+            ...(variant ? { productVariant: variant } : {}),
             previousAvailability: p.previousAvailability,
             currentAvailability: p.availability ?? null,
             source: p.availabilityChangeSource || "cj_product_refresh",
             verificationTime: p.verifiedAt || p.availabilityChangedAt || null,
             runId,
-            publicationDecision: p.publicationReady === false ? "HOLD_OR_HIDE" : "KEEP_PUBLISHED",
+            publicationDecision: p.publicationReady === true ? "KEEP_PUBLISHED" : "HOLD_OR_HIDE",
             hysteresisState: p.hysteresisState || null,
           });
         }
