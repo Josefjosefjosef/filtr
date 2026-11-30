@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fails = [];
@@ -83,18 +84,7 @@ ok(
 const buttons = Array.isArray(staticCatalog.buttons) ? staticCatalog.buttons : [];
 ok("static_buttons_present", buttons.length >= 175, String(buttons.length));
 const urls = buttons.map((b) => String(b.url || ""));
-const cjHostOk = /^(www\.)?(kqzyfj|anrdoezrs|tkqlhce|dpbolvw|jdoqocy|ftjcfx|lduhtrp|tqlkg|qksrv|pntra|gopjn|pjtra|pntrac|pjatr|pntrs)\.(com|net)$/i;
-const badUrls = [];
-for (const u of urls) {
-  try {
-    const parsed = new URL(u);
-    if (parsed.protocol !== "https:" || !cjHostOk.test(parsed.host) || !/\/click-\d+-\d+/.test(parsed.pathname)) {
-      badUrls.push(u);
-    }
-  } catch {
-    badUrls.push(u);
-  }
-}
+const badUrls = urls.filter((url) => !isCjTrackingUrl(url));
 ok("static_urls_cj_click", badUrls.length === 0, badUrls.slice(0, 5).join("|"));
 const ids = buttons.map((b) => String(b.advertiserId || ""));
 ok("no_duplicate_advertiser_ids", new Set(ids).size === ids.length, String(ids.length - new Set(ids).size));
