@@ -236,7 +236,7 @@ for (const [i, fixture] of ALL_CONTENT_FIXTURES.entries()) {
     termsSummary: d.discountPercent ? "Sleva " + d.discountPercent + " % (fixture)" : "Akce (fixture)",
     validTo: d.validityEnd || null,
     confidence: "high",
-    czUsable: d.territory?.czEligible !== false,
+    czUsable: d.territory?.czEligible === true,
     title: "fixture-" + fixture.id,
   }));
   allEvents.push(...evs);
@@ -245,6 +245,18 @@ for (const [i, fixture] of ALL_CONTENT_FIXTURES.entries()) {
   row.ok = failures.length === f0;
   fixtureRows.push(row);
 }
+
+allEvents.push({
+  uid: 99001,
+  eventType: AI_EVENT_TYPE.COUPON_NEW,
+  advertiserId: "5277391",
+  couponCode: "CZEXPLICIT",
+  termsSummary: "Sleva 10 % na vybrane zbozi, min. 500 Kc",
+  validTo: "2099-12-31T23:59:59Z",
+  confidence: "high",
+  czUsable: true,
+  title: "explicit-cz",
+});
 
 // 8) reconcile / publish simulation (DISARMED vs in-memory armed simulation)
 const reconcileBase = {
@@ -272,6 +284,10 @@ expect("publish:disarmed_reason_not_armed", disarmed.holds.some((h) => h.reason 
 expect("publish:unjoined_held", disarmed.holds.some((h) => h.reason === "advertiser_not_joined") || unjoinedEvents.length === 0);
 expect("publish:armed_sim_publishes_joined_only", armedSim.counts.emailOnlyPublishable > 0 && armedSim.emailOnlyPublishable.every((p) => Object.keys(PARTNER_URLS).includes(String(p.advertiserId))), publish.armedSimulationInMemory);
 expect("publish:armed_sim_uses_partner_url_only", armedSim.emailOnlyPublishable.every((p) => Object.values(PARTNER_URLS).includes(p.affiliateUrl)));
+expect(
+  "publish:armed_sim_only_explicit_cz",
+  armedSim.emailOnlyPublishable.every((p) => allEvents.some((e) => e.uid === p.uid && e.czUsable === true))
+);
 expect("publish:fixture_links_never_emitted", armedSim.emailOnlyStagingLinks.length === 0, armedSim.emailOnlyStagingLinks.length);
 expect("publish:no_email_body_url_leak", !JSON.stringify(armedSim).includes("shop.example"));
 const publishSimOk = !failures.some((f) => f.id.startsWith("publish:"));
