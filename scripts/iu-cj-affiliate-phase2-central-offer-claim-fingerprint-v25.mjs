@@ -108,7 +108,7 @@ export function nextClaimSequence(priorClaimJson, contentFp, evidenceFp, offerAs
     };
   }
   const contentChanged = priorFp !== contentFp || priorEv !== evidenceFp;
-  const materialChange = revisionAllowsCanonicalUpdate !== false && (contentChanged || offerAssignmentChanged);
+  const materialChange = revisionAllowsCanonicalUpdate === true && (contentChanged || offerAssignmentChanged);
   if (!materialChange) {
     return {
       claimSequence: priorSeq,
