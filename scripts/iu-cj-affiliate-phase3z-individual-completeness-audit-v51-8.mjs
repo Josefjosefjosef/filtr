@@ -17,6 +17,7 @@
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { readFileSync } from "node:fs";
+import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
 
 export const INDIVIDUAL_COMPLETENESS_SCHEMA =
   "iu-cj-affiliate-phase3z-individual-completeness-audit-v51-8";
@@ -65,6 +66,12 @@ export function isHttpsUrl(raw) {
   }
 }
 
+function trackingProblems(raw, httpsCode, cjCode) {
+  if (!isHttpsUrl(raw)) return [httpsCode];
+  if (!isCjTrackingUrl(raw)) return [cjCode];
+  return [];
+}
+
 function offerKey(row) {
   return row?.offerId ?? row?.id ?? null;
 }
@@ -109,7 +116,7 @@ export function auditCouponCompleteness(coupons) {
     missing.push(...advertiserProblems(row));
     missing.push(...datesProblems(row));
     if (!nonEmptyString(row?.affiliateUrl)) missing.push("deepLink_missing");
-    else if (!isHttpsUrl(row.affiliateUrl)) missing.push("deepLink_not_https_url");
+    else missing.push(...trackingProblems(row.affiliateUrl, "deepLink_not_https_url", "deepLink_not_cj_tracking"));
     return {
       kind: "coupon",
       index,
@@ -165,7 +172,7 @@ export function auditActionButtons(actions, opts = {}) {
     if (!nonEmptyString(row?.title)) missing.push("title_missing");
     missing.push(...advertiserProblems(row));
     if (!nonEmptyString(row?.affiliateUrl)) missing.push("buttonUrl_missing");
-    else if (!isHttpsUrl(row.affiliateUrl)) missing.push("buttonUrl_not_https_url");
+    else missing.push(...trackingProblems(row.affiliateUrl, "buttonUrl_not_https_url", "buttonUrl_not_cj_tracking"));
     if (id == null) missing.push("offerId_missing");
 
     const flags = [];
@@ -263,7 +270,7 @@ export function auditProductCards(products, opts = {}) {
     if (price == null || price === "") missing.push("price_missing");
     else if (!Number.isFinite(priceNum) || priceNum <= 0) missing.push("price_invalid");
     if (!nonEmptyString(row?.affiliateUrl)) missing.push("link_missing");
-    else if (!isHttpsUrl(row.affiliateUrl)) missing.push("link_not_https_url");
+    else missing.push(...trackingProblems(row.affiliateUrl, "link_not_https_url", "link_not_cj_tracking"));
     return {
       kind: "product",
       index,
@@ -338,7 +345,7 @@ export function runIndividualCompletenessSelftest() {
     partnerName: "Shop A",
     validFrom: "2026-11-01 00:00:00.0",
     validTo: "2026-12-01 00:00:00.0",
-    affiliateUrl: "https://www.example.com/click-1-c1",
+    affiliateUrl: "https://www.anrdoezrs.net/click-101883843-111-1",
   };
   const couponDoc = [
     okCoupon,
@@ -348,22 +355,24 @@ export function runIndividualCompletenessSelftest() {
     { ...okCoupon, offerId: "c5", validFrom: "2026-12-02 00:00:00.0" },
     { ...okCoupon, offerId: "c6", affiliateUrl: "http://insecure.example/x" },
     { ...okCoupon, offerId: "c7", affiliateUrl: null },
+    { ...okCoupon, offerId: "c8", affiliateUrl: "https://www.example.com/click-1-c8" },
   ];
   const ca = auditCouponCompleteness(couponDoc);
-  assert(ca.total === 7 && ca.complete === 1 && ca.incomplete === 6, "coupon counts");
+  assert(ca.total === 8 && ca.complete === 1 && ca.incomplete === 7, "coupon counts");
   assert(ca.rows[1].missing.includes("couponCode_missing"), "coupon code missing");
   assert(ca.rows[2].missing.includes("advertiserId_missing") && ca.rows[2].missing.includes("partnerName_missing"), "coupon advertiser");
   assert(ca.rows[3].missing.includes("validFrom_missing") && ca.rows[3].missing.includes("validTo_unparseable"), "coupon dates");
   assert(ca.rows[4].missing.includes("dates_inverted"), "coupon inverted");
   assert(ca.rows[5].missing.includes("deepLink_not_https_url"), "coupon http link");
   assert(ca.rows[6].missing.includes("deepLink_missing"), "coupon link missing");
+  assert(ca.rows[7].missing.includes("deepLink_not_cj_tracking"), "coupon plain https");
 
   const okAction = {
     offerId: "a1",
     title: "Black Week",
     advertiserId: "222",
     partnerName: "Shop B",
-    affiliateUrl: "https://www.example.com/click-1-a1",
+    affiliateUrl: "https://www.dpbolvw.net/click-101883843-222-1",
     publicationReady: true,
     publishable: true,
     fixtureOnly: false,
@@ -371,19 +380,21 @@ export function runIndividualCompletenessSelftest() {
   };
   const actions = [
     okAction,
-    { ...okAction, offerId: "a2", title: "", affiliateUrl: "https://www.example.com/click-1-a2" },
-    { ...okAction, offerId: "a3", publishable: false, affiliateUrl: "https://www.example.com/click-1-a3" },
-    { ...okAction, offerId: "a4", blockers: ["x"], affiliateUrl: "https://www.example.com/click-1-a4" },
-    { ...okAction, offerId: "a1", affiliateUrl: "https://www.example.com/click-1-dup" },
-    { ...okAction, offerId: "c1", affiliateUrl: "https://www.example.com/click-1-also" },
+    { ...okAction, offerId: "a2", title: "", affiliateUrl: "https://www.dpbolvw.net/click-101883843-222-2" },
+    { ...okAction, offerId: "a3", publishable: false, affiliateUrl: "https://www.dpbolvw.net/click-101883843-222-3" },
+    { ...okAction, offerId: "a4", blockers: ["x"], affiliateUrl: "https://www.dpbolvw.net/click-101883843-222-4" },
+    { ...okAction, offerId: "a1", affiliateUrl: "https://www.dpbolvw.net/click-101883843-222-5" },
+    { ...okAction, offerId: "c1", affiliateUrl: "https://www.dpbolvw.net/click-101883843-222-6" },
+    { ...okAction, offerId: "a8", affiliateUrl: "https://www.example.com/click-1-a8" },
   ];
   const aa = auditActionButtons(actions, {
     coupons: [okCoupon],
     buttons: [{ offerId: "a1" }, { offerId: "ghost" }, { offerId: "a3" }],
   });
-  assert(aa.total === 6, "action total");
+  assert(aa.total === 7, "action total");
   assert(aa.counts.BUTTON_OK === 3, "action ok count: " + aa.counts.BUTTON_OK);
-  assert(aa.counts.BUTTON_MISSING_FIELDS === 1, "action missing fields");
+  assert(aa.counts.BUTTON_MISSING_FIELDS === 2, "action missing fields");
+  assert(aa.rows[6].missing.includes("buttonUrl_not_cj_tracking"), "action plain https");
   assert(aa.counts.NOT_PUBLISHED === 2, "action not published");
   assert(aa.counts.ORPHAN_BUTTON === 2, "orphan buttons (ghost + unpublished a3)");
   assert(aa.duplicates === 1, "duplicate offerId");
@@ -394,7 +405,7 @@ export function runIndividualCompletenessSelftest() {
     productKey: "p1",
     title: "Škrabadlo Housenka 50x22x9cm",
     currentPrice: 419,
-    affiliateUrl: "https://www.example.com/click-1?url=x",
+    affiliateUrl: "https://www.jdoqocy.com/click-101883843-333-1",
   };
   const mojibake = "PAOLA n┼Ĺi pizsama bambuszb├│l";
   assert(countBoxDrawing(mojibake) === 4 || countBoxDrawing(mojibake) > 0, "box drawing detection");
@@ -407,15 +418,17 @@ export function runIndividualCompletenessSelftest() {
       { ...okProduct, productKey: "p4", currentPrice: 0 },
       { ...okProduct, productKey: "p5", affiliateUrl: "" },
       { ...okProduct, productKey: "p6", title: "" },
+      { ...okProduct, productKey: "p7", affiliateUrl: "https://www.example.com/item" },
     ],
     { sampleSize: 0 },
   );
-  assert(pa.sampled === 6 && pa.complete === 1 && pa.incomplete === 5, "product counts");
+  assert(pa.sampled === 7 && pa.complete === 1 && pa.incomplete === 6, "product counts");
   assert(pa.titlesWithBoxDrawing === 1 && pa.boxDrawingCharsTotal === countBoxDrawing(mojibake), "box counts");
   assert(pa.rows[2].missing.includes("price_missing"), "price missing");
   assert(pa.rows[3].missing.includes("price_invalid"), "price invalid");
   assert(pa.rows[4].missing.includes("link_missing"), "link missing");
   assert(pa.rows[5].missing.includes("title_missing"), "title missing");
+  assert(pa.rows[6].missing.includes("link_not_cj_tracking"), "product plain https");
 
   const big = Array.from({ length: 1000 }, (_, i) => ({ ...okProduct, productKey: "k" + i }));
   const s1 = strideSample(big, 10);
