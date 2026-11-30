@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { isEndedApiDownFalsePositive } from "./iu-cj-affiliate-phase3z-partner-lifecycle-audit-v51-8.mjs";
 
 export const JOINED_ENDED_INVENTORY_SCHEMA = "iu-cj-affiliate-joined-ended-inventory-v1";
+export const DURABLE_PREVIOUS_REGISTRY_SCHEMA = "iu-cj-durable-previous-partner-registry-v1";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const DEFAULT_REGISTRY_PATH = path.join(
@@ -214,19 +215,83 @@ function readJson(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
 
+function isInsideRepo(dest) {
+  const resolved = path.resolve(dest);
+  const root = path.resolve(ROOT);
+  return resolved === root || resolved.startsWith(root + path.sep);
+}
+
+export function snapshotDurablePreviousRegistry(registry) {
+  if (!isCjAuthoritativeRegistry(registry)) {
+    return { ok: false, reason: "not_cj_authoritative", snapshot: null };
+  }
+  const partners = [];
+  const seen = new Set();
+  for (const partner of Array.isArray(registry.partners) ? registry.partners : []) {
+    const id = idOf(partner);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    partners.push({
+      advertiserId: id,
+      relationshipStatus: normalizeRelationshipStatus(partner.relationshipStatus),
+    });
+  }
+  return {
+    ok: true,
+    reason: "ok",
+    snapshot: {
+      schema: DURABLE_PREVIOUS_REGISTRY_SCHEMA,
+      generatedAt: registry.generatedAt ?? null,
+      sourceKind: registry.stagingMeta?.sourceKind ?? null,
+      partners,
+    },
+  };
+}
+
+export function writeDurablePreviousRegistry(registry, dest) {
+  if (!dest) return { ok: false, reason: "missing_dest" };
+  if (isInsideRepo(dest)) return { ok: false, reason: "repo_write_refused" };
+  const snap = snapshotDurablePreviousRegistry(registry);
+  if (!snap.ok) return snap;
+  const resolved = path.resolve(dest);
+  fs.mkdirSync(path.dirname(resolved), { recursive: true });
+  const tmp = resolved + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(snap.snapshot));
+  fs.renameSync(tmp, resolved);
+  return { ok: true, reason: "written", partners: snap.snapshot.partners.length };
+}
+
+export function readDurablePreviousRegistry(dest) {
+  if (!dest || !fs.existsSync(dest)) return { ok: false, reason: "missing", registry: null };
+  try {
+    const value = JSON.parse(fs.readFileSync(dest, "utf8"));
+    if (!value || value.schema !== DURABLE_PREVIOUS_REGISTRY_SCHEMA || !Array.isArray(value.partners)) {
+      return { ok: false, reason: "unreadable", registry: null };
+    }
+    return { ok: true, reason: "ok", registry: value };
+  } catch {
+    return { ok: false, reason: "unreadable", registry: null };
+  }
+}
+
 /** Read-only load of committed artifacts (offline). */
 export function loadInventoryFromArtifacts(env = process.env) {
   const registryPath = env.IU_CJ_REGISTRY_PATH || DEFAULT_REGISTRY_PATH;
   const offersPath = env.IU_CJ_OFFERS_PUBLIC_PATH || DEFAULT_OFFERS_PUBLIC_PATH;
-  const prevPath = env.IU_CJ_PREVIOUS_REGISTRY_PATH || null;
+  const explicitPrev = env.IU_CJ_PREVIOUS_REGISTRY_PATH || null;
+  const durablePrev = explicitPrev ? null : env.IU_CJ_DURABLE_PREVIOUS_REGISTRY_PATH || null;
   let previousRegistry = null;
   let previousUnreadable = false;
-  if (prevPath) {
+  if (explicitPrev) {
     try {
-      previousRegistry = readJson(prevPath);
+      previousRegistry = readJson(explicitPrev);
     } catch {
       previousUnreadable = true; // never infer ENDED from a missing/corrupt previous registry
     }
+  } else if (durablePrev) {
+    const read = readDurablePreviousRegistry(durablePrev);
+    if (read.reason === "unreadable") previousUnreadable = true;
+    else if (read.ok) previousRegistry = read.registry;
   }
   const inv = buildJoinedEndedInventory({
     registry: readJson(registryPath),
