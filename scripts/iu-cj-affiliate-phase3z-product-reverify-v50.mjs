@@ -37,11 +37,19 @@ function mapGet(m, k) {
   return m[k] || null;
 }
 
+function refreshCoversDueCheck(ref, product, nowMs) {
+  const due = Date.parse(product?.nextCheckAt || "");
+  if (!Number.isFinite(due) || due > nowMs) return true;
+  const stamp = Date.parse(ref?.fetchedAt || ref?.verifiedAt || ref?.at || "");
+  return Number.isFinite(stamp) && stamp >= due;
+}
+
 /**
  * Build per-product reverify rows from current offers doc + refresh coverage/maps.
  */
 export function buildProductReverifyLedger(opts = {}) {
   const nowIso = opts.nowIso || new Date().toISOString();
+  const nowMs = Date.parse(nowIso);
   const runId = opts.runId != null ? String(opts.runId) : null;
   const sha = opts.sha || null;
   const doc = opts.doc || {};
@@ -110,6 +118,10 @@ export function buildProductReverifyLedger(opts = {}) {
       } else if (p.keepPending === true || p.freshnessReason === "KEEP_PENDING") {
         classification = REVERIFY_CLASS.KEEP_PENDING;
         publicationDecision = "KEEP_PENDING";
+      } else if (ref && !refreshCoversDueCheck(ref, p, nowMs)) {
+        classification = REVERIFY_CLASS.RETRY_PENDING;
+        sourceMatchResult = "OLD_REFRESH_NOT_CURRENT";
+        reverifyAttempted = false;
       } else if (ref) {
         sourceMatchResult = "SOURCE_MATCHED";
         reverifyAttempted = true;
@@ -245,7 +257,7 @@ export function buildProductReverifyLedger(opts = {}) {
 
   const previouslyKnown = [...previousByKey.keys?.() ? previousByKey.keys() : Object.keys(previousByKey || {})].length;
   // Honest attempted: coverage or refresh presence
-  const attemptedReverify = rows.filter((r) => mapGet(coverageByKey, r.compoundIdentity) || mapGet(refreshedByKey, r.compoundIdentity)).length;
+  const attemptedReverify = rows.filter((r) => r.reverifyAttempted === true).length;
   const sourceMatched = rows.filter((r) => r.sourceMatchResult === "SOURCE_MATCHED").length;
   const successfullyReverified = rows.filter((r) => r.successfullyReverified).length;
   const crossRunPriceComparable = rows.filter((r) => r.crossRunPriceComparable).length;
