@@ -74,7 +74,8 @@ export function collectUniqueProductMap(doc) {
   const map = new Map();
   for (const sec of doc?.sections || []) {
     for (const p of sec.products || []) {
-      if (!p || p.publicationReady === false) continue;
+      // Fail-closed: missing/undefined publicationReady must not enter unique identity set.
+      if (!p || p.publicationReady !== true) continue;
       const adv = String(p.advertiserId || "");
       const pid = String(p.productId || "");
       if (!adv || !pid) continue;
@@ -636,7 +637,7 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
   const uniquePublic = new Set();
   for (const sec of doc.sections) {
     for (const p of sec.products || []) {
-      if (p.publicationReady === false) continue;
+      if (p.publicationReady !== true) continue;
       products += 1;
       unique.add(compoundProductKey(p.advertiserId, p.productId, p.productVariant));
       if (isPublicOfferEligible(p)) {
@@ -1123,7 +1124,7 @@ export function summarizeLkgHoldProgress(doc) {
   let blocked = 0;
   for (const sec of doc?.sections || []) {
     for (const p of sec.products || []) {
-      if (!p || p.publicationReady === false) continue;
+      if (!p || p.publicationReady !== true) continue;
       if (p.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_BLOCKED) blocked += 1;
       else if (
         p.lkgPublicHold === true ||
