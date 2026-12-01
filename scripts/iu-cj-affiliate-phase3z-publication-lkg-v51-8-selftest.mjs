@@ -21,6 +21,7 @@ import {
   buildLkgIdentityValidationLedger,
   isPublicOfferEligible,
   collectPublicEligibleProductMap,
+  collectUniqueProductMap,
   releaseLkgHoldsAgainstSource,
   compoundProductKey,
 } from "./iu-cj-affiliate-phase3z-publication-lkg-v51-8.mjs";
@@ -833,6 +834,42 @@ assert(
       "probe " + String(value) + " not eligible"
     );
   }
+}
+
+{
+  const uniqueProbe = collectUniqueProductMap({
+    sections: [
+      {
+        sectionKey: "aff-probe",
+        products: [
+          {
+            advertiserId: "9",
+            productId: "ready",
+            publicationReady: true,
+          },
+          {
+            advertiserId: "9",
+            productId: "missing-flag",
+          },
+          {
+            advertiserId: "9",
+            productId: "false-flag",
+            publicationReady: false,
+          },
+          {
+            advertiserId: "9",
+            productId: "truthy-string",
+            publicationReady: "true",
+          },
+        ],
+      },
+    ],
+  });
+  assert(uniqueProbe.size === 1, "unique map keeps only explicit publicationReady===true");
+  assert(uniqueProbe.has(compoundProductKey("9", "ready")), "ready product retained in unique map");
+  assert(!uniqueProbe.has(compoundProductKey("9", "missing-flag")), "missing publicationReady excluded");
+  assert(!uniqueProbe.has(compoundProductKey("9", "false-flag")), "false publicationReady excluded");
+  assert(!uniqueProbe.has(compoundProductKey("9", "truthy-string")), "string publicationReady excluded");
 }
 
 console.log(
