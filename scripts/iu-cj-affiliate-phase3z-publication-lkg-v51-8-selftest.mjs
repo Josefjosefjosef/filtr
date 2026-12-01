@@ -872,6 +872,106 @@ assert(
   assert(!uniqueProbe.has(compoundProductKey("9", "truthy-string")), "string publicationReady excluded");
 }
 
+{
+  const holdDoc = {
+    sections: [
+      {
+        sectionKey: "aff-probe",
+        products: [
+          {
+            advertiserId: "8",
+            productId: "hold-ready-missing",
+            lkgPublicHold: true,
+            publicOffer: false,
+            hideAsCurrent: true,
+            publicationEligibility: PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD,
+            lkgCarried: true,
+            affiliateUrl: "https://www.kqzyfj.com/click-101883843-9",
+            currentPrice: 12,
+            currency: "CZK",
+            lastSuccessfulRefreshAt: new Date().toISOString(),
+          },
+          {
+            advertiserId: "8",
+            productId: "nonhold-missing",
+            lkgCarried: true,
+            affiliateUrl: "https://www.kqzyfj.com/click-101883843-10",
+            currentPrice: 13,
+            currency: "CZK",
+          },
+        ],
+      },
+    ],
+  };
+  const holdOut = releaseLkgHoldsAgainstSource(
+    holdDoc,
+    new Set([compoundProductKey("8", "hold-ready-missing")]),
+    {}
+  );
+  assert(
+    holdOut.progress.LKG_HOLD_TOTAL >= 1,
+    "missing publicationReady hold still enters reverify"
+  );
+  assert(
+    holdOut.doc.sections[0].products.some((p) => p.productId === "nonhold-missing"),
+    "non-hold missing-ready row remains in doc without reverify mutation requirement"
+  );
+
+  const growthDoc = {
+    sections: [
+      {
+        sectionKey: "aff-probe",
+        products: [
+          {
+            advertiserId: "7",
+            productId: "prev",
+            publicationReady: true,
+            affiliateUrl: "https://www.kqzyfj.com/click-101883843-11",
+            currentPrice: 1,
+            currency: "CZK",
+          },
+          {
+            advertiserId: "7",
+            productId: "new-missing-ready",
+            affiliateUrl: "https://www.kqzyfj.com/click-101883843-12",
+            currentPrice: 2,
+            currency: "CZK",
+          },
+        ],
+      },
+    ],
+  };
+  const growthPrev = {
+    sections: [
+      {
+        sectionKey: "aff-probe",
+        products: [
+          {
+            advertiserId: "7",
+            productId: "prev",
+            publicationReady: true,
+            affiliateUrl: "https://www.kqzyfj.com/click-101883843-11",
+            currentPrice: 1,
+            currency: "CZK",
+          },
+        ],
+      },
+    ],
+  };
+  const growth = applyPublicGrowthBudget(growthDoc, growthPrev, {
+    maxGrowthAbs: 0,
+    maxGrowthRatio: 0,
+    preferredCurrency: "CZK",
+    cumulativeAddedSinceBaseline: 0,
+    maxCumulativeAbs: 0,
+  });
+  assert(
+    growth.doc.sections[0].products.some((p) => p.productId === "new-missing-ready"),
+    "missing publicationReady new row is kept and not treated as budgeted public growth"
+  );
+  assert(growth.publicGrowth === 0, "missing-ready row does not consume public growth budget");
+}
+
 console.log(
   JSON.stringify({
     IU_CJ_PUBLICATION_LKG_V51_8_SELFTEST: "PASS",
