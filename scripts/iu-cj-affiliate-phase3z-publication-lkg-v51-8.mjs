@@ -1037,7 +1037,8 @@ export function releaseLkgHoldsAgainstSource(doc, sourceVerifiedKeys, opts = {})
         p.publicOffer === false ||
         p.hideAsCurrent === true ||
         p.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD;
-      if (p.publicationReady === false && !isHold) continue;
+      // Fail-closed: missing/undefined publicationReady is not reverify material unless hold.
+      if (p.publicationReady !== true && !isHold) continue;
       const key = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (!isHold && !p.lkgCarried) continue;
       const firstSeen = !seen.has(key);
@@ -1352,7 +1353,8 @@ export function applyPublicGrowthBudget(nextDoc, prevDoc, opts = {}) {
   for (const sec of doc.sections || []) {
     if (!Array.isArray(sec.products)) continue;
     sec.products = sec.products.filter((p) => {
-      if (!p || p.publicationReady === false) return true;
+      // Fail-closed: missing/undefined publicationReady stays out of public growth budget.
+      if (!p || p.publicationReady !== true) return true;
       const key = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (prevMap.has(key)) return true;
       // LKG carry / unauthorized-loss recovery restores prior public identities — not DEFERRED_NEW growth.
