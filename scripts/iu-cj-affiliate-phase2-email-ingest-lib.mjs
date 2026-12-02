@@ -2109,7 +2109,7 @@ export function shouldSkipDuplicate(existingKeys, mailboxKey) {
   if (!mailboxKey?.ok) return { skip: false, reason: null };
   const uidHit = (existingKeys || []).some(
     (k) =>
-      k.ok !== false &&
+      k.ok === true &&
       k.mailbox === mailboxKey.mailbox &&
       k.folder === mailboxKey.folder &&
       k.uidvalidity === mailboxKey.uidvalidity &&
