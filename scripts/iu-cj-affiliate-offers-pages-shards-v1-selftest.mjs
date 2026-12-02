@@ -68,6 +68,12 @@ const fixture = {
 const lean = buildPagesLeanDoc(fixture);
 assert.equal(lean.schema, PAGES_LEAN_SCHEMA);
 assert.equal(lean.liveEnabled, true);
+assert.equal(lean.ok, true);
+const missingOk = { ...fixture };
+delete missingOk.ok;
+assert.equal(buildPagesLeanDoc(missingOk).ok, false);
+assert.equal(buildPagesLeanDoc({ ...fixture, ok: false }).ok, false);
+assert.equal(buildPagesLeanDoc({ ...fixture, ok: null }).ok, false);
 assert.equal(lean.refreshCoverage, undefined);
 assert.equal(lean.publicGrowthBudget, undefined);
 assert.equal(lean.sections.length, 2);
@@ -81,6 +87,11 @@ assert.equal(shard.schema, SECTION_SHARD_SCHEMA);
 assert.equal(shard.sections.length, 1);
 assert.equal(shard.sections[0].sectionKey, "aff-auto-moto");
 assert.equal(shard.liveEnabled, true);
+assert.equal(shard.ok, true);
+const missingShardSrc = { ...fixture };
+delete missingShardSrc.ok;
+assert.equal(buildSectionShardDoc(missingShardSrc, fixture.sections[0]).ok, false);
+assert.equal(buildSectionShardDoc({ ...fixture, ok: false }, fixture.sections[0]).ok, false);
 assert.equal(shard.generationId, fixture.snapshotId);
 assert.equal(verifyDocContentSha256(shard).ok, true);
 
