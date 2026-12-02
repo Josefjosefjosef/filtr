@@ -53,7 +53,9 @@ try {
   check("ledger-only without source record is pending_verification, not growth-blocked", (() => { const r = classifyIdentity({ inLedger: true, hasTitle: false, hasPrice: false, hasUrl: false }); return r.primaryState === "pending_verification" && r.stateReason === "HISTORICAL_DEFERRED_UNVERIFIED_NO_SOURCE_RECORD"; })());
   check("shard-only => pending_verification", classifyIdentity({ ...base, inShard: true }).primaryState === "pending_verification");
   check("hold wins over ledger", classifyIdentity({ ...base, inLedger: true, offers: { hold: true, ready: false, occurrences: 1 } }).primaryState === "hold");
-  check("visible published wins over ledger+retry", classifyIdentity({ ...base, inLedger: true, retry: { status: "RETRY_SCHEDULED" }, offers: { hold: false, ready: true, occurrences: 1 } }).primaryState === "published");
+  check("visible published wins over ledger+retry", classifyIdentity({ ...base, inLedger: true, retry: { status: "RETRY_SCHEDULED" }, offers: { hold: false, ready: true, publishable: true, occurrences: 1 } }).primaryState === "published");
+  check("missing publishable is not published", (() => { const r = classifyIdentity({ ...base, offers: { hold: false, ready: true, occurrences: 1 } }); return r.primaryState === "unknown_with_reason" && r.stateReason === "OFFERS_NOT_READY_REASON_ABSENT"; })());
+  check("explicit false publishable is not published", classifyIdentity({ ...base, offers: { hold: false, ready: true, publishable: false, occurrences: 1 } }).primaryState === "unknown_with_reason");
   check("retry beats lkg/blocked", classifyIdentity({ ...base, inLedger: true, retry: { status: "RETRY_SCHEDULED" } }).primaryState === "retry");
   check("collision from retry queue", classifyIdentity({ ...base, retry: { status: "INVALID_DATA", closedReason: "IDENTITY_COLLISION_OR_INVALID_DATA" } }).primaryState === "identity_collision");
   check("no evidence => unknown_with_reason + reason", (() => { const r = classifyIdentity({}); return r.primaryState === "unknown_with_reason" && !!r.stateReason; })());
