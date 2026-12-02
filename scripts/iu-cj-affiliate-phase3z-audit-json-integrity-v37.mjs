@@ -85,7 +85,7 @@ export function writeIntegrityManifests(dir, opts = {}) {
   const integrity = {
     fileCount: Object.keys(files).length,
     algo: "sha256",
-    reconcilePass: validation.ok && (opts.reconcilePass !== false),
+    reconcilePass: validation.ok === true && opts.reconcilePass === true,
     jsonParsePass: validation.ok,
     failures: validation.failures,
     generatedAt: new Date().toISOString(),
