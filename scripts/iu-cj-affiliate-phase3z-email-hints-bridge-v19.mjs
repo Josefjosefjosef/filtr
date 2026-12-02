@@ -247,15 +247,16 @@ export function buildMainButtonEmailHintsArtifact(input = {}, opts = {}) {
 
   const metaBase = {
     fromTrusted: opts.fromTrusted !== false,
-    from: opts.from || "owner-membermessaging@mx6.cj.com",
+    from: String(opts.from || "").trim(),
     receivedAt: opts.receivedAt || input.finishedAt || null,
   };
 
   const hints = [];
   const byAdv = new Map();
   for (const ev of events) {
-    const fromSafe = String(ev.fromSafe || metaBase.from || "");
+    const fromSafe = String(ev.fromSafe || metaBase.from || "").trim();
     const fromTrusted =
+      Boolean(fromSafe) &&
       metaBase.fromTrusted !== false &&
       (/@mx\d*\.cj\.com/i.test(fromSafe) ||
         /owner-membermessaging@/i.test(fromSafe) ||
