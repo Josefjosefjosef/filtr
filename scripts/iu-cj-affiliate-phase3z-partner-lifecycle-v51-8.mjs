@@ -52,15 +52,21 @@ export function classifyPartnerLifecycleTransition(prevStatus, nextStatus) {
 export function evaluatePartnerLifecyclePublicRules(opts = {}) {
   const rel = normalizeRelationshipStatus(opts.relationshipStatus);
   const ownership = resolveChipOwnership({
-    management: opts.management || "CJ_MANAGED",
+    management: opts.management,
     relationshipStatus: rel,
     publishability: opts.publishability,
   });
   const ended = rel === "ended";
+  const explicitManaged = String(opts.management || "").toUpperCase() === "CJ_MANAGED";
   return {
     relationshipStatus: rel,
     ended,
-    publicPromotionAllowed: !ended && ownership.takeoverEligible !== false && rel === "joined",
+    publicPromotionAllowed:
+      !ended &&
+      rel === "joined" &&
+      explicitManaged &&
+      ownership.ownership === "POLICY_CJ_MANAGED" &&
+      ownership.takeoverEligible === true,
     chipOwnership: ownership.ownership,
     note: ended
       ? "ENDED partner must not receive unauthorized public promotion."
@@ -77,7 +83,10 @@ export function runPartnerLifecycleScenarios() {
 
   add("joined_active", () => {
     const t = classifyPartnerLifecycleTransition("joined", "joined");
-    const rules = evaluatePartnerLifecyclePublicRules({ relationshipStatus: "joined" });
+    const rules = evaluatePartnerLifecyclePublicRules({
+      relationshipStatus: "joined",
+      management: "CJ_MANAGED",
+    });
     return { ok: t.transition === "ACTIVE_STABLE" && rules.publicPromotionAllowed === true, t, rules };
   });
   add("new_joined", () => {
@@ -93,9 +102,24 @@ export function runPartnerLifecycleScenarios() {
       rules,
     };
   });
+  add("missing_management_not_public", () => {
+    const rules = evaluatePartnerLifecyclePublicRules({ relationshipStatus: "joined" });
+    return { ok: rules.publicPromotionAllowed === false, rules };
+  });
+  add("unassigned_unverified_not_public", () => {
+    const rules = evaluatePartnerLifecyclePublicRules({
+      relationshipStatus: "joined",
+      management: "UNASSIGNED",
+      publishability: "NOT_VERIFIED",
+    });
+    return { ok: rules.publicPromotionAllowed === false, rules };
+  });
   add("rejoined_restores", () => {
     const t = classifyPartnerLifecycleTransition("ended", "joined");
-    const rules = evaluatePartnerLifecyclePublicRules({ relationshipStatus: "rejoined" });
+    const rules = evaluatePartnerLifecyclePublicRules({
+      relationshipStatus: "rejoined",
+      management: "CJ_MANAGED",
+    });
     return {
       ok: t.transition === "REJOINED" && rules.publicPromotionAllowed === true,
       t,
