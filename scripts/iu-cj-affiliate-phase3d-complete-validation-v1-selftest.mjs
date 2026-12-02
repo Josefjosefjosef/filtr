@@ -60,6 +60,7 @@ const goodCoupon = {
   promotionStartDate: "2026-01-01 00:00:00.0",
   promotionEndDate: "2026-12-31 23:59:00.0",
   promotionType: "coupon",
+  targetedCountries: "CZ",
 };
 const expired = {
   ...goodCoupon,
@@ -143,6 +144,22 @@ expect("duplicate", c4.state === PUB_STATE.DUPLICATE);
   expect("future_not_ready", f1.publicationReady !== true && (f1.reasons || []).includes("future_start"));
   expect("foreign_market_blocked", f2.publicationReady !== true && (f2.reasons || []).includes("market_not_targeting_cz"));
   expect("cz_market_ready", f3.state === PUB_STATE.PUBLICATION_READY);
+  const missingMarket = {
+    ...goodCoupon,
+    linkId: "1007",
+    couponCode: "NOCZ",
+    clickUrl: "https://www.kqzyfj.com/click-101883843-6179554-1007",
+  };
+  delete missingMarket.targetedCountries;
+  const f4 = classifyOfferPublicationState(missingMarket, {
+    sectionByAdv,
+    seenOfferIds: seen2,
+    refDate: new Date("2026-10-29T08:00:00Z"),
+  });
+  expect(
+    "missing_market_not_ready",
+    f4.publicationReady !== true && (f4.reasons || []).includes("market_targeting_unknown")
+  );
 }
 
 const { doc } = buildReadinessFromLiveBundles(
