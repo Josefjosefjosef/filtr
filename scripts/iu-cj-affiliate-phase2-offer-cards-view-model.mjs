@@ -50,12 +50,19 @@ export function productCardFromPipeline(pipeline, product, partnerName) {
       ? pe.customerDiscountDisplay
       : null;
   const variant = String(product?.productVariant || "").trim();
+  const title = String(product?.title || product?.name || "").trim();
+  const imageUrl =
+    g.imageLicenseOk === true &&
+    typeof product?.imageUrl === "string" &&
+    /^https:\/\//i.test(product.imageUrl)
+      ? product.imageUrl
+      : null;
   return {
     productId: String(product.productId),
     ...(variant ? { productVariant: variant } : {}),
-    title: product.title || product.name || `Produkt ${product.productId}`,
+    title: title || null,
     partnerName,
-    imageUrl: g.imageLicenseOk === true && product.imageUrl ? product.imageUrl : null,
+    imageUrl,
     imageFallback: "text",
     currentPrice: price != null ? moneyLabel(price, "amount", product.currency) : null,
     originalPrice: showOriginal ? moneyLabel(original, "amount", product.currency) : null,

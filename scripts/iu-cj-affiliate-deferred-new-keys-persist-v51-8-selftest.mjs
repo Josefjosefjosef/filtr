@@ -11,6 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   persistDeferredNewKeys,
+  buildDeferredNewKeysOnlyDocument,
   loadDeferredNewKeySet,
   normalizeDeferredNewKeys,
   DEFERRED_NEW_LEDGER_FILENAME,
@@ -56,6 +57,21 @@ const persisted = await persistDeferredNewKeys(curKeys, {
 });
 
 assert.equal(persisted.ok, true);
+assert.equal(persisted.meta.preferredCurrency, "CZK");
+const missingCurrency = buildDeferredNewKeysOnlyDocument(["1|a"], {
+  nowIso: "2026-11-26T12:00:00.000Z",
+});
+assert.equal(missingCurrency.preferredCurrency, null);
+const blankCurrency = buildDeferredNewKeysOnlyDocument(["1|a"], {
+  preferredCurrency: "  ",
+  nowIso: "2026-11-26T12:00:00.000Z",
+});
+assert.equal(blankCurrency.preferredCurrency, null);
+const eurCurrency = buildDeferredNewKeysOnlyDocument(["1|a"], {
+  preferredCurrency: "eur",
+  nowIso: "2026-11-26T12:00:00.000Z",
+});
+assert.equal(eurCurrency.preferredCurrency, "EUR");
 assert.equal(persisted.keyCount, curKeys.length);
 assert.ok(fs.existsSync(persisted.ledgerPath));
 assert.ok(fs.existsSync(persisted.jsonlGzPath));
