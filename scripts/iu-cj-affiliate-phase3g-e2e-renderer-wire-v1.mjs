@@ -150,6 +150,34 @@ function loadSlotPolicyPartners(root = ROOT) {
 }
 
 /**
+ * A deferred identity stays outside the published section map.
+ * A blank section is not replaced by a guessed category.
+ */
+export function sectionAssignmentForIdentity(identity, sectionMap) {
+  const id = String(identity?.advertiserId ?? identity?.id ?? "").trim();
+  const deferred =
+    identity?.deferred === true ||
+    identity?.deferredNew === true ||
+    identity?.publicationState === "DEFERRED";
+  if (deferred) {
+    return { sectionId: null, categorized: false, reason: "DEFERRED_OUTSIDE_SECTION_MAP" };
+  }
+  if (!id) {
+    return { sectionId: null, categorized: false, reason: "MISSING_IDENTITY" };
+  }
+  const explicit = typeof identity?.sectionId === "string" ? identity.sectionId.trim() : "";
+  if (explicit) {
+    return { sectionId: explicit, categorized: true, reason: "EXPLICIT_SECTION" };
+  }
+  const mappedRaw = sectionMap && Object.prototype.hasOwnProperty.call(sectionMap, id) ? sectionMap[id] : "";
+  const mapped = typeof mappedRaw === "string" ? mappedRaw.trim() : "";
+  if (mapped) {
+    return { sectionId: mapped, categorized: true, reason: "SECTION_MAP" };
+  }
+  return { sectionId: null, categorized: false, reason: "UNMAPPED" };
+}
+
+/**
  * Build joined + URL hints from neveřejný live readiness pack (+ repo managed-public).
  */
 export function buildLiveSyncInput(opts = {}) {
@@ -163,14 +191,27 @@ export function buildLiveSyncInput(opts = {}) {
   const mr = live.partners?.manualReview || [];
   const mnj = live.partners?.managedNotJoined || [];
   const sectionMap = loadSectionMap(root);
-  // Apply current repo map (Phase 3F Klik etc.) over live pack
-  for (const row of assigned) {
+  // Apply current repo map (Phase 3F Klik etc.) over live pack.
+  // Deferred identities are removed from the assigned set and stay unsectioned.
+  const stillManual = [];
+  for (let i = assigned.length - 1; i >= 0; i -= 1) {
+    const row = assigned[i];
+    const placement = sectionAssignmentForIdentity(row, sectionMap);
+    if (placement.reason === "DEFERRED_OUTSIDE_SECTION_MAP") {
+      assigned.splice(i, 1);
+      stillManual.push({ ...row, sectionId: null, decision: "DEFERRED_OUTSIDE_SECTION_MAP" });
+      continue;
+    }
     const id = String(row.advertiserId);
     if (sectionMap[id]) row.sectionId = sectionMap[id];
   }
-  const stillManual = [];
   for (const row of mr) {
     const id = String(row.advertiserId);
+    const placement = sectionAssignmentForIdentity(row, sectionMap);
+    if (placement.reason === "DEFERRED_OUTSIDE_SECTION_MAP") {
+      stillManual.push({ ...row, sectionId: null, decision: "DEFERRED_OUTSIDE_SECTION_MAP" });
+      continue;
+    }
     if (sectionMap[id]) {
       assigned.push({
         ...row,
@@ -208,7 +249,7 @@ export function buildLiveSyncInput(opts = {}) {
       advertiserName: a.partnerName || titleByAdvertiser[id] || id,
       relationshipStatus: a.relationshipStatus || "joined",
       primaryCategory: a.primaryCategory || null,
-      sectionId: a.sectionId || sectionMap[id] || null,
+      sectionId: sectionAssignmentForIdentity(a, sectionMap).sectionId,
     });
   }
 
