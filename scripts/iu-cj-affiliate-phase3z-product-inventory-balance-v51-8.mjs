@@ -299,6 +299,47 @@ export function buildProductInventoryBalance({
   };
 }
 
+function identityKey(value) {
+  const key = String(value ?? "").trim();
+  return key || null;
+}
+
+/**
+ * Durable shards are not the published catalog.
+ * A published key missing from shards stays published.
+ * A shard-only key is not published.
+ * Keys are caller-supplied; this does not read the live catalog.
+ */
+export function classifyPublishedCatalogAgainstShards(publishedKeys, shardKeys) {
+  const published = [];
+  const seenPublished = new Set();
+  for (const value of Array.isArray(publishedKeys) ? publishedKeys : []) {
+    const key = identityKey(value);
+    if (!key || seenPublished.has(key)) continue;
+    seenPublished.add(key);
+    published.push(key);
+  }
+  const shards = new Set();
+  for (const value of Array.isArray(shardKeys) ? shardKeys : []) {
+    const key = identityKey(value);
+    if (key) shards.add(key);
+  }
+  const shardOnlyNotPublished = [];
+  for (const key of shards) {
+    if (!seenPublished.has(key)) shardOnlyNotPublished.push(key);
+  }
+  shardOnlyNotPublished.sort();
+  return {
+    schema: PRODUCT_INVENTORY_BALANCE_SCHEMA + "-shard-gap",
+    durableShardsAreNotThePublishedCatalog: true,
+    publishedCountUsesShardSet: false,
+    publishedCount: published.length,
+    shardCount: shards.size,
+    publishedAbsentFromShards: published.filter((key) => !shards.has(key)),
+    shardOnlyNotPublished,
+  };
+}
+
 /** Closure synthetic fixture: 2624 published, 297325 deferred, 1014 hold. */
 export function runProductInventoryBalanceSelftest() {
   const r = buildProductInventoryBalance({
@@ -391,6 +432,27 @@ export function runProductInventoryBalanceSelftest() {
     "eligible_from_candidates",
     unsafe.countsByPrimaryState.eligible_new === 3,
     unsafe.countsByPrimaryState.eligible_new,
+  );
+
+  const shardGap = classifyPublishedCatalogAgainstShards(
+    ["pub-a", "pub-b", "pub-a", ""],
+    ["pub-a", "shard-c", " "],
+  );
+  check("published_count_ignores_shards", shardGap.publishedCount === 2, shardGap.publishedCount);
+  check(
+    "absent_key_stays_published",
+    shardGap.publishedAbsentFromShards.length === 1 && shardGap.publishedAbsentFromShards[0] === "pub-b",
+    shardGap.publishedAbsentFromShards,
+  );
+  check(
+    "shard_only_is_not_published",
+    shardGap.shardOnlyNotPublished.length === 1 && shardGap.shardOnlyNotPublished[0] === "shard-c",
+    shardGap.shardOnlyNotPublished,
+  );
+  check(
+    "shards_are_not_the_catalog",
+    shardGap.durableShardsAreNotThePublishedCatalog === true && shardGap.publishedCountUsesShardSet === false,
+    shardGap.publishedCountUsesShardSet,
   );
 
   const failed = checks.filter((c) => !c.ok);

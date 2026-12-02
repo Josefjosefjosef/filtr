@@ -181,12 +181,14 @@ const merged = mergeRefreshedProductIntoCard(
   {
     productId: "p2",
     currentPrice: 50,
+    currency: "CZK",
     sourceUpdatedAt: "2026-11-03T10:00:00Z",
     sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.PROVIDED,
     availability: "In Stock",
   },
   {
     currentPrice: 45,
+    currency: "CZK",
     sourceUpdatedAt: "2026-11-03T11:00:00Z",
     sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.PROVIDED,
     availability: "In Stock",

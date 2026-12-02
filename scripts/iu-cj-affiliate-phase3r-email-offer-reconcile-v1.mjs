@@ -65,14 +65,14 @@ function confidenceOk(c) {
 export function buildJoinedAdvertiserSet(opts = {}) {
   const set = new Set();
   for (const p of opts.managedPartners || []) {
-    if (p && p.active !== false) {
+    if (p && p.active === true) {
       const id = isPlausibleCjAdvertiserId(p.advertiserId);
       if (id) set.add(id);
     }
   }
   for (const a of opts.stagingAdvertisers || []) {
     const status = String(a?.accountStatus || a?.relationshipStatus || a?.status || "").toLowerCase();
-    if (status && status !== "joined") continue;
+    if (status !== "joined") continue;
     const id = isPlausibleCjAdvertiserId(a?.advertiserId || a?.advertiserCid || a?.cid);
     if (id) set.add(id);
   }
