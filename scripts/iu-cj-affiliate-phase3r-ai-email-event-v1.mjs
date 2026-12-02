@@ -596,12 +596,12 @@ export function aiEventsToCjHints(events = [], meta = {}) {
       [AI_EVENT_TYPE.OFFER_CHANGED]: "terms_change",
     };
     const lifecycle = emailHintToLifecycleAction({
-      from: meta.from || "owner-membermessaging@mx6.cj.com",
+      from: String(meta.from || "").trim(),
       subject: meta.subject || ev.eventType,
       kind: kindMap[ev.eventType] || "affiliate_notice",
       advertiserId: ev.advertiserId,
       duplicate: meta.duplicate === true,
-      fromTrusted: meta.fromTrusted !== false,
+      fromTrusted: meta.fromTrusted === true,
     });
     hints.push({
       uid: meta.uid ?? null,
@@ -610,6 +610,7 @@ export function aiEventsToCjHints(events = [], meta = {}) {
       advertiserId: ev.advertiserId,
       couponCode: ev.couponCode || null,
       lifecycleAction: lifecycle.action || LIFECYCLE_ACTION.EMAIL_HINT_REQUIRES_CJ_RECONCILE,
+      reason: lifecycle.reason || null,
       mutate: false,
       requiresCjApi: true,
       publishArmed: false,
