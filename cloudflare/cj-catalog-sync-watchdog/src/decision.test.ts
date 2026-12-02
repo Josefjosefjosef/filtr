@@ -1,4 +1,4 @@
-import { decideCjCatalogWatchdog, isCatchupDispatchRun } from "./decision.ts";
+import { decideCjCatalogWatchdog, isCatchupDispatchRun, slotWindowReserved } from "./decision.ts";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
@@ -169,6 +169,43 @@ describe("decideCjCatalogWatchdog", () => {
     });
     assert.equal(d.action, "skip");
     assert.equal(d.reason, "freshness_unavailable");
+  });
+});
+
+describe("slot window reserve", () => {
+  it("skips a stale catalog during the 06:17 reserve", () => {
+    const d = decideCjCatalogWatchdog({
+      generatedAt: "2026-11-30T00:42:01.073Z",
+      nowMs: Date.parse("2026-11-30T06:30:04.000Z"),
+      staleAfterMinutes: 240,
+      runs: [
+        {
+          status: "completed",
+          conclusion: "success",
+          created_at: "2026-11-30T03:08:05.000Z",
+          event: "workflow_dispatch",
+          display_title: "CATCHUP_DISPATCH_NOT_SCHEDULE 46345124168",
+        },
+      ],
+    });
+    assert.equal(d.action, "skip");
+    assert.equal(d.reason, "slot_window_reserved");
+  });
+
+  it("still dispatches a stale catalog after the reserve", () => {
+    const d = decideCjCatalogWatchdog({
+      generatedAt: "2026-11-29T23:00:00.000Z",
+      nowMs: Date.parse("2026-11-30T04:00:00.000Z"),
+      staleAfterMinutes: 240,
+      runs: [],
+    });
+    assert.equal(d.action, "dispatch");
+    assert.equal(d.reason, "stale");
+  });
+
+  it("matches the 06:30 watchdog dispatch instant", () => {
+    assert.equal(slotWindowReserved(Date.parse("2026-11-30T06:30:04.000Z")), true);
+    assert.equal(slotWindowReserved(Date.parse("2026-11-30T04:00:00.000Z")), false);
   });
 });
 
