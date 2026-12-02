@@ -26,6 +26,31 @@ const blocked = classifyLkgProductFull({
 });
 expect("blocked_not_eligible", blocked.publicationEligible === false);
 
+const shop = classifyLkgProductFull({
+  ...base,
+  publicationReady: true,
+  affiliateUrl: "https://shop.example/p",
+});
+expect("shop_url_invalid", shop.affiliateUrlValid === false);
+expect("shop_url_not_eligible", shop.publicationEligible === false);
+expect("shop_url_reason", shop.reasons.includes("INVALID_OR_MISSING_AFFILIATE_URL"));
+
+const wide = classifyLkgProductFull({
+  ...base,
+  publicationReady: true,
+  affiliateUrl: "https://www.qksrv.net/click-101883843-1-p",
+});
+expect("wide_host_invalid", wide.affiliateUrlValid === false);
+expect("wide_host_not_eligible", wide.publicationEligible === false);
+
+const httpClick = classifyLkgProductFull({
+  ...base,
+  publicationReady: true,
+  affiliateUrl: "http://www.kqzyfj.com/click-101883843-1-p",
+});
+expect("http_click_invalid", httpClick.affiliateUrlValid === false);
+expect("strict_click_still_valid", ready.affiliateUrlValid === true);
+
 for (const value of [false, null, undefined, "", "true", "false", 0, 1]) {
   const row = { ...base };
   if (value !== undefined) row.publicationReady = value;
