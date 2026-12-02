@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
 
 const DEFAULT_URL = "https://infouzel.cz/projects/data/iu-affiliate-cj-offers-public-v1.json";
 
@@ -40,13 +41,7 @@ function ageHours(iso, nowMs) {
 
 function hasAffiliateUrl(p) {
   const u = String(p?.affiliateUrl || p?.linkUrl || p?.clickUrl || "").trim();
-  if (!u) return false;
-  try {
-    const parsed = new URL(u);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
-  } catch {
-    return false;
-  }
+  return isCjTrackingUrl(u);
 }
 
 /**
@@ -143,7 +138,8 @@ export function classifyLkgProductFull(p, sec, nowMs = Date.now()) {
     publicationEligible:
       p?.publicationReady === true &&
       p?.publicationEligibility !== "PUBLICATION_BLOCKED" &&
-      !isHold,
+      !isHold &&
+      hasAffiliateUrl(p),
     nextCheckAt: p?.nextCheckAt || null,
     lastRestoreAttempt: p?.lastRefreshAttemptAt || p?.refreshResult || null,
     refreshResult: p?.refreshResult || null,
