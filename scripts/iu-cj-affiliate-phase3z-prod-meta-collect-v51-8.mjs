@@ -64,7 +64,7 @@ export function assertCompleteProdMeta(meta) {
   ];
   const missing = required.filter((k) => meta?.[k] == null);
   return {
-    ok: meta?.ok === true && missing.length === 0 && meta.utf8ObjectStart !== false,
+    ok: meta?.ok === true && missing.length === 0 && meta.utf8ObjectStart === true,
     missing,
   };
 }
