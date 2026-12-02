@@ -278,7 +278,7 @@ export async function runPhase3rPipeline(options = {}) {
       uid: row.uid,
       from: row.fromSafe,
       subject: row.subjectSafe,
-      fromTrusted: /cj\.com/i.test(String(row.fromSafe || "")) || options.trustFrom !== false,
+      fromTrusted: /cj\.com/i.test(String(row.fromSafe || "")) && options.trustFrom !== false,
     });
     const content = resolveEmailContentState({
       uid: row.uid,
