@@ -306,7 +306,7 @@ export function classifyPriceTransition(prevRaw, nextRaw, prevCurrency, nextCurr
     };
   }
   if (prevRaw == null || prevRaw === "") {
-    const next = normalizePriceAmount(nextRaw, nextC || "CZK");
+    const next = normalizePriceAmount(nextRaw, nextC);
     return {
       class: PRICE_CHANGE_CLASS.PRICE_UNKNOWN,
       economicChange: false,
@@ -316,7 +316,7 @@ export function classifyPriceTransition(prevRaw, nextRaw, prevCurrency, nextCurr
     };
   }
   if (nextRaw == null || nextRaw === "") {
-    const prev = normalizePriceAmount(prevRaw, prevC || nextC || "CZK");
+    const prev = normalizePriceAmount(prevRaw, prevC || nextC);
     return {
       class: PRICE_CHANGE_CLASS.PRICE_UNKNOWN,
       economicChange: false,
@@ -338,6 +338,15 @@ export function classifyPriceTransition(prevRaw, nextRaw, prevCurrency, nextCurr
   }
 
   const currency = nextC || prevC;
+  if (!currency) {
+    return {
+      class: PRICE_CHANGE_CLASS.PRICE_INVALID,
+      economicChange: false,
+      reason: "missing_currency",
+      prev: normalizePriceAmount(prevRaw, ""),
+      next: normalizePriceAmount(nextRaw, ""),
+    };
+  }
   const prev = normalizePriceAmount(prevRaw, currency);
   const next = normalizePriceAmount(nextRaw, currency);
   if (!prev.ok || !next.ok) {

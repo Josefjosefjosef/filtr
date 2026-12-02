@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-import { reconcileEmailOffersWithCjStaging } from "./iu-cj-affiliate-phase3r-email-offer-reconcile-v1.mjs";
+import {
+  buildJoinedAdvertiserSet,
+  reconcileEmailOffersWithCjStaging,
+} from "./iu-cj-affiliate-phase3r-email-offer-reconcile-v1.mjs";
 import { AI_EVENT_TYPE } from "./iu-cj-affiliate-phase3r-ai-email-event-v1.mjs";
 import { EMAIL_CONTENT_STATE } from "./iu-cj-affiliate-phase3r-email-content-state-v1.mjs";
 
@@ -157,6 +160,25 @@ expect(
   (armedOut.emailOnlyStagingLinks || []).some((l) => l.couponCode === "EMAILONLY25" && l.clickUrl)
 );
 expect("never_invent_url_from_email", !JSON.stringify(armedOut).includes("evil.example"));
+
+const joinedSet = buildJoinedAdvertiserSet({
+  managedPartners: [
+    { advertiserId: "6466592", active: true },
+    { advertiserId: "7000001" },
+    { advertiserId: "7000002", active: false },
+  ],
+  stagingAdvertisers: [
+    { advertiserId: "7000003", relationshipStatus: "joined" },
+    { advertiserId: "7000004" },
+    { advertiserId: "7000005", accountStatus: "Active" },
+  ],
+});
+expect("explicit_active_joined", joinedSet.has("6466592"));
+expect("missing_active_not_joined", !joinedSet.has("7000001"));
+expect("explicit_false_not_joined", !joinedSet.has("7000002"));
+expect("explicit_joined_status", joinedSet.has("7000003"));
+expect("missing_status_not_joined", !joinedSet.has("7000004"));
+expect("account_active_not_joined", !joinedSet.has("7000005"));
 
 console.log(
   JSON.stringify({
