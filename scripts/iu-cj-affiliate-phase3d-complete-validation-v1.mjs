@@ -181,7 +181,8 @@ function isFutureStart(link, ref) {
 
 /**
  * CJ targetedCountries → CZ eligibility.
- * Returns: true (CZ allowed), false (explicit non-CZ market), null (unknown / absent → do not hard-block).
+ * Returns: true (CZ allowed), false (explicit non-CZ market), null (unknown / absent).
+ * Null stays out of PUBLICATION_READY.
  */
 export function marketAllowsCzechRepublic(targetedCountries) {
   const tc = String(targetedCountries ?? "").trim();
@@ -245,12 +246,13 @@ export function classifyOfferPublicationState(link, ctx = {}) {
   }
 
   const marketOk = marketAllowsCzechRepublic(link.targetedCountries);
-  if (marketOk === false) {
+  if (marketOk !== true) {
     return {
       state: PUB_STATE.MANUAL_REVIEW,
-      reasons: ["market_not_targeting_cz"],
+      reasons: [marketOk === false ? "market_not_targeting_cz" : "market_targeting_unknown"],
       publicationReady: false,
       offerId,
+      advertiserId: String(link.advertiserId || "") || null,
       targetedCountries: link.targetedCountries || null,
     };
   }
@@ -531,6 +533,7 @@ export function runAutomation24x7Matrix(opts = {}) {
     promotionStartDate: "2026-01-01 00:00:00.0",
     promotionEndDate: "2026-12-31 23:59:00.0",
     promotionType: "coupon",
+    targetedCountries: "CZ",
   };
   const scenarios = [];
   function add(id, pass, detail) {
