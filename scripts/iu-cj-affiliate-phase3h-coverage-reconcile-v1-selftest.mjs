@@ -119,6 +119,50 @@ if (fs.existsSync(livePath)) {
   expect("no_dup_enrich_note", recon.enrichCandidatesDoNotDuplicate >= 0);
 }
 
+const flagRecon = reconcileCjPartnerCoverage({
+  catalogSrc: "",
+  managedPublic: {
+    partners: [
+      {
+        advertiserId: "11",
+        active: true,
+        title: "ExplicitOn",
+        url: "https://www.kqzyfj.com/click-101883843-111",
+      },
+      {
+        advertiserId: "22",
+        title: "MissingFlag",
+        url: "https://www.kqzyfj.com/click-101883843-222",
+      },
+      {
+        advertiserId: "33",
+        active: false,
+        title: "ExplicitOff",
+        url: "https://www.kqzyfj.com/click-101883843-333",
+      },
+    ],
+  },
+  liveDoc: {
+    partners: {
+      assigned: [
+        { advertiserId: "11", partnerName: "ExplicitOn", relationshipStatus: "joined" },
+        { advertiserId: "22", partnerName: "MissingFlag", relationshipStatus: "joined" },
+        { advertiserId: "33", partnerName: "ExplicitOff", relationshipStatus: "joined" },
+      ],
+      manualReview: [],
+      managedNotJoined: [],
+    },
+    coupons: [],
+    actions: [],
+    products: [],
+  },
+});
+const byId = new Map(flagRecon.partners.map((p) => [p.advertiserId, p]));
+expect("explicit_active_managed", byId.get("11") && byId.get("11").inManagedPublic === true);
+expect("missing_active_not_managed", byId.get("22") && byId.get("22").inManagedPublic === false);
+expect("explicit_false_not_managed", byId.get("33") && byId.get("33").inManagedPublic === false);
+expect("flag_disarmed", flagRecon.liveEnabled === false && flagRecon.publishArmed === false);
+
 const ok = failures.length === 0;
 console.log(
   JSON.stringify({
