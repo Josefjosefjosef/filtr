@@ -18,10 +18,33 @@ export const CATCHUP_DISPATCH_INPUTS = Object.freeze({
   catchup_dispatch: "1",
 });
 
+const EXPECTED_SLOT_HOURS_UTC = Object.freeze([0, 3, 6, 9, 12, 15, 18, 21]);
+const SLOT_RESERVE_BEFORE_MIN = 25;
+const SLOT_RESERVE_AFTER_MIN = 20;
+
+/** Same reserve as the worker decision: 25 minutes before and 20 minutes after each :17. */
+export function slotWindowReservedJs(
+  nowMs,
+  beforeMin = SLOT_RESERVE_BEFORE_MIN,
+  afterMin = SLOT_RESERVE_AFTER_MIN,
+) {
+  if (!Number.isFinite(nowMs)) return false;
+  const t = new Date(nowMs);
+  const dayStart = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+  for (const dayOffset of [-1, 0, 1]) {
+    for (const hour of EXPECTED_SLOT_HOURS_UTC) {
+      const expected = dayStart + dayOffset * 86400000 + hour * 3600000 + 17 * 60000;
+      const deltaMin = (nowMs - expected) / 60000;
+      if (deltaMin >= -beforeMin && deltaMin <= afterMin) return true;
+    }
+  }
+  return false;
+}
+
 /** Mirror of Worker decideCjCatalogWatchdog (JS; offline CI). */
 export function decideCjCatalogWatchdogJs(input = {}) {
   const staleAfterMinutes = Math.max(1, Number(input.staleAfterMinutes) || 240);
-  const maxCatchupsPerUtcDay = Math.max(1, Number(input.maxCatchupsPerUtcDay) || 4);
+  const maxCatchupsPerUtcDay = Math.max(1, Number(input.maxCatchupsPerUtcDay) || 6);
   const cooldownMinutes = Math.max(1, Number(input.catchupCooldownMinutes) || 60);
   const runs = input.runs || [];
   const busy = runs.some((r) =>
@@ -88,6 +111,14 @@ export function decideCjCatalogWatchdogJs(input = {}) {
         latestCatchupAgeMinutes: age,
       };
     }
+  }
+  if (slotWindowReservedJs(input.nowMs)) {
+    return {
+      action: "skip",
+      reason: "slot_window_reserved",
+      ageMinutes,
+      staleAfterMinutes,
+    };
   }
   if (ageMinutes >= staleAfterMinutes) {
     return { action: "dispatch", reason: "stale", ageMinutes, staleAfterMinutes };
@@ -224,6 +255,55 @@ export function proveCfWatchdogRecoveryMatrix() {
     "dispatch",
     "slot_miss_uncovered",
   );
+  run(
+    "inside_slot_window_skips_even_when_stale",
+    {
+      generatedAt: "2026-11-29T23:00:00.000Z",
+      nowMs: Date.parse("2026-11-30T06:30:04.000Z"),
+      staleAfterMinutes: 240,
+      runs: [
+        {
+          status: "completed",
+          conclusion: "success",
+          created_at: "2026-11-30T03:08:05.000Z",
+          event: "workflow_dispatch",
+          display_title: "CATCHUP_DISPATCH_NOT_SCHEDULE 46345124168",
+        },
+      ],
+    },
+    "skip",
+    "slot_window_reserved",
+  );
+  run(
+    "outside_slot_window_stale_still_dispatches",
+    {
+      generatedAt: "2026-11-29T23:00:00.000Z",
+      nowMs: Date.parse("2026-11-30T04:00:00.000Z"),
+      staleAfterMinutes: 240,
+      runs: [],
+    },
+    "dispatch",
+    "stale",
+  );
+  const sixthDenied = decideCjCatalogWatchdogJs({
+    generatedAt: "2026-11-29T23:00:00.000Z",
+    nowMs: Date.parse("2026-11-30T04:00:00.000Z"),
+    staleAfterMinutes: 240,
+    runs: [1, 2, 3, 4, 5, 6].map((n) => ({
+      status: "completed",
+      conclusion: "success",
+      created_at: "2026-11-30T02:00:00.000Z",
+      event: "workflow_dispatch",
+      display_title: "CATCHUP_DISPATCH_NOT_SCHEDULE " + String(n),
+    })),
+  });
+  cases.push({
+    name: "default_cap_stays_six",
+    ok: sixthDenied.action === "skip" && sixthDenied.reason === "max_catchups_per_utc_day" && sixthDenied.maxCatchupsPerUtcDay === 6,
+    decision: sixthDenied,
+    expectAction: "skip",
+    expectReason: "max_catchups_per_utc_day",
+  });
 
   const inputsOk =
     CATCHUP_DISPATCH_INPUTS.catchup_dispatch === "1" &&
