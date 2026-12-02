@@ -94,6 +94,22 @@ for (const [label, result] of [
 assert(outsideHost.doc.products["1|outside-host"].currency === "EUR", "foreign currency stays on the blocked row");
 assert(missingWww.doc.products["1|missing-www"].lastSourceMatchAt === now, "blocked upsert still records the source match");
 
+const heldBadUrl = blockedUrlRow("bad-hold", "https://www.kqzyfj.com/click-101883843-9", "CZK");
+heldBadUrl.doc.products["1|bad-hold"].affiliateUrl = "https://example.com/not-cj";
+heldBadUrl.doc.products["1|bad-hold"].lkgPublicHold = true;
+heldBadUrl.doc.products["1|bad-hold"].hideAsCurrent = false;
+const clearedHold = mergeIntoDurableCatalog(heldBadUrl.doc, [], { nowIso: now, staleAfterHours: 72 });
+const clearedRow = clearedHold.doc.products["1|bad-hold"];
+assert(clearedRow.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_BLOCKED, "untrusted unseen url is blocked");
+assert(clearedRow.publicOffer === false, "untrusted unseen url is not a public offer");
+assert(clearedRow.publicationReady === false, "untrusted unseen url is not publication ready");
+assert(clearedRow.lkgPublicHold === false, "untrusted unseen url clears a previous public hold");
+assert(clearedRow.hideAsCurrent === true, "untrusted unseen url stays hidden");
+assert(
+  selectPublicProductsFromDurableCatalog(clearedHold.doc).every((row) => row.productId !== "bad-hold"),
+  "untrusted unseen url is not selected"
+);
+
 const windowOnlyA = [
   {
     advertiserId: "1",
