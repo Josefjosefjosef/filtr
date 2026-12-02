@@ -105,6 +105,24 @@ broken.sections[0].products[0].refreshResult = REFRESH_RESULT_V36.NOT_ATTEMPTED;
 const bad = auditReconcilePublicDoc(broken);
 assert(bad.ok === false, "detect mismatch");
 
+const stale = reconcilePublishedProductEvidence({
+  doc: {
+    sections: [
+      {
+        sectionKey: "aff-moda",
+        products: [{ advertiserId: "C", productId: "3", currentPrice: 4, publicationReady: true }],
+      },
+    ],
+  },
+  nowIso: "2026-11-04T02:00:00.000Z",
+  snapshotId: "snap-stale",
+  refreshedByKey: new Map([["C|3", { productId: "3", advertiserId: "C", currentPrice: 4 }]]),
+});
+const staleCard = stale.doc.sections[0].products[0];
+assert(staleCard.refreshResult === REFRESH_RESULT_V36.NOT_ATTEMPTED, "stale entry is not a refresh");
+assert(staleCard.refreshReason === "stale_refresh_entry_without_fetched_at", "stale reason");
+assert(staleCard.lastSuccessfulRefreshAt == null, "stale entry does not stamp success time");
+
 assert(productKey("A", "1") === "A|1", "key");
 assert(occurrenceId("A", "1", "aff-moda", 0).includes("aff-moda"), "occ id");
 
