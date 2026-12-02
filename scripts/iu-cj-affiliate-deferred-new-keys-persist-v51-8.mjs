@@ -145,6 +145,13 @@ export function normalizeDeferredNewKeys(keys) {
   return out;
 }
 
+function explicitPreferredCurrency(value) {
+  if (value == null) return null;
+  const text = String(value).trim();
+  if (!text) return null;
+  return text.toUpperCase();
+}
+
 /**
  * Keys-only ledger document (compatible with inventory streamLedger / IU_CJ_INV_LEDGER).
  * Deliberately omits per-key `entries` enrichment to keep ~300k identities under GitHub limits.
@@ -164,7 +171,7 @@ export function buildDeferredNewKeysOnlyDocument(deferredNewKeys, opts = {}) {
           : "UNKNOWN",
     deferredNewCount: keys.length,
     reason: String(opts.reason || "PER_RUN_GROWTH_BUDGET"),
-    preferredCurrency: String(opts.preferredCurrency || "CZK").toUpperCase(),
+    preferredCurrency: explicitPreferredCurrency(opts.preferredCurrency),
     budget: budget
       ? {
           allowedNew: budget.allowedNew,
@@ -346,7 +353,7 @@ export async function persistDeferredNewKeys(deferredNewKeys, opts = {}, env = p
     generation,
     jsonlGzBytes: gzWrite.bytes,
     reason: String(opts.reason || "PER_RUN_GROWTH_BUDGET"),
-    preferredCurrency: String(opts.preferredCurrency || "CZK").toUpperCase(),
+    preferredCurrency: explicitPreferredCurrency(opts.preferredCurrency),
     forPublicPages: false,
     note: "One generation directory holds ledger and gzip. The active pointer switches only after both hashes match.",
   };
