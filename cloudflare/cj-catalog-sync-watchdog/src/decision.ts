@@ -34,6 +34,12 @@ export type CjWatchdogDecision =
       staleAfterMinutes: number;
     }
   | {
+      action: "skip";
+      reason: "slot_window_reserved";
+      ageMinutes: number | null;
+      staleAfterMinutes: number;
+    }
+  | {
       action: "dispatch";
       reason: "stale";
       ageMinutes: number | null;
@@ -54,6 +60,27 @@ export const EXPECTED_SLOT_HOURS_UTC = Object.freeze([0, 3, 6, 9, 12, 15, 18, 21
 
 /** Aligns with GHA schedule-watch delay budget — not a relaxation of gates. */
 export const DEFAULT_SLOT_DELAY_BUDGET_MINUTES = 180;
+export const SLOT_RESERVE_BEFORE_MIN = 25;
+export const SLOT_RESERVE_AFTER_MIN = 20;
+
+/** True while a natural :17 slot should keep the catalog concurrency group. */
+export function slotWindowReserved(
+  nowMs: number,
+  beforeMin = SLOT_RESERVE_BEFORE_MIN,
+  afterMin = SLOT_RESERVE_AFTER_MIN,
+): boolean {
+  if (!Number.isFinite(nowMs)) return false;
+  const t = new Date(nowMs);
+  const dayStart = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+  for (const dayOffset of [-1, 0, 1]) {
+    for (const hour of EXPECTED_SLOT_HOURS_UTC) {
+      const expected = dayStart + dayOffset * 86400000 + hour * 3600000 + 17 * 60000;
+      const deltaMin = (nowMs - expected) / 60000;
+      if (deltaMin >= -beforeMin && deltaMin <= afterMin) return true;
+    }
+  }
+  return false;
+}
 
 export type GhRunLike = {
   status?: string;
@@ -244,6 +271,15 @@ export function decideCjCatalogWatchdog(input: {
         latestCatchupAgeMinutes,
       };
     }
+  }
+
+  if (slotWindowReserved(input.nowMs)) {
+    return {
+      action: "skip",
+      reason: "slot_window_reserved",
+      ageMinutes,
+      staleAfterMinutes,
+    };
   }
 
   if (ageMinutes >= staleAfterMinutes) {

@@ -162,16 +162,30 @@ expect("chain_complete_synthetic", chain.chainComplete === true, chain);
 expect("chain_section_travel", chain.CATEGORY_DECISION === "aff-cestovni-kancelare", chain);
 
 // 11) Artifact builder
-const art = buildMainButtonEmailHintsArtifact({
+const art = buildMainButtonEmailHintsArtifact(
+  {
+    events: [
+      {
+        eventType: AI_EVENT_TYPE.PARTNER_APPROVED,
+        advertiserId: "6179554",
+        productHint: "zájezdy cestovní kancelář travel vacation",
+        source: "e1",
+      },
+    ],
+  },
+  { from: "owner-membermessaging@mx6.cj.com" }
+);
+const missingFrom = buildMainButtonEmailHintsArtifact({
   events: [
     {
       eventType: AI_EVENT_TYPE.PARTNER_APPROVED,
       advertiserId: "6179554",
       productHint: "zájezdy cestovní kancelář travel vacation",
-      source: "e1",
+      source: "missing-from",
     },
   ],
 });
+expect("missing_from_not_trusted", missingFrom.counts.trustedWithSuggestedSection === 0, missingFrom.counts);
 expect("artifact_trusted_hint", art.counts.trustedWithSuggestedSection >= 1, art.counts);
 expect("artifact_cj_authority", art.authority.joinedEnded === "CJ_API_ONLY", art.authority);
 

@@ -523,6 +523,42 @@ expect(
   rejoin.nextManagedPublic.partners.find((p) => p.advertiserId === "800001")?.active !== false
 );
 
+const missingActiveCatalog =
+  '{ id: "aff-elektro", title: "Elektro", items: [affPartner("Explicit", "https://www.kqzyfj.com/click-101883843-111", "11"), affPartner("Missing", "https://www.kqzyfj.com/click-101883843-222", "22")] }';
+const missingInv = inventuryUnifiedButtons({
+  catalogSrc: missingActiveCatalog,
+  managedPublic: {
+    partners: [
+      { advertiserId: "11", active: true, title: "Explicit" },
+      { advertiserId: "22", title: "Missing" },
+      { advertiserId: "33", active: false, title: "Off" },
+    ],
+  },
+});
+expect("missing_active_not_counted", missingInv.counts.managedActive === 1);
+const row11 = missingInv.baked.find((b) => b.advertiserId === "11");
+const row22 = missingInv.baked.find((b) => b.advertiserId === "22");
+expect("explicit_active_row", row11 && row11.managedActive === true);
+expect("missing_active_row", row22 && row22.managedActive === false);
+const migMissing = planBakedMigrationUnderManaged({
+  inventory: missingInv,
+  joined: [
+    {
+      advertiserId: "22",
+      advertiserName: "Missing",
+      relationshipStatus: "joined",
+      sectionId: "aff-elektro",
+      affiliateUrl: "https://www.kqzyfj.com/click-101883843-222",
+    },
+  ],
+});
+expect(
+  "missing_not_already_managed",
+  migMissing.decisions.some(
+    (d) => String(d.advertiserId) === "22" && d.reason !== "already_under_managed_authority"
+  )
+);
+
 const out = {
   OK: failures.length === 0,
   failures,

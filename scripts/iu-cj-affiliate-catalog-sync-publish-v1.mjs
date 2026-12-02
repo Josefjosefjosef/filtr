@@ -114,7 +114,7 @@ export function buildCandidatesFromStaging(staging, sectionMap, policyPartners =
   return { candidates, linkMetaByAdvertiser };
 }
 
-function seedLkgPartners(registryPartners, publicPartners) {
+export function seedLkgPartners(registryPartners, publicPartners) {
   const fromReg = Array.isArray(registryPartners) ? registryPartners : [];
   if (fromReg.length > 0) return fromReg;
   const fromPub = Array.isArray(publicPartners) ? publicPartners : [];
@@ -126,7 +126,7 @@ function seedLkgPartners(registryPartners, publicPartners) {
       url: p.url || "",
       sectionId: p.sectionId || null,
       management: "CJ_MANAGED",
-      active: p.active !== false,
+      active: p.active === true,
     }));
 }
 
