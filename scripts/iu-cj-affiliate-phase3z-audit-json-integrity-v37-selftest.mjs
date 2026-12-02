@@ -42,6 +42,13 @@ writeValidJsonFile(badPath, { fileCount: 1, algo: "sha256", reconcilePass: true 
 const manifests = writeIntegrityManifests(dir, { reconcilePass: true });
 assert(manifests.validation.ok === true, "all json valid after rewrite");
 assert(manifests.integrity.jsonParsePass === true, "integrity jsonParsePass");
+assert(manifests.integrity.reconcilePass === true, "explicit reconcile pass");
+const omitted = writeIntegrityManifests(dir, {});
+assert(omitted.integrity.reconcilePass === false, "missing reconcile is not pass");
+const denied = writeIntegrityManifests(dir, { reconcilePass: false });
+assert(denied.integrity.reconcilePass === false, "explicit false stays false");
+const nullPass = writeIntegrityManifests(dir, { reconcilePass: null });
+assert(nullPass.integrity.reconcilePass === false, "null reconcile is not pass");
 
 // Prove no literal \\n in written manifests
 for (const name of ["48-integrity-manifest.json", "49-sha256-files.json", "00-sample.json"]) {
