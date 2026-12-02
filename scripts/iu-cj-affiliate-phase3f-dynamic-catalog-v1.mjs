@@ -92,7 +92,7 @@ export function syncUnlimitedDynamicCatalog(input = {}) {
       sectionId: p.sectionId || null,
       title: p.title || "",
       url: p.url || null,
-      active: p.active !== false,
+      active: p.active === true,
       management: "CJ_MANAGED",
     });
   }
@@ -125,7 +125,7 @@ export function syncUnlimitedDynamicCatalog(input = {}) {
       nextManagedPublic: materialization,
       counts: {
         joined: joined.length,
-        nextActive: materialization.partners.filter((p) => p.active !== false).length,
+        nextActive: materialization.partners.filter((p) => p.active === true).length,
         added: 0,
         removed: 0,
       },
@@ -189,7 +189,7 @@ export function syncUnlimitedDynamicCatalog(input = {}) {
       adv.advertiserName ||
       nextById.get(id)?.title ||
       id;
-    const existed = nextById.has(id) && nextById.get(id).active !== false;
+    const existed = nextById.has(id) && nextById.get(id).active === true;
     nextById.set(id, {
       advertiserId: id,
       sectionId,
@@ -272,7 +272,7 @@ export function syncUnlimitedDynamicCatalog(input = {}) {
     nextManagedPublic: materialization,
     counts: {
       joined: joined.length,
-      nextActive: materialization.partners.filter((p) => p.active !== false).length,
+      nextActive: materialization.partners.filter((p) => p.active === true).length,
       nextTotal: materialization.partners.length,
       added: added.length,
       removed: removed.length,

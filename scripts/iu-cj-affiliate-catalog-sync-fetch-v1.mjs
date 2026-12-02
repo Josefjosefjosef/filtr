@@ -137,6 +137,10 @@ async function fetchPagedXml({ baseUrl, queryBase, pat, parseBlocks, parseRecord
   return { ok: true, reason: "complete", records, totalMatched, incomplete: false };
 }
 
+export function stagingFetchComplete(audit, apiOutage) {
+  return audit?.fetchComplete === true && apiOutage !== true;
+}
+
 export async function runCatalogSyncFetch(opts = {}) {
   const env = opts.env || process.env;
   const cfg = resolveCjApiConfig(env);
@@ -363,7 +367,7 @@ export async function runCatalogSyncFetch(opts = {}) {
     generatedAt: new Date().toISOString(),
     websitePid: String(env.IU_CJ_WEBSITE_PID || WEBSITE_PID),
     apiOutage,
-    fetchComplete: audit.fetchComplete !== false && !apiOutage,
+    fetchComplete: stagingFetchComplete(audit, apiOutage),
     incompleteStreams: Array.isArray(audit.incompleteStreams) ? audit.incompleteStreams : [],
     advertisers,
     links,
