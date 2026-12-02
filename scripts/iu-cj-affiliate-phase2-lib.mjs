@@ -96,6 +96,36 @@ export function isAutoDiscountPromotionType(pt) {
   return t === "sale/discount" || t === "free shipping";
 }
 
+export function offerTargetsCzechRepublic(targetedCountries) {
+  const s = String(targetedCountries ?? "").trim();
+  if (!s) return null;
+  if (/^(null|undefined|none|n\/a|-)$/i.test(s)) return null;
+  const parts = s
+    .split(/[,;/|]+/)
+    .map((part) => part.trim().toUpperCase())
+    .filter(Boolean)
+    .filter((part) => !/^(NULL|UNDEFINED|NONE|N\/A|-)$/.test(part));
+  if (!parts.length) return null;
+  const ok = new Set([
+    "CZ",
+    "CZE",
+    "CZECH",
+    "CZECHIA",
+    "SK",
+    "SVK",
+    "SLOVAKIA",
+    "ALL",
+    "EU",
+    "EUROPE",
+    "WW",
+    "WORLDWIDE",
+    "INT",
+    "INTERNATIONAL",
+  ]);
+  if (parts.some((part) => ok.has(part))) return true;
+  return false;
+}
+
 export function offerKind(link) {
   const code = normCode(link.couponCode);
   const pt = String(link.promotionType || "").trim();
@@ -119,6 +149,10 @@ export function assessOffer(link, ref, opts = {}) {
   if (timeWindow === "expired" || timeWindow === "future") hardBlockers.push("time_window");
   if (timeWindow === "time_unverified") hardBlockers.push("time_not_proven");
   if (timeWindow === "time_open_end_missing") hardBlockers.push("promotion_end_not_documented");
+  const marketOk = offerTargetsCzechRepublic(link.targetedCountries);
+  if (marketOk !== true) {
+    hardBlockers.push(marketOk === false ? "market_not_targeting_cz" : "market_targeting_unknown");
+  }
 
   let couponReady = false;
   let conditionsSufficient = false;
