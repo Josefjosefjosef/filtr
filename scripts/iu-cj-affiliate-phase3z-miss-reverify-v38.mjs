@@ -17,6 +17,14 @@ import { REFRESH_RESULT } from "./iu-cj-affiliate-phase3z-refresh-coverage-v35.m
 import { MISS_DECISION, missIdentityKey } from "./iu-cj-affiliate-phase3z-miss-products-v38.mjs";
 import { decideIdentityRepair } from "./iu-cj-affiliate-phase3z-identity-repair-v39.mjs";
 
+export function mappedProductRefreshComplete(mapped, click) {
+  const currency = String(mapped?.currency || "").trim();
+  const priceText = mapped?.price == null ? "" : String(mapped.price).trim();
+  const price = Number(priceText);
+  const hasPrice = priceText !== "" && Number.isFinite(price);
+  return Boolean(currency && hasPrice && isCjTrackingUrl(click));
+}
+
 /**
  * @param {object} opts
  * @param {Array<{advertiserId:string,productId:string}>} opts.missKeys
@@ -74,9 +82,13 @@ export async function reverifyMissProductsFromCj(opts = {}) {
         if (!mapped.productId || !ids.includes(mapped.productId)) continue;
         found.add(mapped.productId);
         const key = advertiserId + "|" + mapped.productId;
+        const click = mapped.affiliateClickUrl;
+        if (!mappedProductRefreshComplete(mapped, click)) {
+          probeByKey.set(key, { recovered: false, apiResult: "reverify_missing_currency_price_or_cj_click" });
+          continue;
+        }
         matchedKeys.add(key);
         meta.recoveredScoped += 1;
-        const click = mapped.affiliateClickUrl;
         refreshedByKey.set(
           key,
           stampProductFetchClocks(
@@ -189,9 +201,13 @@ export async function reverifyMissProductsFromCj(opts = {}) {
         } else {
           // Same advertiser found without partner filter — treat as recovered
           const mapped = hit.mapped;
+          const click = mapped.affiliateClickUrl;
+          if (!mappedProductRefreshComplete(mapped, click)) {
+            probeByKey.set(s.key, { recovered: false, apiResult: "reverify_missing_currency_price_or_cj_click" });
+            continue;
+          }
           matchedKeys.add(s.key);
           meta.recoveredIdentityProbe += 1;
-          const click = mapped.affiliateClickUrl;
           refreshedByKey.set(
             s.key,
             stampProductFetchClocks(

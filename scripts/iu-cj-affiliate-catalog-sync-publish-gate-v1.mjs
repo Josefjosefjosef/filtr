@@ -27,6 +27,7 @@ export function isCjTrackingUrl(url) {
 }
 
 export function extractLinkIdFromUrl(url) {
+  if (!isCjTrackingUrl(url)) return null;
   // Prefer 3-segment Link Search form, else classic 2-segment.
   const three = String(url || "").match(/click-(\d+)-(\d+)-(\d+)/i);
   if (three) return { pid: three[1], advertiserId: three[2], linkId: three[3] };

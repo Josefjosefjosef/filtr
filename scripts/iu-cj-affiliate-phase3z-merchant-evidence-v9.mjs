@@ -5,7 +5,6 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import http from "node:http";
 import https from "node:https";
 import { URL as NodeURL } from "node:url";
 import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
@@ -775,12 +774,15 @@ export function httpGetText(url, { timeoutMs = 8000, maxRedirects = 5, headers =
         finish(e);
         return;
       }
-      const lib = parsed.protocol === "http:" ? http : https;
-      const req = lib.request(
+      if (parsed.protocol !== "https:") {
+        finish(new Error("https_required"));
+        return;
+      }
+      const req = https.request(
         {
           protocol: parsed.protocol,
           hostname: parsed.hostname,
-          port: parsed.port || (parsed.protocol === "http:" ? 80 : 443),
+          port: parsed.port || 443,
           path: parsed.pathname + parsed.search,
           method: "GET",
           maxHeaderSize: 131072,
