@@ -101,6 +101,15 @@ const mergedCur = mergeRefreshedProductIntoCard(
 assert(mergedCur.priceChanged === false, "currency change not PRICE_CHANGED");
 assert(mergedCur.currencyChanged === true, "currencyChanged flag");
 
+const missingCurrency = classifyPriceTransition(100, 90, null, null);
+assert(missingCurrency.class === PRICE_CHANGE_CLASS.PRICE_INVALID, "missing currency is invalid");
+assert(missingCurrency.economicChange === false, "missing currency is not an economic change");
+assert(missingCurrency.reason === "missing_currency", "missing currency reason");
+const blankCurrency = classifyPriceTransition(100, 90, "", "");
+assert(blankCurrency.economicChange === false, "blank currency is not an economic change");
+const knownStillChanges = classifyPriceTransition(100, 90, "EUR", "EUR");
+assert(knownStillChanges.class === PRICE_CHANGE_CLASS.PRICE_CHANGED && knownStillChanges.economicChange === true, "explicit currency still changes");
+
 console.log(
   JSON.stringify({
     IU_CJ_PRICE_NORMALIZE_V49_SELFTEST: "PASS",
