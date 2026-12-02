@@ -242,7 +242,9 @@ export function mergeFeedInventoryDocuments(prevDoc, nextFeeds, opts = {}) {
  */
 export function selectPartnersForProgressiveInventory(partners, prevDoc, opts = {}) {
   const limit = Math.max(0, Math.min(500, Number(opts.limit) || 30));
-  const list = Array.isArray(partners) ? partners.filter((p) => p && p.active !== false && p.advertiserId != null) : [];
+  const list = Array.isArray(partners)
+    ? partners.filter((p) => p && p.active === true && p.advertiserId != null)
+    : [];
   const statusByAdv = new Map(
     (prevDoc?.partners || []).map((p) => [String(p.advertiserId), p.inventoryStatus || null])
   );
