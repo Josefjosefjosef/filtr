@@ -128,6 +128,7 @@ function expect(name, cond) {
         promotionType: "coupon",
         promotionStartDate: "2026-01-01 00:00:00.0",
         promotionEndDate: "2027-12-31 23:59:00.0",
+        targetedCountries: "CZ",
       },
       {
         linkId: "9002",
@@ -139,6 +140,7 @@ function expect(name, cond) {
         promotionType: "sale/discount",
         promotionStartDate: "2026-01-01 00:00:00.0",
         promotionEndDate: "2027-12-31 23:59:00.0",
+        targetedCountries: "CZ",
       },
       {
         linkId: "9003",
@@ -148,6 +150,7 @@ function expect(name, cond) {
         clickUrl: goodUrl,
         promotionType: "coupon",
         promotionEndDate: "2027-12-31 23:59:00.0",
+        targetedCountries: "CZ",
       },
     ],
   };
@@ -205,6 +208,7 @@ function expect(name, cond) {
           clickUrl: goodUrl,
           promotionType: "coupon",
           promotionEndDate: "2027-12-31 23:59:00.0",
+          targetedCountries: "CZ",
         },
       ],
     })
@@ -328,6 +332,7 @@ function expect(name, cond) {
         description: "Platí na obuv",
         promotionType: "coupon",
         promotionEndDate: "2027-12-31 23:59:00.0",
+        targetedCountries: "CZ",
       },
     ],
   };
@@ -533,6 +538,7 @@ function expect(name, cond) {
         linkName: "c",
         description: "d",
         clickUrl: "https://www.kqzyfj.com/click-101883843-9",
+        targetedCountries: "CZ",
       },
     ],
   };
