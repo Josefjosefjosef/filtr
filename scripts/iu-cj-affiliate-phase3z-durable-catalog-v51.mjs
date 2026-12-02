@@ -448,6 +448,7 @@ export function mergeIntoDurableCatalog(priorDoc, sourceRows, opts = {}) {
       prev.publicationEligibility = PUBLICATION_ELIGIBILITY.PUBLICATION_BLOCKED;
       prev.publicationReady = false;
       prev.publicOffer = false;
+      prev.lkgPublicHold = false;
       prev.hideAsCurrent = true;
       prev.freshnessReason = "INVALID_AFFILIATE_URL";
       prev.updatedAt = nowIso;
