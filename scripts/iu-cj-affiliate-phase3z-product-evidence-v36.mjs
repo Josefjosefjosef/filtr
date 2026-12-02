@@ -59,12 +59,16 @@ export function reconcilePublishedProductEvidence(opts = {}) {
       const secKey = sec.sectionKey || p.sectionKey || null;
       const cov = coverageByKey.get(key) || null;
       const ref = refreshedByKey.get(key) || null;
+      const refFresh = Boolean(ref && String(ref.fetchedAt || "").trim());
 
       let refreshResult;
       let refreshReason;
-      if (ref || cov?.refreshResult === REFRESH_RESULT.SUCCESSFULLY_REFRESHED) {
+      if (refFresh || cov?.refreshResult === REFRESH_RESULT.SUCCESSFULLY_REFRESHED) {
         refreshResult = REFRESH_RESULT_V36.SUCCESSFULLY_REFRESHED;
         refreshReason = cov?.refreshReason || "productId_matched_in_scan_window";
+      } else if (ref && !refFresh) {
+        refreshResult = REFRESH_RESULT_V36.NOT_ATTEMPTED;
+        refreshReason = "stale_refresh_entry_without_fetched_at";
       } else if (cov?.refreshResult === REFRESH_RESULT.NOT_IN_SCAN_WINDOW) {
         refreshResult = REFRESH_RESULT_V36.NOT_IN_SCAN_WINDOW;
         refreshReason = cov.refreshReason || "advertiser_scanned_productId_not_in_window";

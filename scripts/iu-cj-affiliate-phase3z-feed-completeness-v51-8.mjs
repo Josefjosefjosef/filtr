@@ -213,6 +213,41 @@ export function buildFeedCompleteness(opts = {}) {
 }
 
 /** Evidence-based pass: unexplained silent losses must be zero; classified gaps are OK. */
+function publishedIdentityKey(row) {
+  const advertiserId = String(row?.advertiserId || "").trim();
+  const productId = String(row?.productId || row?.id || "").trim();
+  if (!advertiserId || !productId) return "";
+  const variant = String(row?.productVariant || "").trim();
+  return variant ? advertiserId + "|" + productId + "|" + variant : advertiserId + "|" + productId;
+}
+
+/**
+ * Shard absence does not unpublish an explicit published, LKG-carried, or
+ * missing-refresh-stamped identity. A publication hold is not published.
+ * Shard membership alone is not publication. No live catalog read.
+ */
+export function retainPublishedIdentityDespiteShardGap(row, shardKeys) {
+  const key = publishedIdentityKey(row);
+  const shards = shardKeys instanceof Set ? shardKeys : new Set(Array.isArray(shardKeys) ? shardKeys : []);
+  const inShard = key ? shards.has(key) : false;
+  if (!key) return { key: "", published: false, reason: "MISSING_IDENTITY", inShard: false };
+  const hold = row?.publicationHold === true || row?.lkgPublicHold === true || row?.lkgHold === true;
+  if (hold) return { key, published: false, reason: "PUBLICATION_HOLD", inShard };
+  if (row?.lkgCarried === true) return { key, published: true, reason: "LKG_CARRIED", inShard };
+  if (row?.refreshResult === "missing_refresh_attempt_v51_8" || row?.causeCode === "MISSING_REFRESH") {
+    return { key, published: true, reason: "MISSING_REFRESH_STAMP", inShard };
+  }
+  if (row?.publicationReady === true) {
+    return {
+      key,
+      published: true,
+      reason: inShard ? "PUBLISHED_IN_SHARD" : "PUBLISHED_ABSENT_FROM_SHARDS",
+      inShard,
+    };
+  }
+  return { key, published: false, reason: "SHARD_IS_NOT_PUBLICATION", inShard };
+}
+
 export function evaluateFeedCompletenessPass(doc) {
   const partners = Array.isArray(doc?.partners) ? doc.partners : [];
   const unexplained = partners.filter((p) =>

@@ -62,7 +62,7 @@ export const PRIMARY_STATE_PRIORITY = Object.freeze([
 
 /** States the classifier can actually evidence per identity, with the evidence basis. */
 export const STATE_EVALUATION = Object.freeze({
-  published: { evaluated: true, basis: "current offers: publicationReady && !hold && publishable!==false" },
+  published: { evaluated: true, basis: "current offers: publicationReady && !hold && publishable===true" },
   invalid: { evaluated: true, basis: "retry queue INVALID_DATA (non-collision) — retry-queue scope only" },
   technical_failure: { evaluated: false, missingReason: "NO_PER_IDENTITY_TECHNICAL_FAILURE_EVIDENCE_IN_SOURCES" },
   hold: { evaluated: true, basis: "current offers lkgPublicHold===true || publicationEligibility==PUBLICATION_HOLD" },
@@ -220,7 +220,7 @@ export function classifyIdentity(ev) {
   if (ev.availabilityClass === "PREORDER" || ev.availabilityClass === "BACKORDER") secondary.push(`availability:${ev.availabilityClass}`);
 
   const cand = new Map(); // state -> reason
-  const visible = !!o && !o.hold && o.ready === true && o.publishable !== false;
+  const visible = !!o && !o.hold && o.ready === true && o.publishable === true;
   if (visible) cand.set("published", "VISIBLE_IN_CURRENT_OFFERS");
   if (rq?.status === "INVALID_DATA") {
     const collision = /collision/i.test(`${rq.closedReason || ""} ${rq.apiResult || ""}`);
@@ -629,7 +629,7 @@ export async function runFullExport(opts) {
     const o = offers.get(k);
     if (o) {
       nowInOffers.total += 1;
-      const vis = !o.hold && o.ready && o.publishable !== false;
+      const vis = !o.hold && o.ready && o.publishable === true;
       const st = vis ? "published" : o.hold ? "hold" : "other_not_ready";
       if (vis) nowInOffers.published += 1;
       else if (o.hold) nowInOffers.hold += 1;

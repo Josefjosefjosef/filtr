@@ -165,6 +165,16 @@ const spoofHints = aiEventsToCjHints(
   { from: "attacker@evil.test", subject: "ended", fromTrusted: false }
 );
 expect("spoof_requires_cj", spoofHints[0].requiresCjApi === true && spoofHints[0].mutate === false);
+const missingFrom = aiEventsToCjHints(
+  [{ eventType: AI_EVENT_TYPE.PARTNER_APPROVED, confidence: "high", advertiserId: "6179554", source: "email" }],
+  { subject: "Program approval" }
+);
+expect("missing_from_untrusted", missingFrom[0].reason === "spoof_or_untrusted_from" && missingFrom[0].mutate === false);
+const explicitFrom = aiEventsToCjHints(
+  [{ eventType: AI_EVENT_TYPE.PARTNER_APPROVED, confidence: "high", advertiserId: "6179554", source: "email" }],
+  { from: "owner-membermessaging@mx6.cj.com", subject: "Program approval", fromTrusted: true }
+);
+expect("explicit_cj_from_hint", explicitFrom[0].reason === "email_prompt_only" && explicitFrom[0].mutate === false);
 
 const fb = deterministicEventFallback({
   subjectSafe: "New product SKU",
