@@ -120,6 +120,21 @@ const outage = syncUnlimitedDynamicCatalog({
 });
 expect("outage_no_mass_delete", outage.removed.length === 0 && outage.ok === false);
 
+const missingFlag = syncUnlimitedDynamicCatalog({
+  joined: [],
+  previousManaged: [
+    { advertiserId: "777", sectionId: "aff-elektro", title: "Missing", url: u(777) },
+    { advertiserId: "778", sectionId: "aff-elektro", title: "Off", url: u(778), active: false },
+    { advertiserId: "779", sectionId: "aff-elektro", title: "On", url: u(779), active: true },
+  ],
+  fetchComplete: false,
+});
+const missingById = new Map(missingFlag.nextManagedPublic.partners.map((p) => [p.advertiserId, p]));
+expect("missing_active_not_promoted", missingById.get("777") && missingById.get("777").active === false);
+expect("explicit_false_stays_off", missingById.get("778") && missingById.get("778").active === false);
+expect("explicit_true_stays_on", missingById.get("779") && missingById.get("779").active === true);
+expect("missing_flag_disarmed", missingFlag.liveEnabled === false && missingFlag.publishArmed === false);
+
 // Renderer: add many + protect manual
 const sections = [
   {
