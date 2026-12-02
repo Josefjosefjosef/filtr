@@ -48,6 +48,31 @@ function affiliateUrlReady(url) {
   return isCjTrackingUrl(u);
 }
 
+const BROAD_MARKET = /^(ALL|EU|EUROPE|WW|WORLDWIDE|INT|INTERNATIONAL|NULL|UNDEFINED|NONE|N\/A|-)$/;
+
+/**
+ * One explicit ISO-3166 alpha-2 code only.
+ * A currency, a region word, or a list of countries is not a product country.
+ */
+export function explicitProductCountry(raw) {
+  const s = String(raw ?? "").trim().toUpperCase();
+  if (!s || BROAD_MARKET.test(s)) return null;
+  const parts = s
+    .split(/[,;/|]+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length !== 1 || !/^[A-Z]{2}$/.test(parts[0])) return null;
+  return parts[0];
+}
+
+function firstExplicitCountry(values) {
+  for (const value of values) {
+    const country = explicitProductCountry(value);
+    if (country) return country;
+  }
+  return null;
+}
+
 /**
  * Public coupon/action card from normalized catalog record (never invents fields).
  */
@@ -105,6 +130,11 @@ export function publicProductFromEvidence(productEvidence, catalogRecord) {
     currentPrice: card.currentPrice,
     originalPrice: card.originalPrice,
     currency: productEvidence?.currency || null,
+    country: firstExplicitCountry([
+      productEvidence?.country,
+      productEvidence?.targetedCountries,
+      catalogRecord?.targetedCountries,
+    ]),
     discountLabel: null,
     savingsLabel: null,
     validTo: catalogRecord?.validTo || null,
