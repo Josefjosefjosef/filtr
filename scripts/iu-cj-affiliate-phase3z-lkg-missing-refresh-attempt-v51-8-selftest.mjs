@@ -89,7 +89,7 @@ const doc = {
           title: "stale",
           lkgCarried: true,
           lastSuccessfulRefreshAt: staleIso,
-          affiliateUrl: "https://www.anrdoezrs.net/click",
+          affiliateUrl: "https://www.anrdoezrs.net/click-101883843-15551234",
         },
         {
           advertiserId: "ADV1",
@@ -97,7 +97,7 @@ const doc = {
           title: "fresh",
           lkgCarried: false,
           lastSuccessfulRefreshAt: new Date().toISOString(),
-          affiliateUrl: "https://www.anrdoezrs.net/click",
+          affiliateUrl: "https://www.anrdoezrs.net/click-101883843-15551234",
         },
         {
           advertiserId: "ADV2",
@@ -105,7 +105,7 @@ const doc = {
           title: "hold",
           lkgPublicHold: true,
           availability: false,
-          affiliateUrl: "https://www.anrdoezrs.net/click",
+          affiliateUrl: "https://www.anrdoezrs.net/click-101883843-15551234",
         },
       ],
     },
@@ -148,7 +148,7 @@ const fakeRefreshed = new Map([
       currentPrice: 10,
       currency: "CZK",
       availability: true,
-      affiliateUrl: "https://www.anrdoezrs.net/click",
+      affiliateUrl: "https://www.anrdoezrs.net/click-101883843-15551234",
       lastSuccessfulRefreshAt: "2026-11-23T12:00:00.000Z",
       fetchedAt: "2026-11-23T12:00:00.000Z",
     },
@@ -378,13 +378,13 @@ expectCase("14-availability-change", true, cleared.availability === true);
 const variantDoc = {
   sections: [{
     products: [
-      { advertiserId: "111", productId: "SAME", productVariant: "v", currentPrice: 10, currency: "CZK", lastSuccessfulRefreshAt: "2026-11-01T00:00:00.000Z", lkgCarried: true, affiliateUrl: "https://www.anrdoezrs.net/click" },
-      { advertiserId: "111", productId: "SAME", productVariant: "w", currentPrice: 12, currency: "CZK", lastSuccessfulRefreshAt: "2026-11-01T00:00:00.000Z", lkgCarried: true, affiliateUrl: "https://www.anrdoezrs.net/click" },
+      { advertiserId: "111", productId: "SAME", productVariant: "v", currentPrice: 10, currency: "CZK", lastSuccessfulRefreshAt: "2026-11-01T00:00:00.000Z", lkgCarried: true, affiliateUrl: "https://www.anrdoezrs.net/click-101883843-15551234" },
+      { advertiserId: "111", productId: "SAME", productVariant: "w", currentPrice: 12, currency: "CZK", lastSuccessfulRefreshAt: "2026-11-01T00:00:00.000Z", lkgCarried: true, affiliateUrl: "https://www.anrdoezrs.net/click-101883843-15551234" },
     ],
   }],
 };
 const variantApplied = applyMissingRefreshAttemptsToDoc(variantDoc, {
-  refreshedByKey: new Map([["111|SAME|v", { advertiserId: "111", productId: "SAME", productVariant: "v", currentPrice: 11, currency: "CZK", availability: "in stock", affiliateUrl: "https://www.anrdoezrs.net/click", fetchedAt: "2026-11-28T12:00:00.000Z" }]]),
+  refreshedByKey: new Map([["111|SAME|v", { advertiserId: "111", productId: "SAME", productVariant: "v", currentPrice: 11, currency: "CZK", availability: "in stock", affiliateUrl: "https://www.anrdoezrs.net/click-101883843-15551234", fetchedAt: "2026-11-28T12:00:00.000Z" }]]),
   ledger: { attempts: [{ key: "111|SAME|v", advertiserId: "111", productId: "SAME", productVariant: "v", status: ATTEMPT_STATUS.REFRESHED, attemptedAt: "2026-11-28T12:00:00.000Z" }] },
 }, "2026-11-28T12:00:00.000Z");
 expectCase("15-variant-sibling-unchanged", 12, variantApplied.doc.sections[0].products[1].currentPrice);

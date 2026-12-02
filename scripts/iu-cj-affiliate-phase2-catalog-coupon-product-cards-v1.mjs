@@ -45,7 +45,9 @@ export function buildInternalProductCard(productEvidence, catalogRecord) {
   const currency = p.currency || null;
   let priceAfterCoupon = null;
   // Only compute when both coupon % and price are evidenced — never invent % from creative alone here.
+  const currencyKnown = typeof currency === "string" && currency.trim() !== "";
   if (
+    currencyKnown &&
     currentPrice != null &&
     Number.isFinite(Number(currentPrice)) &&
     p.couponPercentVerified === true &&
