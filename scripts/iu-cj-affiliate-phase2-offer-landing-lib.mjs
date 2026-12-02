@@ -67,8 +67,12 @@ export function isPrivateOrBlockedHost(hostname) {
  */
 export async function assertFetchAllowed(url, opts = {}) {
   const u = new URL(String(url));
-  if (u.protocol !== "http:" && u.protocol !== "https:") {
-    return { ok: false, reason: "unsupported_protocol", host: u.hostname };
+  if (u.protocol !== "https:") {
+    return {
+      ok: false,
+      reason: u.protocol === "http:" ? "https_required" : "unsupported_protocol",
+      host: u.hostname,
+    };
   }
   const host = normalizeHost(u.hostname);
   if (isPrivateOrBlockedHost(host)) {
