@@ -46,8 +46,29 @@ function makeDoc(products) {
  * Classify a deferred backlog into batching vs invalid/ineligible.
  */
 export function classifyDeferredBacklog(opts = {}) {
-  const prevLive = Math.max(0, Number(opts.prevLive) || 3421);
   const deferredKeys = Array.isArray(opts.deferredKeys) ? opts.deferredKeys : [];
+  const hasPrev = opts.prevLive != null && opts.prevLive !== "";
+  const prevLiveNum = hasPrev ? Number(opts.prevLive) : NaN;
+  if (!hasPrev || !Number.isFinite(prevLiveNum) || prevLiveNum < 0) {
+    return {
+      schema: DEFERRED_DRAIN_SCHEMA,
+      at: new Date().toISOString(),
+      prevLive: null,
+      deferredTotal: deferredKeys.length,
+      classification: {
+        batchingOnly: 0,
+        invalid: 0,
+        endedPartner: 0,
+        badUrl: 0,
+        holdPermanent: 0,
+      },
+      drip: { rounds: 0, kept: 0, remainingAfterDrip: null, drained: false },
+      reason: "prev_live_missing",
+      productionNote:
+        "Production remains IU_CJ_PUBLIC_GROWTH_UNCAPPED=0; this drain proof is offline/uncapped simulation only.",
+    };
+  }
+  const prevLive = Math.max(0, prevLiveNum);
   const invalidKeys = new Set(opts.invalidKeys || []);
   const endedAdvertisers = new Set((opts.endedAdvertisers || []).map(String));
   const badUrlKeys = new Set(opts.badUrlKeys || []);
@@ -170,6 +191,18 @@ export function runDeferredDrainScenarios() {
     ok: applied.keptNew.includes(compoundProductKey(2, "ok")) && applied.deferredNew.length === 0,
     kept: applied.keptNew,
     deferred: applied.deferredNew,
+  });
+
+  const missingPrev = classifyDeferredBacklog({
+    deferredKeys: [compoundProductKey(2, "x")],
+  });
+  results.push({
+    name: "missing_prev_live_not_invented",
+    ok:
+      missingPrev.prevLive === null &&
+      missingPrev.reason === "prev_live_missing" &&
+      missingPrev.drip.drained === false &&
+      missingPrev.drip.kept === 0,
   });
 
   const omitted = makeProduct(1, "missing");
