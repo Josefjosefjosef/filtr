@@ -29,9 +29,20 @@ function findReadiness() {
   return candidates.find((p) => fs.existsSync(p)) || null;
 }
 
+export function countManagedPublicActive(partners) {
+  return (Array.isArray(partners) ? partners : []).filter((p) => p && p.active === true).length;
+}
+
+function isDirectRun() {
+  const arg = process.argv[1];
+  if (!arg) return false;
+  return path.resolve(arg) === fileURLToPath(import.meta.url);
+}
+
+function main() {
 const managedPath = path.join(root, "projects", "data", "iu-affiliate-cj-managed-public-v1.json");
 const managed = loadJson(managedPath);
-const active = (managed.partners || []).filter((p) => p.active !== false).length;
+const active = countManagedPublicActive(managed.partners);
 
 const readinessPath = findReadiness();
 let live = null;
@@ -51,7 +62,7 @@ const structural = {
   r2_managed_active: active,
   schema: managed.schema,
   websitePid: managed.websitePid,
-  formula_r2: "r2_published_active = count(managed-public.partners where active!==false)",
+  formula_r2: "r2_published_active = count(managed-public.partners where active===true)",
   formula_rendered:
     "unique_rendered_joined = bakedButtons_among_joined + managedButtons_among_joined",
   note_125_vs_164:
@@ -83,3 +94,6 @@ const out = {
 };
 console.log(JSON.stringify(out));
 if (!out.OK) process.exit(1);
+}
+
+if (isDirectRun()) main();

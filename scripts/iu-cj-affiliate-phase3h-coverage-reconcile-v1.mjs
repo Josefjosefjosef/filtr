@@ -111,9 +111,11 @@ export function reconcileCjPartnerCoverage(opts = {}) {
     fs.readFileSync(path.join(root, "assets", "iu-affiliate-catalog.js"), "utf8");
   const catalog = parseCatalogPartners(catalogSrc);
   const sectionMap = loadSectionMap(root);
-  const managed = JSON.parse(
-    fs.readFileSync(path.join(root, "projects", "data", "iu-affiliate-cj-managed-public-v1.json"), "utf8")
-  );
+  const managed = opts.managedPublic
+    ? opts.managedPublic
+    : JSON.parse(
+        fs.readFileSync(path.join(root, "projects", "data", "iu-affiliate-cj-managed-public-v1.json"), "utf8")
+      );
   const managedById = new Map((managed.partners || []).map((p) => [String(p.advertiserId), p]));
   const offerUrls = buildOfferUrlIndex(liveDoc);
 
@@ -146,7 +148,7 @@ export function reconcileCjPartnerCoverage(opts = {}) {
     const bakedName = bakedDirect || matchCatalogByName(j.partnerName, catalog.byTitle);
     const offerUrl = offerUrls.get(id) || null;
     const url = (mp && mp.url) || (bakedName && bakedName.url) || offerUrl || j.affiliateUrl || null;
-    const hasManaged = Boolean(mp && mp.active !== false);
+    const hasManaged = Boolean(mp && mp.active === true);
     const hasBaked = Boolean(bakedName);
     const hasButton = hasManaged || hasBaked;
     let buttonKind = null;
