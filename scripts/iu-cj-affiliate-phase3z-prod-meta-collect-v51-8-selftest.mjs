@@ -44,4 +44,10 @@ delete stripped.DEFERRED_NEW;
 const chk = assertCompleteProdMeta(stripped);
 assert(chk.ok === false && chk.missing.includes("DEFERRED_NEW"), "DEFERRED_NEW required");
 
+const noUtf8 = { ...m7 };
+delete noUtf8.utf8ObjectStart;
+assert(assertCompleteProdMeta(noUtf8).ok === false, "missing utf8 proof is not complete");
+assert(assertCompleteProdMeta({ ...m7, utf8ObjectStart: false }).ok === false, "utf8 false is not complete");
+assert(assertCompleteProdMeta({ ...m7, utf8ObjectStart: null }).ok === false, "utf8 null is not complete");
+
 console.log(JSON.stringify({ IU_CJ_PROD_META_COLLECT_SELFTEST: "PASS" }));
