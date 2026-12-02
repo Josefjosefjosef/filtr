@@ -99,7 +99,7 @@ export function inventuryUnifiedButtons({
         origin: "baked",
         management: mgmt || (id && managedById.has(id) ? "CJ_MANAGED" : "BAKED_STATIC"),
         inManaged: id ? managedById.has(id) : false,
-        managedActive: id ? managedById.get(id)?.active !== false : null,
+        managedActive: id && managedById.has(id) ? managedById.get(id)?.active === true : false,
       });
     }
   }
@@ -107,7 +107,7 @@ export function inventuryUnifiedButtons({
   const bakedWithCid = baked.filter((b) => b.advertiserId);
   const bakedWithoutCid = baked.filter((b) => !b.advertiserId);
   const bakedIds = new Set(bakedWithCid.map((b) => b.advertiserId));
-  const managedActive = managedPartners.filter((p) => p.active !== false);
+  const managedActive = managedPartners.filter((p) => p && p.active === true);
   const managedIds = new Set(managedActive.map((p) => String(p.advertiserId)));
   const overlap = [...bakedIds].filter((id) => managedIds.has(id));
   const bakedOnlyCid = [...bakedIds].filter((id) => !managedIds.has(id));
@@ -202,7 +202,7 @@ export function planBakedMigrationUnderManaged({
     }
     seen.add(id);
 
-    if (b.inManaged && b.managedActive !== false) {
+    if (b.inManaged && b.managedActive === true) {
       decisions.push({
         advertiserId: id,
         title: b.title,

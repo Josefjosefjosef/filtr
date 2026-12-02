@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { planAdaptiveBatch } from "./iu-cj-affiliate-phase3z-adaptive-growth-controller-v51-8.mjs";
+import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
 import { scoreRefreshPriority } from "./iu-cj-affiliate-phase3z-source-current-priority-refresh-v51-8.mjs";
 
 export const VERIFICATION_PIPELINE_SCHEMA = "iu-cj-affiliate-phase3z-verification-pipeline-v51-8";
@@ -182,7 +183,7 @@ export function attestEligibility(identity, ctx = {}) {
   if (!String(rec.description || "").trim()) missing.push("description");
   if (!(Number(rec.currentPrice) > 0)) missing.push("currentPrice");
   if (!currency) missing.push("currency");
-  if (!httpsUrl(rec.affiliateUrl)) missing.push("affiliateUrl");
+  if (!isCjTrackingUrl(rec.affiliateUrl)) missing.push("affiliateUrl");
   if (!httpsUrl(rec.imageUrl)) missing.push("imageUrl");
   if (!String(rec.language || "").trim()) missing.push("language");
   if (!String(rec.sectionId || "").trim()) missing.push("sectionId");
