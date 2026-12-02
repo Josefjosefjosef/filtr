@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractCjLinkIdFromClickUrl } from "./iu-cj-affiliate-phase1-lib.mjs";
+import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
 import { isTrustedCjClickHost, parseAffiliateClickUrl } from "./iu-cj-affiliate-phase2-product-api.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -55,7 +56,7 @@ export function parseAffiliateCatalogOrdered(catalogSrc) {
           advertiserId,
           slug: null,
           cjLinkId: extractCjLinkIdFromClickUrl(url),
-          affiliateUrlReady: true,
+          affiliateUrlReady: isCjTrackingUrl(url),
         });
       } else {
         items.push({
