@@ -1,14 +1,13 @@
 name: CJ Affiliate email ingest (Forpsi IMAP)
 
-# 24/7 without a local PC: GitHub Actions schedule.
 # Phase 3R: IMAP drain → Workers AI events → CJ reconcile hints (DISARMED).
+# Schedule cron stays OFF until OWNER imap GO (staging-isolation: no_cron_on_cj_workflows).
 # Live IMAP requires IU_FORPSI_IMAP_CONNECT_APPROVED=1 + USER/SECRET.
 # Read-only EXAMINE + BODY.PEEK. Email/AI never alone mutate catalog.
 # CJ API remains the only authority for partner lifecycle changes.
+# Manual runs only: workflow_dispatch.
 
 on:
-  schedule:
-    - cron: "47 4 * * *"
   workflow_dispatch:
     inputs:
       mode:
