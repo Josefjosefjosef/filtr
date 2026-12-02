@@ -18,6 +18,7 @@ import {
 import {
   buildCandidatesFromStaging,
   runCatalogSyncPublish,
+  seedLkgPartners,
 } from "./iu-cj-affiliate-catalog-sync-publish-v1.mjs";
 
 const PID = WEBSITE_PID;
@@ -399,12 +400,27 @@ function expect(name, cond) {
   );
 }
 
+{
+  const seeded = seedLkgPartners([], [
+    { advertiserId: "1", title: "Missing", url: goodUrl },
+    { advertiserId: "2", title: "On", url: goodUrl, active: true },
+    { advertiserId: "3", title: "Off", url: goodUrl, active: false },
+  ]);
+  const byId = new Map(seeded.map((row) => [row.advertiserId, row.active]));
+  expect("seed_missing_active_false", byId.get("1") === false);
+  expect("seed_explicit_true", byId.get("2") === true);
+  expect("seed_explicit_false", byId.get("3") === false);
+  const kept = seedLkgPartners([{ advertiserId: "9", active: true }], [{ advertiserId: "1" }]);
+  expect("seed_registry_wins", kept.length === 1 && String(kept[0].advertiserId) === "9");
+}
+
 console.log(
   JSON.stringify(
     {
       IU_CJ_AFFILIATE_CATALOG_SYNC_V1_SELFTEST: "PASS",
       websitePid: PID,
       noMergeNoProd: true,
+      seedMissingActive: false,
     },
     null,
     2
