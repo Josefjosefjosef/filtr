@@ -97,7 +97,7 @@ export function buildPartnerReconciliation(opts = {}) {
   const managedById = new Map(
     managedPartners.filter((p) => p?.advertiserId != null).map((p) => [String(p.advertiserId), p]),
   );
-  const publicActiveManaged = managedPartners.filter((p) => p && p.active !== false);
+  const publicActiveManaged = managedPartners.filter((p) => p && p.active === true);
   const publicActiveIds = uniq(publicActiveManaged.map((p) => p.advertiserId));
 
   const offersAdvIds = uniq(offersSections.map((s) => s.advertiserId));
@@ -152,7 +152,7 @@ export function buildPartnerReconciliation(opts = {}) {
       onRobot: Boolean(robot),
       onPolicy: Boolean(policy),
       onManagedPublic: Boolean(managed),
-      managedActive: managed ? managed.active !== false : false,
+      managedActive: managed ? managed.active === true : false,
       onOffersProducts: onOffers,
       assortmentMulti: (robot?.assortmentProfile?.significantGroups || []).length > 1,
       enrollmentEligible,
@@ -477,6 +477,12 @@ export function runPartnerReconciliationSelftest() {
       url: "https://www.kqzyfj.com/click-101883843-999",
       active: true,
     },
+    {
+      advertiserId: "8",
+      sectionId: "aff-elektro",
+      title: "MissingActive",
+      url: "https://www.kqzyfj.com/click-101883843-888",
+    },
   ];
 
   const recon = buildPartnerReconciliation({
@@ -511,6 +517,10 @@ export function runPartnerReconciliationSelftest() {
     {
       name: "ended_still_public",
       ok: recon.sets.ENDED_STILL_PUBLIC.includes("9"),
+    },
+    {
+      name: "missing_active_not_public",
+      ok: !recon.sets.ENDED_STILL_PUBLIC.includes("8"),
     },
     {
       name: "enroll_adds_1",
