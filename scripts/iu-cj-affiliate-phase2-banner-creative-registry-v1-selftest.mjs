@@ -44,6 +44,22 @@ const bad = buildBannerCreativeRecord(
   { refDate: ref }
 );
 expect("bad_urls_blocked", validateBannerCreativeForLocalPreview(bad).ok === false);
+expect("strict_click_verified", rec.affiliateClickVerified === true);
+expect("publishable_stays_false", rec.publishable === false);
+
+const storefront = buildBannerCreativeRecord(
+  { ...sample, clickUrl: "https://shop.example/deal" },
+  { refDate: ref }
+);
+expect("storefront_click_unverified", storefront.affiliateClickVerified === false);
+expect("storefront_preview_blocked", validateBannerCreativeForLocalPreview(storefront).ok === false);
+
+const wideHost = buildBannerCreativeRecord(
+  { ...sample, clickUrl: "https://www.qksrv.net/click-101883843-17365226" },
+  { refDate: ref }
+);
+expect("wide_host_unverified", wideHost.affiliateClickVerified === false);
+expect("wide_host_not_publishable", wideHost.publishable === false);
 
 const ok = failures.length === 0;
 console.log(
