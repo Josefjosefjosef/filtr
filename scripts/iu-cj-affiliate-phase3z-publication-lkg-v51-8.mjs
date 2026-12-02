@@ -74,7 +74,8 @@ export function collectUniqueProductMap(doc) {
   const map = new Map();
   for (const sec of doc?.sections || []) {
     for (const p of sec.products || []) {
-      if (!p || p.publicationReady === false) continue;
+      // Fail-closed: missing/undefined publicationReady must not enter unique identity set.
+      if (!p || p.publicationReady !== true) continue;
       const adv = String(p.advertiserId || "");
       const pid = String(p.productId || "");
       if (!adv || !pid) continue;
@@ -636,7 +637,7 @@ export function mergeLkgPublishedProducts(nextDoc, prevDoc, opts = {}) {
   const uniquePublic = new Set();
   for (const sec of doc.sections) {
     for (const p of sec.products || []) {
-      if (p.publicationReady === false) continue;
+      if (p.publicationReady !== true) continue;
       products += 1;
       unique.add(compoundProductKey(p.advertiserId, p.productId, p.productVariant));
       if (isPublicOfferEligible(p)) {
@@ -1036,7 +1037,8 @@ export function releaseLkgHoldsAgainstSource(doc, sourceVerifiedKeys, opts = {})
         p.publicOffer === false ||
         p.hideAsCurrent === true ||
         p.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD;
-      if (p.publicationReady === false && !isHold) continue;
+      // Fail-closed: missing/undefined publicationReady is not reverify material unless hold.
+      if (p.publicationReady !== true && !isHold) continue;
       const key = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (!isHold && !p.lkgCarried) continue;
       const firstSeen = !seen.has(key);
@@ -1123,7 +1125,7 @@ export function summarizeLkgHoldProgress(doc) {
   let blocked = 0;
   for (const sec of doc?.sections || []) {
     for (const p of sec.products || []) {
-      if (!p || p.publicationReady === false) continue;
+      if (!p || p.publicationReady !== true) continue;
       if (p.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_BLOCKED) blocked += 1;
       else if (
         p.lkgPublicHold === true ||
@@ -1351,7 +1353,8 @@ export function applyPublicGrowthBudget(nextDoc, prevDoc, opts = {}) {
   for (const sec of doc.sections || []) {
     if (!Array.isArray(sec.products)) continue;
     sec.products = sec.products.filter((p) => {
-      if (!p || p.publicationReady === false) return true;
+      // Fail-closed: missing/undefined publicationReady stays out of public growth budget.
+      if (!p || p.publicationReady !== true) return true;
       const key = compoundProductKey(p.advertiserId, p.productId, p.productVariant);
       if (prevMap.has(key)) return true;
       // LKG carry / unauthorized-loss recovery restores prior public identities — not DEFERRED_NEW growth.
