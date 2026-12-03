@@ -749,6 +749,21 @@ export function evaluateIntendedUsePermission(ctx, intendedUse) {
   return { intendedUse, ...resolved };
 }
 
+const CZ_MARKET_TOKENS = new Set(["CZ", "CZE", "CZECH", "CZECHIA", "CZECH REPUBLIC"]);
+
+/** A currency code or a language hint is not a Czech market. A .cz store host stays a signal. */
+export function explicitCzMarketSignal(row = {}) {
+  const tokens = String(row.marketTargeting ?? "")
+    .trim()
+    .toUpperCase()
+    .split(/[,;/|]+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const czToken = tokens.some((part) => CZ_MARKET_TOKENS.has(part));
+  const host = String(row.storeHost || "").toLowerCase();
+  return czToken || host.endsWith(".cz");
+}
+
 export function evaluatePublicationGates(row, ctx, refCouponGate) {
   const blockers = [];
   const advisories = [];
@@ -788,8 +803,7 @@ export function evaluatePublicationGates(row, ctx, refCouponGate) {
   if (row.partnerLinkVerified !== true) {
     push("storefront_partner_link_not_verified", "integrity", "competitor_clear_not_proof_of_partner_or_link");
   }
-  const tc = String(row.marketTargeting || "").toUpperCase();
-  const czSignal = tc.includes("CZ") || (row.storeHost || "").endsWith(".cz") || row.languageHint === "CZ";
+  const czSignal = explicitCzMarketSignal(row);
   if (isCouponCampaign && czSignal && row.czDeliveryDocumented !== true) {
     push("cz_delivery_and_territorial_validity_unknown", "market", "targeting_or_cz_tld_not_proof_of_delivery");
   } else if (isCouponCampaign && !czSignal && row.czAudienceRelevanceDocumented !== true) {
@@ -843,8 +857,7 @@ export function evaluateBannerBatchDimensions(row, ctx, refCouponGate) {
   const technicalComplete = Boolean(row.affiliateClickUrlPresent) && row.relationshipStatus === "joined";
   const imageAsset = row.technicalAvailability?.localImageFile ? "local_file_present" : "no_local_banner_image_in_state_dir";
   const storeOk = !row.publicationReadiness?.competitorDestinationBlocked;
-  const tc = String(row.marketTargeting || "").toUpperCase();
-  const czSignal = tc.includes("CZ") || (row.storeHost || "").endsWith(".cz") || row.languageHint === "CZ";
+  const czSignal = explicitCzMarketSignal(row);
   const scopeType = row.scopeSummary?.scopeType || null;
   const isSubsetCouponAction =
     row.bannerRole === "C_coupon_campaign_banner" &&

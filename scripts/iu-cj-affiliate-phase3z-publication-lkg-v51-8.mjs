@@ -1002,8 +1002,9 @@ export function buildLkgIdentityValidationLedger(delta = {}, decisions = []) {
 }
 
 /**
- * Release PUBLICATION_HOLD when the identity is source-verified in the current fetch window.
- * Does not invent products — only clears hold flags on already-retained identities.
+ * Release PUBLICATION_HOLD when the identity is present in the current fetch window.
+ * Presence is not an authoritative source age. A verified price label stays forbidden
+ * unless the row already carries one. Does not invent products.
  */
 export function releaseLkgHoldsAgainstSource(doc, sourceVerifiedKeys, opts = {}) {
   const keys =
@@ -1078,10 +1079,21 @@ export function releaseLkgHoldsAgainstSource(doc, sourceVerifiedKeys, opts = {})
       p.publishable = true;
       p.publicationReady = true;
       p.publicationEligibility = PUBLICATION_ELIGIBILITY.PUBLICATION_ELIGIBLE;
-      p.freshnessStatus = "SOURCE_VERIFIED";
-      p.freshnessReason = "LKG_HOLD_RELEASED_SOURCE_MATCH";
       p.lkgValidationClass = LKG_VALIDATION_CLASS.LKG_ELIGIBLE_VERIFIED;
-      p.sourceFreshLabelForbidden = false;
+      const authoritativeFresh =
+        p.sourceFreshLabelForbidden !== true &&
+        (p.freshnessStatus === "SOURCE_FRESH" || p.freshnessStatus === "SOURCE_VERIFIED");
+      if (!authoritativeFresh) {
+        if (
+          !p.freshnessStatus ||
+          p.freshnessStatus === "UNKNOWN" ||
+          p.freshnessStatus === "SOURCE_VERIFIED"
+        ) {
+          p.freshnessStatus = "LAST_KNOWN_PENDING_REVERIFY";
+        }
+        p.freshnessReason = "LKG_HOLD_RELEASED_SEEN_WITHOUT_AUTHORITATIVE_SOURCE_AGE";
+        p.sourceFreshLabelForbidden = true;
+      }
       if (firstSeen) {
         released += 1;
         releases.push({ key, action: "RELEASE_HOLD_TO_PUBLIC_ELIGIBLE" });
