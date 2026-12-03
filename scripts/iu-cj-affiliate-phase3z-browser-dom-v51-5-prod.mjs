@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+import { CJ_TRACKING_URL_SOURCE } from "./iu-cj-strict-tracking-url-source-v1.mjs";
 
 const TEMP = process.env.TEMP || process.env.TMP;
 const OUT = path.join(TEMP, "iu-v515-audit");
@@ -84,7 +85,7 @@ async function expandMore(page) {
 }
 
 async function inventory(page) {
-  return page.evaluate(() => {
+  return page.evaluate((trackingSource) => {
     const visible = (el) => {
       const r = el.getBoundingClientRect();
       const st = getComputedStyle(el);
@@ -105,13 +106,11 @@ async function inventory(page) {
       "#iuAffiliateDisclosure, .iuAffiliateDisclosure, .iuAffiliatePhase2Offers__legal, [data-legal]"
     );
     const mainButtons = q("#iuAffiliateGrid a.iuAffiliateChip, #iuAffiliateView a.iuRadioChip.iuAffiliateChip");
+    const isTrackingUrl = (href) => new RegExp(trackingSource, "i").test(String(href || ""));
     const affAnchors = q("a[href]").filter((a) => {
       const href = a.getAttribute("href") || "";
       const rel = a.getAttribute("rel") || "";
-      return (
-        /sponsored/i.test(rel) ||
-        /jdoqocy|tkqlhce|kqzyfj|dpbolvw|anrdoezrs|click-101883843/i.test(href)
-      );
+      return /sponsored/i.test(rel) || isTrackingUrl(href);
     });
     const docOverflow =
       document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
@@ -189,20 +188,17 @@ async function inventory(page) {
       couponTexts: coupons.slice(0, 10).map((c) => (c.textContent || "").trim().slice(0, 120)),
       actionTexts: actions.slice(0, 10).map((c) => (c.textContent || "").trim().slice(0, 120)),
     };
-  });
+  }, CJ_TRACKING_URL_SOURCE);
 }
 
 async function firstClickProbe(page) {
-  const candidate = await page.evaluate(() => {
+  const candidate = await page.evaluate((trackingSource) => {
+    const isTrackingUrl = (href) => new RegExp(trackingSource, "i").test(String(href || ""));
     const a = Array.from(document.querySelectorAll("a[href]")).find((el) => {
       const href = el.getAttribute("href") || "";
       const rel = el.getAttribute("rel") || "";
       const r = el.getBoundingClientRect();
-      return (
-        r.width > 0 &&
-        (/sponsored/i.test(rel) ||
-          /jdoqocy|tkqlhce|kqzyfj|dpbolvw|anrdoezrs|click-101883843/i.test(href))
-      );
+      return r.width > 0 && (/sponsored/i.test(rel) || isTrackingUrl(href));
     });
     if (!a) return null;
     a.scrollIntoView({ block: "center" });
@@ -212,7 +208,7 @@ async function firstClickProbe(page) {
       rel: a.getAttribute("rel"),
       text: (a.textContent || "").trim().slice(0, 80),
     };
-  });
+  }, CJ_TRACKING_URL_SOURCE);
   if (!candidate) return { status: "NOT_TESTED", reason: "NO_AFFILIATE_ANCHOR" };
   const attrsOk =
     candidate.target === "_blank" &&
