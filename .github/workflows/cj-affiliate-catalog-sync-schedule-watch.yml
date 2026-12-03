@@ -6,6 +6,7 @@
 # GitHub Actions cron is best-effort — NOT a guarantee of exact 3h delivery.
 # schedule-reregister: 2026-11-12T08:45Z — hourly :27 heartbeat after proven :47/:57 watch undelivery
 # (03:17+06:17 catalog MISSED and no watch after 02:40Z). Comment+cron rebind; do NOT disable/enable.
+# schedule-reregister: 2026-12-03T12:46Z — rebind after catalog 09:17+12:17 UTC undelivered and watch heartbeat stale since 05:26Z.
 # Prior: 2026-11-10T10:00Z secondary :57; V44 :47-only.
 name: CJ Affiliate catalog-sync schedule watch
 
