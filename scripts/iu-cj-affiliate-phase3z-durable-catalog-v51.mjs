@@ -386,6 +386,16 @@ export function mergeIntoDurableCatalog(priorDoc, sourceRows, opts = {}) {
     eligibility = availGate.eligibility;
     const price = row.currentPrice ?? prev.currentPrice ?? null;
     const heldForAvailability = Boolean(availGate.availabilityHoldReason);
+    const seenWithoutAuthoritativeAge =
+      row.sourceFreshLabelForbidden === true ||
+      row.freshnessStatus === "FETCH_RECENT_SOURCE_AGE_UNKNOWN" ||
+      row.freshnessStatus === "LAST_KNOWN_PENDING_REVERIFY" ||
+      row.freshnessStatus === "LAST_KNOWN_STALE_PENDING_REVERIFY";
+    const keptFreshness = seenWithoutAuthoritativeAge
+      ? row.freshnessStatus && row.freshnessStatus !== "SOURCE_VERIFIED"
+        ? row.freshnessStatus
+        : "LAST_KNOWN_PENDING_REVERIFY"
+      : "SOURCE_VERIFIED";
     // Whitelist-only write — never ...prev (prevents accidental key bloat → git 100MB).
     doc.products[key] = normalizeDurableCatalogEntry({
       advertiserId: adv,
@@ -408,15 +418,17 @@ export function mergeIntoDurableCatalog(priorDoc, sourceRows, opts = {}) {
       lkgPublicHold: heldForAvailability,
       hideAsCurrent: heldForAvailability,
       lastSourceMatchAt: nowIso,
-      priceVerifiedAt: nowIso,
-      availabilityVerifiedAt: nowIso,
+      priceVerifiedAt: seenWithoutAuthoritativeAge ? prev.priceVerifiedAt || null : nowIso,
+      availabilityVerifiedAt: seenWithoutAuthoritativeAge ? prev.availabilityVerifiedAt || null : nowIso,
       affiliateUrlVerifiedAt: urlOk ? nowIso : prev.affiliateUrlVerifiedAt || null,
-      lastSuccessfulRefreshAt: nowIso,
-      sourceFreshLabelForbidden: false,
-      freshnessStatus: "SOURCE_VERIFIED",
-      freshnessReason: heldForAvailability
-        ? availGate.availabilityHoldReason
-        : "DURABLE_CATALOG_SOURCE_UPSERT",
+      lastSuccessfulRefreshAt: seenWithoutAuthoritativeAge ? prev.lastSuccessfulRefreshAt || null : nowIso,
+      sourceFreshLabelForbidden: seenWithoutAuthoritativeAge,
+      freshnessStatus: keptFreshness,
+      freshnessReason: seenWithoutAuthoritativeAge
+        ? "DURABLE_CATALOG_SOURCE_SEEN_AGE_NOT_AUTHORITATIVE"
+        : heldForAvailability
+          ? availGate.availabilityHoldReason
+          : "DURABLE_CATALOG_SOURCE_UPSERT",
       updatedAt: nowIso,
       publicationReady: eligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_ELIGIBLE,
     });
