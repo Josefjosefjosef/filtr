@@ -9,6 +9,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import {
   buildJoinedPartnerReconciliation,
+  explicitExportCountry,
   buildEndedLongitudinalProof,
   buildAggregateBalance,
   classifyIdentity,
@@ -172,6 +173,14 @@ check("ended_proof_no_production_claim", proof.productionEndedEventClaimed === f
 check("ended_proof_scenarios_ge_7", proof.scenarios.length >= 7, proof.scenarios.length);
 const dj = diffJoinedSets({ partners: [mk(1), mk(2)] }, { partners: [mk(1), mk(3)] }, "x");
 check("diff_joined_sets_informational", dj.absentNowButJoinedBefore.join() === "3" && dj.newlyJoined.join() === "2" && dj.productionEndedEventClaimed === false, dj);
+check("null_text_country_is_unknown", explicitExportCountry("null") === null && explicitExportCountry("NULL") === null && explicitExportCountry("N/A") === null && explicitExportCountry("CS") === null && explicitExportCountry("EN") === null && explicitExportCountry("EL") === null, null);
+check("real_country_lists_stay", explicitExportCountry("CZ") === "CZ" && explicitExportCountry("CZ, SK") === "CZ, SK" && explicitExportCountry("DE") === "DE" && explicitExportCountry("CZ, SK, CS, DE") === "CZ, SK, CS, DE", null);
+const countryRows = buildJoinedPartnerReconciliation({
+  registry: { partners: [mk(9, { countryDecision: "null" }), mk(8, { countryDecision: "CZ, SK" })] },
+  offersPublic: { sections: [] },
+});
+check("recon_null_country_not_exported", countryRows.partners.find((p) => p.advertiserId === "9").localization.countryDecision === null, null);
+check("recon_country_list_kept", countryRows.partners.find((p) => p.advertiserId === "8").localization.countryDecision === "CZ, SK", null);
 
 fs.rmSync(tmp, { recursive: true, force: true });
 
