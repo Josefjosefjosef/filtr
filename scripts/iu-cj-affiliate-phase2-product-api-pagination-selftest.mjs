@@ -114,6 +114,18 @@ expect(
   "currency_not_language_country_kept",
   priced.language == null && priced.country === "CZ" && priced.currency === "CZK"
 );
+const naCountry = mapGraphqlProductRow(
+  { id: "p11", country: "NA", price: { amount: "3", currency: "EUR" } },
+  "101883843"
+);
+const naTarget = mapGraphqlProductRow(
+  { id: "p12", targetedCountries: "NA", price: { amount: "3", currency: "EUR" } },
+  "101883843"
+);
+expect(
+  "na_is_not_country",
+  naCountry.country == null && naTarget.country == null && naCountry.currency === "EUR"
+);
 
 console.log(
   JSON.stringify({
