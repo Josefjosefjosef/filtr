@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { explicitExportCountry } from "./iu-cj-affiliate-joined-partner-recon-export-v1.mjs";
 
 function csvEscape(v) {
   const s = String(v ?? "");
@@ -437,7 +438,7 @@ write(
         linkSelectionScore: p.linkSelectionScore,
         linkSelectionReason: p.linkSelectionReason,
         languageDecision: p.languageDecision || p.selectedLanguage,
-        countryDecision: p.countryDecision || p.selectedTargetedCountries,
+        countryDecision: explicitExportCountry(p.countryDecision || p.selectedTargetedCountries),
         eligibilityEvidence: p.eligibilityEvidence,
         htmlEntitiesDecoded: p.htmlEntitiesDecoded,
         rejectedAlternatives: p.rejectedAlternatives || [],
