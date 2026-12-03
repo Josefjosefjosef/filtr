@@ -6,7 +6,7 @@ import {
   MISS_DECISION,
   buildMissProductAudit,
 } from "./iu-cj-affiliate-phase3z-miss-products-v38.mjs";
-import { applyMissDecisionsToDoc } from "./iu-cj-affiliate-phase3z-miss-reverify-v38.mjs";
+import { applyMissDecisionsToDoc, refreshLocaleFromMapped } from "./iu-cj-affiliate-phase3z-miss-reverify-v38.mjs";
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
@@ -105,6 +105,16 @@ assert(p3.identityRepair?.newAdvertiserId === "999", "p3 identityRepair retained
 const before = doc.sections.reduce((n, s) => n + s.products.length, 0);
 const after = applied.doc.sections.reduce((n, s) => n + s.products.length, 0);
 assert(before === after, "never mass-delete products");
+const locale = refreshLocaleFromMapped({
+  language: "cs",
+  country: "cs",
+  targetedCountries: "CZ",
+  currency: "EUR",
+  advertiserCountry: "DE",
+});
+assert(locale.language === "cs" && locale.country === "CZ", "explicit reverify locale");
+const currencyLanguage = refreshLocaleFromMapped({ language: "CZK", currency: "CZK", advertiserCountry: "CZ" });
+assert(currencyLanguage.language == null && currencyLanguage.country == null, "currency is not a reverify language");
 
 console.log(
   JSON.stringify({
