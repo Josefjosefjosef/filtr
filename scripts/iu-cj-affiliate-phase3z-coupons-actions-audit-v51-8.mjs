@@ -2,8 +2,8 @@
 /**
  * V51.8 — coupons / actions validity audit (pure, no I/O).
  *
- * Classifies each coupon/action as ACTIVE | EXPIRED | UNKNOWN_VALIDITY
- * using validTo / validFrom when present.
+ * Classifies each coupon/action as ACTIVE | EXPIRED | NOT_YET_ACTIVE | UNKNOWN_VALIDITY.
+ * A future start is not expiry. A missing bound is not an active offer.
  *
  * CLI selftest:
  *   node scripts/iu-cj-affiliate-phase3z-coupons-actions-audit-v51-8.mjs
@@ -17,6 +17,7 @@ export const COUPONS_ACTIONS_AUDIT_SCHEMA =
 export const VALIDITY = Object.freeze({
   ACTIVE: "ACTIVE",
   EXPIRED: "EXPIRED",
+  NOT_YET_ACTIVE: "NOT_YET_ACTIVE",
   UNKNOWN_VALIDITY: "UNKNOWN_VALIDITY",
 });
 
@@ -33,16 +34,15 @@ function parseInstant(raw) {
  * Classify a single offer row.
  * @param {{ validFrom?: string|null, validTo?: string|null }} item
  * @param {number} nowMs
- * @returns {"ACTIVE"|"EXPIRED"|"UNKNOWN_VALIDITY"}
+ * @returns {"ACTIVE"|"EXPIRED"|"NOT_YET_ACTIVE"|"UNKNOWN_VALIDITY"}
  */
 export function classifyOfferValidity(item, nowMs) {
   const fromMs = parseInstant(item?.validFrom);
   const toMs = parseInstant(item?.validTo);
 
-  if (fromMs == null && toMs == null) return VALIDITY.UNKNOWN_VALIDITY;
-
   if (toMs != null && nowMs >= toMs) return VALIDITY.EXPIRED;
-  if (fromMs != null && nowMs < fromMs) return VALIDITY.EXPIRED;
+  if (fromMs != null && nowMs < fromMs) return VALIDITY.NOT_YET_ACTIVE;
+  if (fromMs == null || toMs == null) return VALIDITY.UNKNOWN_VALIDITY;
 
   return VALIDITY.ACTIVE;
 }
@@ -80,6 +80,7 @@ export function buildCouponsActionsAudit({ coupons, actions, nowIso } = {}) {
   const counts = {
     ACTIVE: 0,
     EXPIRED: 0,
+    NOT_YET_ACTIVE: 0,
     UNKNOWN_VALIDITY: 0,
     coupons: couponRows.length,
     actions: actionRows.length,
@@ -110,6 +111,8 @@ export function runCouponsActionsAuditSelftest() {
       { id: "c-expired", title: "Old coupon", validFrom: "2025-01-01T00:00:00Z", validTo: "2025-12-31T23:59:59Z" },
       { id: "c-active", title: "Live coupon", validFrom: "2026-01-01T00:00:00Z", validTo: "2026-12-31T23:59:59Z" },
       { id: "c-unknown", title: "No dates" },
+      { id: "c-future", title: "Starts later", validFrom: "2026-12-01T00:00:00Z", validTo: "2027-01-01T00:00:00Z" },
+      { id: "c-open", title: "No end", validFrom: "2026-01-01T00:00:00Z" },
     ],
     actions: [
       { id: "a-expired", title: "Old action", validTo: "2024-06-01T00:00:00Z" },
@@ -131,9 +134,14 @@ export function runCouponsActionsAuditSelftest() {
   assert(aExpired?.validityStatus === VALIDITY.EXPIRED, "expired action");
   assert(aActive?.validityStatus === VALIDITY.ACTIVE, "active action");
   assert(aUnknown?.validityStatus === VALIDITY.UNKNOWN_VALIDITY, "unknown action");
+  const cFuture = audit.coupons.find((c) => c.id === "c-future");
+  const cOpen = audit.coupons.find((c) => c.id === "c-open");
+  assert(cFuture?.validityStatus === VALIDITY.NOT_YET_ACTIVE, "future coupon is not expired");
+  assert(cOpen?.validityStatus === VALIDITY.UNKNOWN_VALIDITY, "open-ended coupon is not active");
   assert(audit.counts.EXPIRED === 2, "expired count");
   assert(audit.counts.ACTIVE === 2, "active count");
-  assert(audit.counts.UNKNOWN_VALIDITY === 2, "unknown count");
+  assert(audit.counts.NOT_YET_ACTIVE === 1, "not yet active count");
+  assert(audit.counts.UNKNOWN_VALIDITY === 3, "unknown count");
 
   return {
     schema: COUPONS_ACTIONS_AUDIT_SCHEMA + "-selftest",

@@ -101,6 +101,16 @@ const prog = selectPartnersForProgressiveInventory(
 );
 assert(prog.needingInventory === 1, "only C needs inventory");
 assert(prog.selected.length === 1 && prog.selected[0].advertiserId === "3", "select C");
+const missingActive = selectPartnersForProgressiveInventory(
+  [
+    { advertiserId: "3", title: "C", active: true },
+    { advertiserId: "4", title: "Missing" },
+    { advertiserId: "5", title: "Off", active: false },
+  ],
+  merged,
+  { limit: 5 }
+);
+assert(missingActive.selected.length === 1 && missingActive.selected[0].advertiserId === "3", "missing active stays out");
 
 const cum = buildCumulativeCoverageLedgerV40(
   {

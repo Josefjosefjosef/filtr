@@ -133,6 +133,25 @@ const missingUrl = normalizeCjLinkToCatalogRecord(
 expect("missing_affiliate_url_blocker", missingUrl.blockers.includes("missing_affiliate_url"));
 expect("missing_url_not_publishable", missingUrl.publishable === false);
 
+const missingDates = normalizeCjLinkToCatalogRecord(
+  {
+    linkId: "5",
+    advertiserId: "5124968",
+    advertiserName: "Autohotarek.cz",
+    linkName: "No dates",
+    description: "10% sleva",
+    couponCode: "NODATE",
+    clickUrl: "https://www.anrdoezrs.net/click-101883843-5-1",
+    destination: "https://www.autohotarek.cz/",
+    promotionType: "Coupon",
+    targetedCountries: "CZ",
+  },
+  { observedAt, refDate: ref, websitePid: "101883843" }
+);
+expect("missing_dates_not_active", missingDates.blockers.includes("time_unverified"));
+expect("missing_dates_not_valid", missingDates.validationState !== VALIDATION_STATE.valid);
+expect("missing_dates_not_publishable", missingDates.publishable === false);
+
 const noPrice = normalizeCjLinkToCatalogRecord(
   {
     linkId: "4",
