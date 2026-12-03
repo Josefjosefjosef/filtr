@@ -8,7 +8,9 @@ import {
   buildPublisherProductsQuery,
   buildShoppingProductFeedsQuery,
   clampProductSearchLimit,
+  mapGraphqlProductRow,
   parseShoppingProductsGraphqlResponse,
+  rowWithSingleScopedFeed,
 } from "./iu-cj-affiliate-phase2-product-api.mjs";
 
 const failures = [];
@@ -70,6 +72,19 @@ expect("parse_page_token", parsed.page === "NEXT");
 const oldTen = buildPublisherProductsQuery("1", "2", "3", 999);
 expect("legacy_high_limit_not_capped_at_10", /limit:\s*999/.test(oldTen) || /limit:\s*1000/.test(oldTen) || /limit:\s*10000/.test(oldTen));
 expect("high_limit_clamped_to_max_only", clampProductSearchLimit(999) === 999);
+
+const stamped = rowWithSingleScopedFeed({ id: "p1", price: { amount: "10", currency: "EUR" } }, ["feed-9"]);
+expect("single_feed_stamped", stamped.adId === "feed-9" && stamped.id === "p1");
+const mapped = mapGraphqlProductRow(stamped, "101883843");
+expect("mapped_feed_from_stamp", mapped.feedId === "feed-9" && mapped.feedIdStatus === "PROVIDED");
+expect("stamp_is_not_country", mapped.currency === "EUR" && mapped.country == null);
+const many = rowWithSingleScopedFeed({ id: "p1" }, ["a", "b"]);
+expect("many_feeds_unstamped", many.adId == null);
+const none = rowWithSingleScopedFeed({ id: "p1" }, undefined);
+expect("no_feeds_unstamped", none.adId == null);
+const kept = rowWithSingleScopedFeed({ id: "p1", adId: "existing" }, ["feed-9"]);
+expect("existing_adid_kept", kept.adId === "existing");
+expect("product_query_omits_adid_field", !/resultList \{[^}]*\badId\b/.test(qFirst));
 
 console.log(
   JSON.stringify({
