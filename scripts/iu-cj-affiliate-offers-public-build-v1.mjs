@@ -49,10 +49,14 @@ function affiliateUrlReady(url) {
 }
 
 const BROAD_MARKET = /^(ALL|EU|EUROPE|WW|WORLDWIDE|INT|INTERNATIONAL|NULL|UNDEFINED|NONE|N\/A|-)$/;
+const LANGUAGE_NOT_COUNTRY = new Set(["CS", "EN", "EL"]);
+const CURRENCY_NOT_LANGUAGE = new Set([
+  "CZK", "EUR", "USD", "GBP", "PLN", "HUF", "RON", "BGN", "CHF", "DKK", "SEK", "RSD",
+]);
 
 /**
  * One explicit ISO-3166 alpha-2 code only.
- * A currency, a region word, or a list of countries is not a product country.
+ * A currency, a language code, a region word, or a list of countries is not a product country.
  */
 export function explicitProductCountry(raw) {
   const s = String(raw ?? "").trim().toUpperCase();
@@ -62,7 +66,20 @@ export function explicitProductCountry(raw) {
     .map((part) => part.trim())
     .filter(Boolean);
   if (parts.length !== 1 || !/^[A-Z]{2}$/.test(parts[0])) return null;
+  if (LANGUAGE_NOT_COUNTRY.has(parts[0])) return null;
   return parts[0];
+}
+
+/**
+ * One explicit language code. A currency or a list is not a language.
+ * This does not invent a country.
+ */
+export function explicitProductLanguage(raw) {
+  const text = String(raw ?? "").trim().toLowerCase();
+  if (!text || /[,;/|]/.test(text)) return null;
+  if (!/^[a-z]{2,3}([_-][a-z]{2})?$/.test(text)) return null;
+  if (CURRENCY_NOT_LANGUAGE.has(text.toUpperCase())) return null;
+  return text;
 }
 
 function firstExplicitCountry(values) {
@@ -130,6 +147,7 @@ export function publicProductFromEvidence(productEvidence, catalogRecord) {
     currentPrice: card.currentPrice,
     originalPrice: card.originalPrice,
     currency: productEvidence?.currency || null,
+    language: explicitProductLanguage(productEvidence?.language),
     country: firstExplicitCountry([
       productEvidence?.country,
       productEvidence?.targetedCountries,

@@ -5,6 +5,7 @@ import {
   buildCumulativeCoverageLedgerV40,
   buildFeedInventoryDocument,
   mergeFeedInventoryDocuments,
+  sanitizeFeedRow,
   selectPartnersForProgressiveInventory,
 } from "./iu-cj-affiliate-phase3z-feed-inventory-v40.mjs";
 
@@ -144,6 +145,15 @@ assert(cum.schema === "iu-cj-affiliate-phase3z-cumulative-coverage-v40", "cum sc
 assert(!("everMatchedUniqueKeys" in cum), "no key explosion in slim ledger");
 assert(cum.horizons["3h"].status === "PENDING_OBSERVATION", "3h pending honest");
 assert(cum.snapshotCount === 1, "snapshot count");
+const kept = sanitizeFeedRow({ advertiserId: "9", language: "CS", advertiserCountry: "cz", currency: "EUR" });
+assert(kept.language === "cs" && kept.advertiserCountry === "CZ" && kept.currency === "EUR", "explicit feed locale");
+const rejected = sanitizeFeedRow({
+  advertiserId: "9",
+  language: "CZK",
+  advertiserCountry: "cs",
+  currency: "CZK",
+});
+assert(rejected.language === null && rejected.advertiserCountry === null && rejected.currency === "CZK", "no invented feed locale");
 
 console.log(
   JSON.stringify({
