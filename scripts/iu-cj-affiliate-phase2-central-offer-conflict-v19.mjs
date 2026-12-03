@@ -100,9 +100,11 @@ export function reconcileOfferClaims(claims, options = {}) {
   // Affiliate link validity
   const links = fieldsList.filter((f) => f.affiliateLink != null);
   for (const f of links) {
-    if (f.affiliateLinkVerified === false) {
-      conflicts.push({ type: "invalid_affiliate_link", source: f._source });
-    }
+    if (f.affiliateLinkVerified === true) continue;
+    conflicts.push({
+      type: f.affiliateLinkVerified === false ? "invalid_affiliate_link" : "unverified_affiliate_link",
+      source: f._source,
+    });
   }
 
   // Contract vs marketing
@@ -190,12 +192,8 @@ export function reconcileOfferClaims(claims, options = {}) {
     return fs.find((f) => f.minOrderValue != null)?.minOrderValue ?? null;
   });
   assign("exclusions", (fs) => fs.find((f) => f.exclusions)?.exclusions || null);
-  assign("affiliateLink", (fs) => fs.find((f) => f.affiliateLink && f.affiliateLinkVerified !== false)?.affiliateLink || null);
-  assign("affiliateLinkVerified", (fs) => {
-    const l = fs.find((f) => f.affiliateLink);
-    if (!l) return null;
-    return l.affiliateLinkVerified !== false;
-  });
+  assign("affiliateLink", (fs) => fs.find((f) => f.affiliateLink && f.affiliateLinkVerified === true)?.affiliateLink || null);
+  assign("affiliateLinkVerified", (fs) => fs.some((f) => f.affiliateLink && f.affiliateLinkVerified === true));
   assign("publisherCommissionValue", (fs) => fs.find((f) => f.publisherCommissionValue != null)?.publisherCommissionValue ?? null);
   assign("publisherCommissionUnit", (fs) => fs.find((f) => f.publisherCommissionUnit)?.publisherCommissionUnit || null);
   assign("contractPermissionState", (fs) => fs.find((f) => f.contractPermissionState)?.contractPermissionState || null);
