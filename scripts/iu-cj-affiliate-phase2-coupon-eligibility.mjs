@@ -337,13 +337,33 @@ export function assessOfferPresentationVariant(linkMeta = {}, offerText = "") {
   };
 }
 
+const CZ_COUNTRY_TOKENS = new Set(["CZ", "CZE", "CZECH", "CZECHIA", "CZECH REPUBLIC"]);
+const SK_COUNTRY_TOKENS = new Set(["SK", "SVK", "SLOVAKIA", "SLOVAK REPUBLIC"]);
+
+export function explicitTargetCountryTokens(value) {
+  return String(value ?? "")
+    .trim()
+    .toUpperCase()
+    .split(/[,;/|]+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+export function targetListIncludesCzechRepublic(value) {
+  return explicitTargetCountryTokens(value).some((part) => CZ_COUNTRY_TOKENS.has(part));
+}
+
+export function targetListIncludesSlovakia(value) {
+  return explicitTargetCountryTokens(value).some((part) => SK_COUNTRY_TOKENS.has(part));
+}
+
 export function assessCouponTargetingForCzVisitors(linkMeta = {}) {
   const tcRaw = String(linkMeta.targetedCountries || "").trim();
-  const tc = tcRaw.toUpperCase();
-  if (!tc) {
+  const tokens = explicitTargetCountryTokens(tcRaw);
+  if (tokens.length === 0) {
     return { ok: false, reason: "targeted_countries_missing", detail: null, source: "cj_link_search_targeted_countries" };
   }
-  if (!tc.includes("CZ")) {
+  if (!targetListIncludesCzechRepublic(tcRaw)) {
     return { ok: false, reason: "targeted_countries_exclude_cz", detail: tcRaw, source: "cj_link_search_targeted_countries" };
   }
   return { ok: true, reason: "targeted_countries_include_cz", detail: tcRaw, source: "cj_link_search_targeted_countries" };
@@ -732,12 +752,11 @@ export function buildOfferEvidenceBundle(offerText, linkMeta = {}) {
       /* ignore */
     }
   }
-  const tc = String(linkMeta.targetedCountries || "").toUpperCase();
   const destMarket = destinationAuthoritativeMarket(linkMeta.destination);
-  if (tc.includes("SK")) markets.push("sk");
+  if (targetListIncludesSlovakia(linkMeta.targetedCountries)) markets.push("sk");
   if (destMarket === "sk") {
     if (!markets.includes("sk")) markets.push("sk");
-  } else if (tc.includes("CZ")) {
+  } else if (targetListIncludesCzechRepublic(linkMeta.targetedCountries)) {
     markets.push("cz");
   }
   if (pathHint === "cz" && !markets.includes("cz") && destMarket !== "sk") markets.push("cz");
