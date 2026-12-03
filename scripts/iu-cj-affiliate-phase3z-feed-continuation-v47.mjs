@@ -170,6 +170,15 @@ export function buildFeedContinuationLedger(opts = {}) {
   };
 }
 
+const LANGUAGE_ONLY_CODES = new Set(["CS", "EN", "EL"]);
+
+function explicitAdvertiserCountry(raw) {
+  const code = String(raw || "").trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(code)) return "UNKNOWN";
+  if (LANGUAGE_ONLY_CODES.has(code)) return "UNKNOWN";
+  return code;
+}
+
 /**
  * Decompose declared productCount sum — never equals safely publishable catalog.
  */
@@ -181,7 +190,7 @@ export function decomposeDeclaredProductCounts(feeds = []) {
   let missing = 0;
   const byCurrency = {};
   const byLanguage = {};
-  const byCountry = {};
+  const byAdvertiserCountry = {};
   const byFeedType = {};
   const byAdvertiser = {};
   const seenFeedKeys = new Set();
@@ -207,11 +216,11 @@ export function decomposeDeclaredProductCounts(feeds = []) {
     sum += n;
     const cur = f.currency || "UNKNOWN";
     const lang = f.language || "UNKNOWN";
-    const country = f.advertiserCountry || "UNKNOWN";
+    const advertiserCountry = explicitAdvertiserCountry(f.advertiserCountry);
     const typ = f.sourceFeedType || "UNKNOWN";
     byCurrency[cur] = (byCurrency[cur] || 0) + n;
     byLanguage[lang] = (byLanguage[lang] || 0) + n;
-    byCountry[country] = (byCountry[country] || 0) + n;
+    byAdvertiserCountry[advertiserCountry] = (byAdvertiserCountry[advertiserCountry] || 0) + n;
     byFeedType[typ] = (byFeedType[typ] || 0) + n;
     if (adv) byAdvertiser[adv] = (byAdvertiser[adv] || 0) + n;
   }
@@ -231,11 +240,11 @@ export function decomposeDeclaredProductCounts(feeds = []) {
     duplicateFeedKeys,
     byCurrency,
     byLanguage,
-    byCountry,
+    byAdvertiserCountry,
     byFeedType,
     topAdvertisers,
     interpretation:
-      "Sum aggregates CJ feed metadata productCount (may include alt feeds, currencies, languages, non-CZ). Not loaded and not publication-safe count.",
+      "Sum aggregates CJ feed metadata productCount. byAdvertiserCountry is the feed advertiser country. A language code is UNKNOWN. It is not a product country and it is not a publication-safe count.",
   };
 }
 

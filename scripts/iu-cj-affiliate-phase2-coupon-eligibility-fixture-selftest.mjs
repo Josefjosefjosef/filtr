@@ -6,7 +6,9 @@
 import { parseCouponScope } from "./iu-cj-affiliate-phase2-coupon-scope.mjs";
 import {
   SYNTHETIC_FIXTURE_MARKER,
+  assessCouponTargetingForCzVisitors,
   assessProductAffiliateLink,
+  inferProductMarket,
   evaluateCouponCzPublish,
   evaluateProductBinding,
   validatePublicationCard,
@@ -56,6 +58,41 @@ const couponEval = evaluateCouponCzPublish({ bindingRow, scope, linkMeta: FIXTUR
 const refDate = new Date("2026-06-01T00:00:00Z");
 
 expect("fixture_coupon_cz_eligible", couponEval.czCouponPublishEligibility === "eligible");
+
+const czkMarket = inferProductMarket({
+  currency: "CZK",
+  affiliateClickUrl: "https://www.kqzyfj.com/click-101883843-1?url=https%3A%2F%2Fshop.example.com%2Fp%2F1",
+});
+expect("czk_currency_is_not_cz_market", czkMarket.market === "unknown" && czkMarket.source === "product_market_unverified");
+const ronMarket = inferProductMarket({
+  currency: "RON",
+  affiliateClickUrl: "https://www.kqzyfj.com/click-101883843-1?url=https%3A%2F%2Fshop.example.com%2Fp%2F1",
+});
+expect("ron_currency_is_not_ro_market", ronMarket.market === "unknown");
+const czHostMarket = inferProductMarket({
+  currency: "EUR",
+  affiliateClickUrl: "https://www.kqzyfj.com/click-101883843-1?url=https%3A%2F%2Fshop.example.cz%2Fp%2F1",
+});
+expect("cz_host_stays_cz_market", czHostMarket.market === "cz" && czHostMarket.source === "product_landing_host");
+
+const currencyTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "CZK" });
+expect(
+  "currency_czk_is_not_cz_target",
+  currencyTarget.ok === false && currencyTarget.reason === "targeted_countries_exclude_cz"
+);
+const czSkTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "CZ, SK" });
+expect("cz_sk_list_includes_cz", czSkTarget.ok === true && czSkTarget.reason === "targeted_countries_include_cz");
+const czechRepublicTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "CZECH REPUBLIC" });
+expect("czech_republic_token_includes_cz", czechRepublicTarget.ok === true);
+const literalNullTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "null" });
+expect(
+  "literal_null_is_not_cz_target",
+  literalNullTarget.ok === false && literalNullTarget.reason === "targeted_countries_exclude_cz"
+);
+const germanyTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "DE" });
+expect("de_excludes_cz", germanyTarget.ok === false && germanyTarget.reason === "targeted_countries_exclude_cz");
+const missingTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "" });
+expect("blank_target_is_missing", missingTarget.ok === false && missingTarget.reason === "targeted_countries_missing");
 
 const linkA = assessProductAffiliateLink(baseProduct, FIXTURE_LINK.websitePid);
 expect("fixture_affiliate_link_valid", linkA.affiliateLinkStatus === "valid_cj_click_format");

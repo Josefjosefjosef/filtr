@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-import { buildProductIdentityLedger } from "./iu-cj-affiliate-phase3z-product-identity-v50.mjs";
+import {
+  buildProductIdentityLedger,
+  explicitRecordedLanguage,
+} from "./iu-cj-affiliate-phase3z-product-identity-v50.mjs";
 
 const ledger = buildProductIdentityLedger({
   fetchedRows: [
@@ -34,6 +37,32 @@ if (!again || again.occurrenceCount !== 2 || again.published !== true) {
   console.error("occurrence");
   process.exit(1);
 }
+if (explicitRecordedLanguage("cs") !== "cs") {
+  console.error("cs");
+  process.exit(1);
+}
+if (explicitRecordedLanguage("CZK") !== null || explicitRecordedLanguage("cs, sk") !== null) {
+  console.error("not-language");
+  process.exit(1);
+}
+const langLedger = buildProductIdentityLedger({
+  fetchedRows: [
+    { advertiserId: "9", productId: "L", currency: "EUR", language: "cs" },
+    { advertiserId: "9", productId: "M", currency: "CZK", language: "CZK" },
+  ],
+  runId: "identity-language",
+});
+const czech = langLedger.rows.find((row) => row.productId === "L");
+const currency = langLedger.rows.find((row) => row.productId === "M");
+if (!czech || czech.languages.join(",") !== "cs" || czech.currencies.join(",") !== "EUR") {
+  console.error("kept-language");
+  process.exit(1);
+}
+if (!currency || currency.languages.length !== 0 || currency.currencies.join(",") !== "CZK") {
+  console.error("dropped-currency-language");
+  process.exit(1);
+}
+
 console.log(JSON.stringify({
   PRODUCT_IDENTITY_VARIANT_SELFTEST: "PASS",
   unique: ledger.accounting.uniqueIdentitiesInRun,
