@@ -13,7 +13,9 @@ import {
 } from "./iu-cj-affiliate-phase2-media-inventory-lib.mjs";
 
 const failures = [];
+let checks = 0;
 function expect(name, cond) {
+  checks += 1;
   if (!cond) failures.push(name);
 }
 
@@ -80,6 +82,30 @@ const base = { advertiserId: "1", targetedCountries: "CZ", couponCode: "", promo
 const a = { ...base, destination: "https://shop.example/sale?campaign=A&utm_source=x" };
 const b = { ...base, destination: "https://shop.example/sale?campaign=B&utm_source=y" };
 expect("different_campaign_different_strict", buildCreativeGroupingStrictKey(a) !== buildCreativeGroupingStrictKey(b));
+expect(
+  "literal_null_market_matches_missing",
+  buildCreativeGroupingStrictKey({ ...base, targetedCountries: "null" }) ===
+    buildCreativeGroupingStrictKey({ ...base, targetedCountries: "" })
+);
+expect(
+  "currency_czk_is_not_market_group",
+  buildCreativeGroupingStrictKey({ ...base, targetedCountries: "CZK" }) ===
+    buildCreativeGroupingStrictKey({ ...base, targetedCountries: "" })
+);
+expect(
+  "language_cs_is_not_market_group",
+  buildCreativeGroupingStrictKey({ ...base, targetedCountries: "CS" }) ===
+    buildCreativeGroupingStrictKey({ ...base, targetedCountries: "" })
+);
+expect(
+  "cz_sk_stays_distinct_from_missing",
+  buildCreativeGroupingStrictKey({ ...base, targetedCountries: "CZ, SK" }) !==
+    buildCreativeGroupingStrictKey({ ...base, targetedCountries: "" })
+);
+expect(
+  "cz_stays_distinct_from_missing",
+  buildCreativeGroupingStrictKey(base) !== buildCreativeGroupingStrictKey({ ...base, targetedCountries: "" })
+);
 
 const order1 = { ...base, destination: "https://shop.example/sale?b=2&a=1" };
 const order2 = { ...base, destination: "https://shop.example/sale?a=1&b=2" };
@@ -126,4 +152,4 @@ if (failures.length) {
   console.log(JSON.stringify({ IU_CJ_MEDIA_INVENTORY_SELFTEST: "FAIL", failures }));
   process.exit(1);
 }
-console.log(JSON.stringify({ IU_CJ_MEDIA_INVENTORY_SELFTEST: "OK", checks: 22 }));
+console.log(JSON.stringify({ IU_CJ_MEDIA_INVENTORY_SELFTEST: "OK", checks }));

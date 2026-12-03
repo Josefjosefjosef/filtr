@@ -123,11 +123,41 @@ export function detectDocumentedOpenEndKind(link) {
   return null;
 }
 
+const NON_MARKET_GROUP = new Set([
+  "NULL",
+  "NONE",
+  "N/A",
+  "NA",
+  "UNKNOWN",
+  "UNDEFINED",
+  "CS",
+  "EN",
+  "EL",
+  "CZK",
+  "EUR",
+  "USD",
+  "GBP",
+  "PLN",
+  "HUF",
+  "RON",
+  "BGN",
+  "CHF",
+  "DKK",
+  "SEK",
+  "RSD",
+]);
+
+function groupingMarket(value) {
+  const text = String(value ?? "").trim().toUpperCase();
+  if (!text || NON_MARKET_GROUP.has(text)) return "_no_tc";
+  return text;
+}
+
 function groupingKeyParts(link) {
   return {
     advertiserId: String(link.advertiserId || ""),
     storefront: destinationStorefrontGroupingSegment(link.destination),
-    market: String(link.targetedCountries || "").toUpperCase() || "_no_tc",
+    market: groupingMarket(link.targetedCountries),
     coupon: String(link.couponCode || "").trim().toUpperCase() || "_no_code",
     promoStart: String(link.promotionStartDate || "").trim() || "_no_start",
     promoEnd: String(link.promotionEndDate || "").trim() || "_no_end",
