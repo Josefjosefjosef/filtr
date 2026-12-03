@@ -9,6 +9,7 @@ import {
   documentMatchesAdvertiserScope,
   evaluateIntendedUsePermission,
   evaluatePublicationGates,
+  explicitCzMarketSignal,
   INTENDED_USE,
   renderYvesLocalPreviewHtml,
   resolveDocumentProvisionsForIntendedUse,
@@ -24,6 +25,12 @@ function expect(name, cond) {
 }
 
 const ref = new Date("2026-10-17T12:00:00.000Z");
+
+expect("currency_czk_is_not_cz_market", explicitCzMarketSignal({ marketTargeting: "CZK", languageHint: "CZ" }) === false);
+expect("cz_sk_is_cz_market", explicitCzMarketSignal({ marketTargeting: "CZ, SK" }) === true);
+expect("language_hint_alone_is_not_cz_market", explicitCzMarketSignal({ languageHint: "CZ" }) === false);
+expect("cz_host_stays_signal", explicitCzMarketSignal({ storeHost: "shop.example.cz" }) === true);
+expect("de_is_not_cz_market", explicitCzMarketSignal({ marketTargeting: "DE", languageHint: "CS" }) === false);
 
 function licenseWithPublisher(evidence) {
   return { publisherCid: OUR_PUBLISHER_CID, bannerPermissionEvidence: evidence };
