@@ -642,6 +642,12 @@ export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
     refreshed.availability != null &&
     String(refreshed.availability) !== String(card.availability ?? "");
 
+  const countrySource = refreshed.country != null ? refreshed.country : refreshed.targetedCountries;
+  const country =
+    explicitRefreshedCountry(refreshed.country) ||
+    explicitRefreshedCountry(refreshed.targetedCountries) ||
+    explicitRefreshedCountry(card.country);
+  const countryToken = String(countrySource ?? "").trim().toUpperCase();
   const stamped = stampProductFetchClocks(
     {
       ...card,
@@ -654,10 +660,7 @@ export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
       feedId: refreshed.feedId != null ? refreshed.feedId : card.feedId ?? null,
       feedIdStatus: refreshed.feedIdStatus || card.feedIdStatus || null,
       language: explicitRefreshedLanguage(refreshed.language != null ? refreshed.language : card.language),
-      country:
-        explicitRefreshedCountry(refreshed.country) ||
-        explicitRefreshedCountry(refreshed.targetedCountries) ||
-        explicitRefreshedCountry(card.country),
+      country,
     },
     nowIso,
     {
@@ -668,6 +671,8 @@ export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
   );
 
   // V47/V49: durable per-product price/availability change trail (compound identity unchanged).
+  if (country == null && countryToken === "NA") stamped.countryUnknownReason = "AMBIGUOUS_TOKEN_NA";
+  else if (country && stamped.countryUnknownReason === "AMBIGUOUS_TOKEN_NA") delete stamped.countryUnknownReason;
   stamped.verifiedAt = nowIso;
   stamped.priceChangeClassification = priceClass.class;
   if (priceChanged) {

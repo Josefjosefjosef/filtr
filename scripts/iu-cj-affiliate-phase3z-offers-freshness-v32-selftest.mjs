@@ -298,7 +298,7 @@ const naKeepsCountry = mergeRefreshedProductIntoCard(
 );
 expect(
   "refresh_na_is_not_country",
-  naRefresh.card.country == null && naKeepsCountry.card.country === "DE" && naRefresh.card.currency === "EUR"
+  naRefresh.card.country == null && naRefresh.card.countryUnknownReason === "AMBIGUOUS_TOKEN_NA" && naKeepsCountry.card.country === "DE" && naKeepsCountry.card.countryUnknownReason !== "AMBIGUOUS_TOKEN_NA" && naRefresh.card.currency === "EUR"
 );
 
 expect("policy_defined", FRESHNESS_POLICY_V32.productPriceAvailabilityMs > 0);

@@ -124,7 +124,7 @@ const naTarget = mapGraphqlProductRow(
 );
 expect(
   "na_is_not_country",
-  naCountry.country == null && naTarget.country == null && naCountry.currency === "EUR"
+  naCountry.country == null && naTarget.country == null && naCountry.countryUnknownReason === "AMBIGUOUS_TOKEN_NA" && naTarget.countryUnknownReason === "AMBIGUOUS_TOKEN_NA" && naCountry.currency === "EUR"
 );
 
 console.log(
