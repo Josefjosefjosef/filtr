@@ -16,6 +16,7 @@ import {
 import { REFRESH_RESULT } from "./iu-cj-affiliate-phase3z-refresh-coverage-v35.mjs";
 import { MISS_DECISION, missIdentityKey } from "./iu-cj-affiliate-phase3z-miss-products-v38.mjs";
 import { decideIdentityRepair } from "./iu-cj-affiliate-phase3z-identity-repair-v39.mjs";
+import { classifyCountryToken, COUNTRY_FIELD } from "./iu-cj-country-token-contract-v1.mjs";
 
 export function mappedProductRefreshComplete(mapped, click) {
   const currency = String(mapped?.currency || "").trim();
@@ -34,7 +35,7 @@ function explicitReverifyCountry(raw) {
   const text = String(raw ?? "").trim().toUpperCase();
   if (!text || /[,;/|]/.test(text) || !/^[A-Z]{2}$/.test(text)) return null;
   if (LANGUAGE_NOT_COUNTRY.has(text) || CURRENCY_NOT_LANGUAGE.has(text)) return null;
-  return text;
+  return classifyCountryToken(text, COUNTRY_FIELD.DOCUMENTED_PLACEHOLDER).country;
 }
 
 function explicitReverifyLanguage(raw) {
