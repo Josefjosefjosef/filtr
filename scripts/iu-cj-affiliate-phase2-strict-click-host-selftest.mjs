@@ -4,6 +4,7 @@ import { verifyAffiliateUrl } from "./iu-cj-affiliate-phase2-partner-slot-planne
 
 const good = "https://www.anrdoezrs.net/click-101883843-15802025";
 assert.equal(isTrustedCjClickHost(good), true);
+assert.equal(isTrustedCjClickHost("https://www.anrdoezrs.com/click-101883843-15802025"), true);
 assert.equal(verifyAffiliateUrl(good).ok, true);
 assert.equal(isTrustedCjClickHost("https://www.qksrv.net/click-101883843-15802025"), false);
 assert.equal(isTrustedCjClickHost("https://www.cj.dotomi.com/click-101883843-15802025"), false);
