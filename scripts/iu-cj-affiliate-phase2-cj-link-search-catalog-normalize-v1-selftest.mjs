@@ -14,6 +14,7 @@ import {
   classifyLinkSearchHttpOutcome,
   normalizeCjLinkSearchXmlToCatalog,
   normalizeCjLinkToCatalogRecord,
+  explicitRecordedMarket,
   resolvePartnerMapping,
 } from "./iu-cj-affiliate-phase2-cj-link-search-catalog-normalize-v1.mjs";
 import { merchantProductIdsEquivalent } from "./iu-cj-affiliate-phase2-offer-landing-lib.mjs";
@@ -31,6 +32,12 @@ const ref = new Date("2026-10-23T12:00:00.000Z");
 const observedAt = "2026-10-23T12:00:00.000Z";
 
 expect("fixture_marked_anonymized", /SYNTHETIC|ANONYMIZED/i.test(fixtureXml));
+expect("literal_null_market_is_unknown", explicitRecordedMarket("null") === null);
+expect("currency_czk_market_is_unknown", explicitRecordedMarket("CZK") === null);
+expect("language_cs_market_is_unknown", explicitRecordedMarket("CS") === null);
+expect("cz_sk_market_kept", explicitRecordedMarket("CZ, SK") === "CZ, SK");
+expect("de_market_kept", explicitRecordedMarket("DE") === "DE");
+expect("czech_republic_market_kept", explicitRecordedMarket("CZECH REPUBLIC") === "CZECH REPUBLIC");
 expect("fixture_not_live_probe_claim", /NOT the live probe/i.test(fixtureXml));
 
 const batch = normalizeCjLinkSearchXmlToCatalog(fixtureXml, {
