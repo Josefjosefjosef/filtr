@@ -17,6 +17,25 @@ export const PARTNER_INVENTORY_STATUS = {
 };
 
 /** Plain JSON-safe feed row (strip non-enumerables / odd API shapes). */
+const LANGUAGE_NOT_COUNTRY = new Set(["CS", "EN", "EL"]);
+const CURRENCY_NOT_LANGUAGE = new Set([
+  "CZK", "EUR", "USD", "GBP", "PLN", "HUF", "RON", "BGN", "CHF", "DKK", "SEK", "RSD",
+]);
+
+export function explicitFeedCountry(raw) {
+  const text = String(raw ?? "").trim().toUpperCase();
+  if (!text || /[,;/|]/.test(text) || !/^[A-Z]{2}$/.test(text)) return null;
+  if (LANGUAGE_NOT_COUNTRY.has(text) || CURRENCY_NOT_LANGUAGE.has(text)) return null;
+  return text;
+}
+
+export function explicitFeedLanguage(raw) {
+  const text = String(raw ?? "").trim().toLowerCase();
+  if (!text || /[,;/|]/.test(text) || !/^[a-z]{2,3}([_-][a-z]{2})?$/.test(text)) return null;
+  if (CURRENCY_NOT_LANGUAGE.has(text.toUpperCase())) return null;
+  return text;
+}
+
 export function sanitizeFeedRow(f = {}) {
   const productCount =
     f.productCount != null && Number.isFinite(Number(f.productCount)) ? Number(f.productCount) : null;
@@ -29,8 +48,8 @@ export function sanitizeFeedRow(f = {}) {
     lastUpdated: f.lastUpdated != null ? String(f.lastUpdated) : null,
     sourceFeedType: f.sourceFeedType != null ? String(f.sourceFeedType) : null,
     currency: f.currency != null ? String(f.currency) : null,
-    language: f.language != null ? String(f.language) : null,
-    advertiserCountry: f.advertiserCountry != null ? String(f.advertiserCountry) : null,
+    language: explicitFeedLanguage(f.language),
+    advertiserCountry: explicitFeedCountry(f.advertiserCountry),
     inventoryComplete: f.inventoryComplete === true,
     inventoryError: f.inventoryError != null ? String(f.inventoryError) : null,
     inventoriedAt: f.inventoriedAt != null ? String(f.inventoriedAt) : null,
