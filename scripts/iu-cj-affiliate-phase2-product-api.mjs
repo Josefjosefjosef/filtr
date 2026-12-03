@@ -21,15 +21,6 @@ export const CJ_LEGACY_PRODUCT_SEARCH_HOST = "product-search.api.cj.com";
  */
 const CLICK_URL_RE = /^https?:\/\/[^/]+\/click-(\d+)-(\d+)(?:-(\d+))?(?:[/?]|$)/i;
 
-/** Publication click hosts. A suffix or a non-www host is not a click link. */
-export const CJ_TRUSTED_CLICK_HOSTS = [
-  "www.anrdoezrs.net",
-  "www.jdoqocy.com",
-  "www.dpbolvw.net",
-  "www.kqzyfj.com",
-  "www.tkqlhce.com",
-];
-
 export function isTrustedCjClickHost(clickUrl) {
   return isCjTrackingUrl(clickUrl);
 }
