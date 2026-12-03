@@ -340,6 +340,35 @@ export function classifyProductFreshness(row, nowMs = Date.now(), policy = FRESH
 }
 
 /**
+ * A coupon or action validity window is not an authoritative source time.
+ * SOURCE_FRESH requires a provided sourceUpdatedAt inside the coupon/action target.
+ */
+function classifyBoundedOfferSource(row, nowMs, policy) {
+  const prov = resolveSourceUpdatedAtProvenance(row, { treatEqualCheckAsLegacy: true });
+  const lastCheck = parseOfferInstant(row?.lastSuccessfulRefreshAt || row?.lastCheckedAt || row?.fetchedAt);
+  if (prov.sourceUpdatedAtStatus === SOURCE_UPDATED_AT_STATUS.PROVIDED && prov.sourceUpdatedAtMs != null) {
+    const sourceAge = Math.max(0, nowMs - prov.sourceUpdatedAtMs);
+    const fresh = sourceAge <= policy.couponActionSourceSyncMs;
+    return {
+      freshnessStatus: fresh ? FRESHNESS_STATUS.SOURCE_FRESH : FRESHNESS_STATUS.STALE,
+      freshnessReason: fresh ? "authoritative_source_within_target" : "authoritative_source_beyond_target",
+      sourceUpdatedAt: prov.sourceUpdatedAt,
+      sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.PROVIDED,
+      sourceFreshLabelForbidden: !fresh,
+    };
+  }
+  return {
+    freshnessStatus: lastCheck == null
+      ? FRESHNESS_STATUS.UNVERIFIED
+      : FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN,
+    freshnessReason: lastCheck == null ? "never_refreshed" : "fetch_recent_source_age_unknown",
+    sourceUpdatedAt: null,
+    sourceUpdatedAtStatus: prov.sourceUpdatedAtStatus,
+    sourceFreshLabelForbidden: true,
+  };
+}
+
+/**
  * Keep expired and not-yet-started coupons and actions in the document, unpublished.
  * Does not invent a source-verification clock or a price.
  */
@@ -405,6 +434,7 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
       }
       // publicationReady must not follow from mere existence — require identity + bounded (or explicit) validity.
       const validityStatus = ex.unknownValidity ? "UNKNOWN" : "BOUNDED";
+      const source = classifyBoundedOfferSource(c, nowMs, policy);
       next.coupons.push({
         ...c,
         offerId: String(c.offerId),
@@ -412,9 +442,13 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
         validTo: c.validTo || c.validUntil || c.endDate || null,
         lastCheckedAt: c.lastCheckedAt || null,
         fetchedAt: c.fetchedAt || null,
-        freshnessStatus: ex.unknownValidity ? FRESHNESS_STATUS.UNVERIFIED : FRESHNESS_STATUS.SOURCE_FRESH,
-        freshnessReason: ex.reason,
+        sourceUpdatedAt: source.sourceUpdatedAt,
+        sourceUpdatedAtStatus: source.sourceUpdatedAtStatus,
+        freshnessStatus: ex.unknownValidity ? FRESHNESS_STATUS.UNVERIFIED : source.freshnessStatus,
+        freshnessReason: ex.unknownValidity ? ex.reason : source.freshnessReason,
+        validityReason: ex.reason,
         validityStatus,
+        sourceFreshLabelForbidden: ex.unknownValidity ? true : source.sourceFreshLabelForbidden,
         publicationReady: c.publicationReady === true && !ex.unknownValidity && hasId,
       });
     }
@@ -442,6 +476,7 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
         continue;
       }
       const validityStatus = ex.unknownValidity ? "UNKNOWN" : "BOUNDED";
+      const source = classifyBoundedOfferSource(a, nowMs, policy);
       next.actions.push({
         ...a,
         offerId: String(a.offerId),
@@ -449,9 +484,13 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
         validTo: a.validTo || a.validUntil || a.endDate || null,
         lastCheckedAt: a.lastCheckedAt || null,
         fetchedAt: a.fetchedAt || null,
-        freshnessStatus: ex.unknownValidity ? FRESHNESS_STATUS.UNVERIFIED : FRESHNESS_STATUS.SOURCE_FRESH,
-        freshnessReason: ex.reason,
+        sourceUpdatedAt: source.sourceUpdatedAt,
+        sourceUpdatedAtStatus: source.sourceUpdatedAtStatus,
+        freshnessStatus: ex.unknownValidity ? FRESHNESS_STATUS.UNVERIFIED : source.freshnessStatus,
+        freshnessReason: ex.unknownValidity ? ex.reason : source.freshnessReason,
+        validityReason: ex.reason,
         validityStatus,
+        sourceFreshLabelForbidden: ex.unknownValidity ? true : source.sourceFreshLabelForbidden,
         publicationReady: a.publicationReady === true && !ex.unknownValidity && hasId,
       });
     }
