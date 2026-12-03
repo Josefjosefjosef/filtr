@@ -71,11 +71,33 @@ const CLIENT_TOP_KEYS = [
   "note",
 ];
 
+function productWithUnknownAgeLabelForbidden(product) {
+  if (!product || typeof product !== "object") return product;
+  const status = String(product.freshnessStatus || "");
+  const unknownAge =
+    status === "FETCH_RECENT_SOURCE_AGE_UNKNOWN" ||
+    status === "LAST_KNOWN_PENDING_REVERIFY" ||
+    status === "LAST_KNOWN_STALE_PENDING_REVERIFY";
+  if (!unknownAge || product.sourceFreshLabelForbidden === true) return product;
+  return { ...product, sourceFreshLabelForbidden: true };
+}
+
+function sectionWithUnknownAgeLabelForbidden(section) {
+  if (!section || typeof section !== "object" || !Array.isArray(section.products)) return section;
+  let changed = false;
+  const products = section.products.map((product) => {
+    const next = productWithUnknownAgeLabelForbidden(product);
+    if (next !== product) changed = true;
+    return next;
+  });
+  return changed ? { ...section, products } : section;
+}
+
 function cloneSectionIntro(section, introN = LEAN_INTRO_PRODUCTS) {
   const products = Array.isArray(section?.products) ? section.products : [];
   return {
     ...section,
-    products: products.slice(0, Math.max(0, introN)),
+    products: products.slice(0, Math.max(0, introN)).map(productWithUnknownAgeLabelForbidden),
     productCountTotal: products.length,
     productsTruncated: products.length > introN,
   };
@@ -127,7 +149,7 @@ export function buildSectionShardDoc(offersDoc, section, opts = {}) {
     pageIndex,
     pageCount,
     /* Compatible with iu-affiliate-phase2-offers-v1 renderPublicSection(doc, sectionKey). */
-    sections: section ? [section] : [],
+    sections: section ? [sectionWithUnknownAgeLabelForbidden(section)] : [],
     note: "Per-section shard for lazy first-paint; paid partner buttons remain in managed/static catalog.",
   };
   return sealDocIntegrity(doc, { generationId });
