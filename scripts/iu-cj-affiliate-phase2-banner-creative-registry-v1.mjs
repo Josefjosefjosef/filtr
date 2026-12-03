@@ -83,6 +83,7 @@ export function buildBannerCreativeRecord(link, ctx = {}) {
     imageSourceVerified: imageUrl ? isHttpsAffiliateUrl(imageUrl) && scriptGate.ok : false,
     affiliateClickUrl: clickUrl,
     affiliateClickVerified:
+      clickParsed?.trustedClickHost === true &&
       isHttpsAffiliateUrl(clickUrl) &&
       (!pid || clickParsed?.matchesExpectedWebsitePid === true),
     publisherPid: pid,

@@ -18,4 +18,20 @@ assert(withVariant.publicationReady === false, "gate still controls publication"
 assert(plain.productVariant == null, "missing variant stays absent");
 assert(plain.productId === "same", "plain product id stays");
 
+const unnamed = productCardFromPipeline(
+  { publicationGatesTextOnly: { publicationReady: false, imageLicenseOk: true, blockers: [] }, productEval: {} },
+  { productId: "9", imageUrl: "http://cdn.example/p.jpg" },
+  "Shop",
+);
+assert(unnamed.title == null, "missing title stays null");
+assert(!String(unnamed.title || "").includes("Produkt"), "card does not invent a product title");
+assert(unnamed.imageUrl == null, "http image stays off the card");
+const httpsImage = productCardFromPipeline(
+  { publicationGatesTextOnly: { publicationReady: false, imageLicenseOk: true, blockers: [] }, productEval: {} },
+  { productId: "9", title: "Named", imageUrl: "https://cdn.example/p.jpg" },
+  "Shop",
+);
+assert(httpsImage.title === "Named", "explicit title stays");
+assert(httpsImage.imageUrl === "https://cdn.example/p.jpg", "licensed https image stays");
+
 console.log(JSON.stringify({ IU_CJ_OFFER_CARD_VIEW_MODEL_SELFTEST: "PASS" }));

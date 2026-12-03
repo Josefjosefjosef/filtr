@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -478,6 +479,7 @@ export function parseListMeta(xml) {
 }
 
 export function extractCjLinkIdFromClickUrl(url) {
+  if (!isCjTrackingUrl(url)) return "";
   const m = String(url || "").match(/click-\d+-(\d+)/i);
   return m ? m[1] : "";
 }
@@ -502,7 +504,7 @@ export function readWebAffiliateCatalogSnapshot() {
         title,
         url,
         cjLinkId: extractCjLinkIdFromClickUrl(url),
-        affiliateUrlReady: true,
+        affiliateUrlReady: isCjTrackingUrl(url),
       });
     }
     const placeholderRe = /affItem\(\s*"((?:\\.|[^"\\])*)"\s*,\s*"([^"]+)"/g;
