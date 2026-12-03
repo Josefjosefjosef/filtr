@@ -11,6 +11,14 @@ import fs from "node:fs";
 export const EXPECTED_HOURS_UTC = Object.freeze([0, 3, 6, 9, 12, 15, 18, 21]);
 export const DELAY_BUDGET_MIN = 180;
 
+function countsAsScheduleRun(run) {
+  const event = String(run?.event || "").toLowerCase();
+  if (event === "workflow_dispatch") return false;
+  const title = String(run?.display_title || run?.displayTitle || run?.name || "");
+  if (title.includes("CATCHUP_DISPATCH_NOT_SCHEDULE")) return false;
+  return true;
+}
+
 /**
  * @param {Array<{created_at?: string, id?: number|string, conclusion?: string|null, head_sha?: string|null}>} runs
  * @param {Date} now
@@ -21,6 +29,7 @@ export function classifyScheduleSlots(runs, now = new Date(), opts = {}) {
   const windowHours = opts.windowHours ?? 24;
   const observed = [];
   for (const r of runs || []) {
+    if (!countsAsScheduleRun(r)) continue;
     const ts = r?.created_at;
     if (!ts) continue;
     const t = new Date(ts);

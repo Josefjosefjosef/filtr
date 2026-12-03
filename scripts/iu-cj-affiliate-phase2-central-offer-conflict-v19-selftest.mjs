@@ -261,6 +261,41 @@ const reg = () => createInMemoryCentralOfferRegistry();
   record("v19_25_untrusted_source", o.conflicts.some((c) => c.type === "untrusted_source"), o);
 }
 
+{
+  const o = reconcileOfferClaims([
+    claim(OFFER_SOURCE.API, "uv", {
+      affiliateLink: "https://www.anrdoezrs.net/click-1-2",
+      productId: "uv",
+      assortmentScope: "uv",
+    }),
+  ]);
+  record(
+    "v19_26_missing_verification_is_not_approved",
+    o.canonical.affiliateLink == null &&
+      o.canonical.affiliateLinkVerified === false &&
+      o.conflicts.some((c) => c.type === "unverified_affiliate_link") &&
+      o.publishable === false,
+    o
+  );
+}
+{
+  const o = reconcileOfferClaims([
+    claim(OFFER_SOURCE.API, "oklink", {
+      affiliateLink: "https://www.anrdoezrs.net/click-1-2",
+      affiliateLinkVerified: true,
+      productId: "ok",
+      assortmentScope: "ok",
+    }),
+  ]);
+  record(
+    "v19_27_explicit_verified_link_kept",
+    o.canonical.affiliateLink === "https://www.anrdoezrs.net/click-1-2" &&
+      o.canonical.affiliateLinkVerified === true &&
+      o.conflicts.some((c) => c.type === "unverified_affiliate_link" || c.type === "invalid_affiliate_link") === false,
+    o
+  );
+}
+
 record("v19_gate_production_signing_false", PRODUCTION_SIGNING_ENABLED === false, { PRODUCTION_SIGNING_ENABLED });
 record("v19_evidence_preserved", (() => {
   const r = reg();
