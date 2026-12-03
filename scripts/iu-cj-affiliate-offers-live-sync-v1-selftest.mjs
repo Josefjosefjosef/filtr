@@ -11,6 +11,9 @@ import {
   buildSectionByAdvertiser,
   sectionIdsFromMainButtons,
   resolveOfferSectionKeys,
+  resolveProductLocaleFields,
+  feedLanguageIndex,
+  toPublicProductCard,
   runOffersLiveSync,
   sampleProductsForManagedPartners,
 } from "./iu-cj-affiliate-offers-live-sync-v1.mjs";
@@ -562,6 +565,68 @@ function expect(name, cond) {
   });
   expect("product_wipe_blocked", guarded.ok === false && guarded.reason === "PRODUCT_FETCH_REGRESSION_KEEP_LKG");
   expect("product_wipe_not_wrote", guarded.wrote === false);
+}
+
+{
+  const idx = feedLanguageIndex([
+    { adId: "10", language: "cs" },
+    { adId: "10", language: "en" },
+    { adId: "11", language: "CZK" },
+    { adId: "12", language: "sk" },
+  ]);
+  expect("feed_lang_keeps_first", idx.get("10") === "cs");
+  expect("feed_lang_rejects_currency", idx.get("11") == null);
+  expect("feed_lang_keeps_sk", idx.get("12") === "sk");
+
+  const fromFeed = resolveProductLocaleFields({ feedId: "10", language: null }, idx);
+  expect("locale_from_feed", fromFeed.language === "cs" && fromFeed.country == null);
+
+  const fromMapped = resolveProductLocaleFields({ language: "en", country: "DE", feedId: "10" }, idx);
+  expect("locale_mapped_wins", fromMapped.language === "en" && fromMapped.country === "DE");
+
+  const noInvent = resolveProductLocaleFields(
+    { language: "CZK", country: "CS", advertiserCountry: "CZ" },
+    idx
+  );
+  expect("locale_no_currency_lang", noInvent.language == null);
+  expect("locale_no_lang_as_country", noInvent.country == null);
+  expect("locale_no_advertiser_country", noInvent.country == null);
+
+  const card = toPublicProductCard(
+    {
+      publicationReady: true,
+      affiliateUrl: goodUrl,
+      imageUrl: "https://example.com/p.jpg",
+      currentPrice: 10,
+      currency: "CZK",
+      productId: "1",
+      advertiserId: "9",
+      feedId: "10",
+      language: "cs",
+      country: "PL",
+      title: "t",
+      description: "d",
+    },
+    "aff-moda"
+  );
+  expect("public_card_language", card && card.language === "cs");
+  expect("public_card_country", card && card.country === "PL");
+
+  const blank = toPublicProductCard(
+    {
+      publicationReady: true,
+      affiliateUrl: goodUrl,
+      imageUrl: "https://example.com/p.jpg",
+      currentPrice: 10,
+      currency: "EUR",
+      productId: "2",
+      advertiserId: "9",
+      title: "t2",
+      description: "d2",
+    },
+    "aff-moda"
+  );
+  expect("public_card_locale_blank", blank && blank.language == null && blank.country == null);
 }
 
 console.log(
