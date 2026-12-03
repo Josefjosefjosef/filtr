@@ -99,18 +99,20 @@ export function inventoryLegacyButtons({
   for (const [advId, p] of managedById) {
     const reg = regById.get(advId);
     const url = String(p.url || "");
+    const cj = isCjTrackingUrl(url);
+    const explicitActive = p.active === true;
     managed.push({
       origin: "managed_dynamic",
       sectionId: p.sectionId || null,
       title: p.title || "",
       url,
       advertiserId: advId,
-      isCjTracking: isCjTrackingUrl(url),
-      active: p.active !== false,
+      isCjTracking: cj,
+      active: explicitActive,
       inRegistry: Boolean(reg),
       mainButtonReady: reg?.mainButtonReady === true,
       protectedPaidOrManual: paidOrManual.has(advId),
-      publiclyRendered: p.active !== false,
+      publiclyRendered: explicitActive,
       replacement: reg?.mainButtonReady
         ? {
             advertiserId: advId,
@@ -119,7 +121,7 @@ export function inventoryLegacyButtons({
             decision: "MIGRATE_TO_STATIC_CATALOG_ON_SWAP",
           }
         : { decision: "DEFER_UNTIL_AUTHORIZED_OR_ENDED" },
-      removalAfterSwap: true,
+      removalAfterSwap: cj && !paidOrManual.has(advId),
     });
   }
 
