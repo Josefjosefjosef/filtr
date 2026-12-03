@@ -573,6 +573,7 @@ export function collectPublishedProductKeys(doc) {
  * An explicit language or country is kept. A currency is not a language, and a language code is not a country.
  */
 const LANGUAGE_NOT_COUNTRY = new Set(["CS", "EN", "EL"]);
+const UNKNOWN_COUNTRY_TOKEN = new Set(["NA"]);
 const CURRENCY_NOT_LANGUAGE = new Set([
   "CZK", "EUR", "USD", "GBP", "PLN", "HUF", "RON", "BGN", "CHF", "DKK", "SEK", "RSD",
 ]);
@@ -580,7 +581,7 @@ const CURRENCY_NOT_LANGUAGE = new Set([
 function explicitRefreshedCountry(raw) {
   const text = String(raw ?? "").trim().toUpperCase();
   if (!text || /[,;/|]/.test(text) || !/^[A-Z]{2}$/.test(text)) return null;
-  if (LANGUAGE_NOT_COUNTRY.has(text) || CURRENCY_NOT_LANGUAGE.has(text)) return null;
+  if (LANGUAGE_NOT_COUNTRY.has(text) || CURRENCY_NOT_LANGUAGE.has(text) || UNKNOWN_COUNTRY_TOKEN.has(text)) return null;
   return text;
 }
 
