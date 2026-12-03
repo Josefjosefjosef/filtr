@@ -314,14 +314,14 @@ export function summarizeCapacity(inventory) {
         retired: true,
         description:
           "Overflow lists retired. New joined partners append unlimited into the correct section via CJ managed-public overlay.",
-        doNotImplementWithoutGo: false,
+        doNotImplementWithoutGo: true,
       },
       populateEmptySections: {
         status: "ALLOWED_VIA_DYNAMIC_OVERLAY",
         sectionIds: sections.filter((s) => s.slotCount === 0).map((s) => s.sectionId),
         description:
           "Empty section shells may receive CJ_MANAGED chips through overlay when sectionMap assigns them — still DISARMED until promote GO.",
-        doNotImplementWithoutGo: false,
+        doNotImplementWithoutGo: true,
       },
     },
   };
