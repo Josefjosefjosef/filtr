@@ -4,6 +4,7 @@
  * No live CJ HTTP; exercises retry classification + outage decision rules.
  */
 import assert from "node:assert/strict";
+import { resolveAdvertiserLookupWithLkg } from "./iu-cj-affiliate-catalog-sync-fetch-v1.mjs";
 
 function isRetryableFetchFailure(res) {
   if (!res) return true;
@@ -72,12 +73,48 @@ const advFail = decideApiOutage({
   couponMatched: 10,
   textMatched: 10,
 });
-assert.equal(advFail.apiOutage, true, "advertiser lookup fail → apiOutage");
+assert.equal(advFail.apiOutage, true, "advertiser lookup fail without LKG → apiOutage");
+
+const noLkg = resolveAdvertiserLookupWithLkg({
+  liveOk: false,
+  liveReason: "http_503",
+  liveRecords: [],
+  priorAdvertisers: [],
+});
+assert.equal(noLkg.apiOutage, true, "no prior advertisers → still apiOutage");
+assert.equal(noLkg.advertiserSource, "none");
+assert.equal(noLkg.advertisers.length, 0);
+
+const withLkg = resolveAdvertiserLookupWithLkg({
+  liveOk: false,
+  liveReason: "http_503",
+  liveRecords: [],
+  priorAdvertisers: [{ advertiserId: "111" }, { advertiserId: "222" }],
+});
+assert.equal(withLkg.apiOutage, false, "prior staging advertisers clear apiOutage");
+assert.equal(withLkg.advertiserSource, "prior_staging_lkg");
+assert.equal(withLkg.advertiserLiveOk, false);
+assert.equal(withLkg.advertisers.length, 2);
+assert.ok(String(withLkg.incompleteStream || "").startsWith("advertiser_lookup_lkg:"));
+
+const liveOk = resolveAdvertiserLookupWithLkg({
+  liveOk: true,
+  liveReason: "complete",
+  liveRecords: [{ advertiserId: "999" }],
+  priorAdvertisers: [{ advertiserId: "111" }],
+});
+assert.equal(liveOk.apiOutage, false);
+assert.equal(liveOk.advertiserSource, "live_lookup");
+assert.equal(liveOk.advertiserLiveOk, true);
+assert.equal(liveOk.advertisers[0].advertiserId, "999");
+assert.equal(liveOk.incompleteStream, null);
 
 console.log(
   JSON.stringify({
     IU_CJ_FETCH_RETRY_PARTIAL_OUTAGE_SELFTEST: "PASS",
     partialApiOutage: partial.apiOutage,
     partialFetchComplete: partial.fetchComplete,
+    advertiserLkgClearsOutage: withLkg.apiOutage === false,
+    advertiserNoLkgOutage: noLkg.apiOutage === true,
   })
 );
