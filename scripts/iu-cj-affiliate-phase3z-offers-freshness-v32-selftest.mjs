@@ -249,6 +249,31 @@ expect(
   mergeNoSource.card.sourceUpdatedAt == null &&
     mergeNoSource.card.freshnessStatus === FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN
 );
+const localeMerge = mergeRefreshedProductIntoCard(
+  { currentPrice: 10, currency: "EUR", language: "en", country: "DE" },
+  {
+    currentPrice: 10,
+    currency: "EUR",
+    language: "cs",
+    country: "cs",
+    advertiserCountry: "PL",
+    targetedCountries: "CZ",
+    sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.NOT_PROVIDED,
+  },
+  "2026-11-03T12:00:00Z"
+);
+expect(
+  "refresh_keeps_explicit_locale",
+  localeMerge.card.language === "cs" &&
+    localeMerge.card.country === "CZ" &&
+    localeMerge.card.currency === "EUR"
+);
+const currencyLanguage = mergeRefreshedProductIntoCard(
+  { currentPrice: 10, currency: "CZK" },
+  { currentPrice: 10, currency: "CZK", language: "CZK", sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.NOT_PROVIDED },
+  "2026-11-03T12:00:00Z"
+);
+expect("refresh_currency_is_not_language", currencyLanguage.card.language == null && currencyLanguage.card.currency === "CZK");
 
 expect("policy_defined", FRESHNESS_POLICY_V32.productPriceAvailabilityMs > 0);
 
