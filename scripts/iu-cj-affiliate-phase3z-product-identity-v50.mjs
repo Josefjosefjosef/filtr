@@ -12,6 +12,22 @@ export function identityCompoundKey(advertiserId, productId, productVariant) {
   return variant ? base + "|" + variant : base;
 }
 
+const CURRENCY_NOT_LANGUAGE = new Set([
+  "CZK", "EUR", "USD", "GBP", "PLN", "HUF", "RON", "BGN", "CHF", "DKK", "SEK", "RSD",
+]);
+
+/**
+ * One explicit language code. A currency, a list, or a blank value is not a language.
+ * This does not invent a country.
+ */
+export function explicitRecordedLanguage(raw) {
+  const text = String(raw ?? "").trim();
+  if (!text || /[,;/|]/.test(text)) return null;
+  if (!/^[A-Za-z]{2,3}([_-][A-Za-z]{2})?$/.test(text)) return null;
+  if (CURRENCY_NOT_LANGUAGE.has(text.toUpperCase())) return null;
+  return text.toLowerCase();
+}
+
 /**
  * Build identity ledger from fetched/mapped rows + published doc.
  * each fetched row: { advertiserId, productId, feedId?, currency?, language?, categoryKey? }
@@ -52,7 +68,8 @@ export function buildProductIdentityLedger(opts = {}) {
       entry.feedIds.add(feedId);
     }
     if (row.currency) entry.currencies.add(String(row.currency));
-    if (row.language) entry.languages.add(String(row.language));
+    const language = explicitRecordedLanguage(row.language);
+    if (language) entry.languages.add(language);
     if (row.categoryKey) entry.categories.add(String(row.categoryKey));
     byCompound.set(key, entry);
 
