@@ -570,7 +570,27 @@ export function collectPublishedProductKeys(doc) {
 /**
  * Merge refreshed product fields into public cards.
  * Never invent sourceUpdatedAt. Never regress with older authoritative source timestamps.
+ * An explicit language or country is kept. A currency is not a language, and a language code is not a country.
  */
+const LANGUAGE_NOT_COUNTRY = new Set(["CS", "EN", "EL"]);
+const CURRENCY_NOT_LANGUAGE = new Set([
+  "CZK", "EUR", "USD", "GBP", "PLN", "HUF", "RON", "BGN", "CHF", "DKK", "SEK", "RSD",
+]);
+
+function explicitRefreshedCountry(raw) {
+  const text = String(raw ?? "").trim().toUpperCase();
+  if (!text || /[,;/|]/.test(text) || !/^[A-Z]{2}$/.test(text)) return null;
+  if (LANGUAGE_NOT_COUNTRY.has(text) || CURRENCY_NOT_LANGUAGE.has(text)) return null;
+  return text;
+}
+
+function explicitRefreshedLanguage(raw) {
+  const text = String(raw ?? "").trim().toLowerCase();
+  if (!text || /[,;/|]/.test(text) || !/^[a-z]{2,3}([_-][a-z]{2})?$/.test(text)) return null;
+  if (CURRENCY_NOT_LANGUAGE.has(text.toUpperCase())) return null;
+  return text;
+}
+
 export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
   if (!card || !refreshed) return { card, changed: false, skipped: "missing" };
   const prevProv = resolveSourceUpdatedAtProvenance(card, { treatEqualCheckAsLegacy: true });
@@ -632,6 +652,11 @@ export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
       affiliateUrl: refreshed.affiliateUrl || card.affiliateUrl,
       feedId: refreshed.feedId != null ? refreshed.feedId : card.feedId ?? null,
       feedIdStatus: refreshed.feedIdStatus || card.feedIdStatus || null,
+      language: explicitRefreshedLanguage(refreshed.language != null ? refreshed.language : card.language),
+      country:
+        explicitRefreshedCountry(refreshed.country) ||
+        explicitRefreshedCountry(refreshed.targetedCountries) ||
+        explicitRefreshedCountry(card.country),
     },
     nowIso,
     {
