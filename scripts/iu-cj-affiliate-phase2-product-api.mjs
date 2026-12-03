@@ -321,6 +321,27 @@ export async function cjGraphql(query, pat) {
   }
 }
 
+const LANGUAGE_NOT_COUNTRY = new Set(["CS", "EN", "EL"]);
+const CURRENCY_NOT_LANGUAGE = new Set([
+  "CZK", "EUR", "USD", "GBP", "PLN", "HUF", "RON", "BGN", "CHF", "DKK", "SEK", "RSD",
+]);
+
+/** One ISO country. A language code, a currency, or a list is not a product country. */
+export function explicitMappedCountry(raw) {
+  const text = String(raw ?? "").trim().toUpperCase();
+  if (!text || /[,;/|]/.test(text) || !/^[A-Z]{2}$/.test(text)) return null;
+  if (LANGUAGE_NOT_COUNTRY.has(text) || CURRENCY_NOT_LANGUAGE.has(text)) return null;
+  return text;
+}
+
+/** One language code. A currency or a list is not a language, and this does not invent a country. */
+export function explicitMappedLanguage(raw) {
+  const text = String(raw ?? "").trim().toLowerCase();
+  if (!text || /[,;/|]/.test(text) || !/^[a-z]{2,3}([_-][a-z]{2})?$/.test(text)) return null;
+  if (CURRENCY_NOT_LANGUAGE.has(text.toUpperCase())) return null;
+  return text;
+}
+
 export function mapGraphqlProductRow(row, websitePid, opts = {}) {
   const price = row?.price || {};
   const click = row?.linkCode?.clickUrl || "";
@@ -355,6 +376,8 @@ export function mapGraphqlProductRow(row, websitePid, opts = {}) {
     },
     price: price.amount != null ? String(price.amount) : null,
     currency: price.currency != null ? String(price.currency) : null,
+    language: explicitMappedLanguage(row?.language),
+    country: explicitMappedCountry(row?.country != null ? row.country : row?.targetedCountries),
     availability: row?.availability != null ? String(row.availability) : null,
     imageUrl: row?.imageLink != null ? String(row.imageLink) : null,
     affiliateClickUrl: click || null,
