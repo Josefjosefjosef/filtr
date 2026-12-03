@@ -25,6 +25,35 @@ export function mappedProductRefreshComplete(mapped, click) {
   return Boolean(currency && hasPrice && isCjTrackingUrl(click));
 }
 
+const LANGUAGE_NOT_COUNTRY = new Set(["CS", "EN", "EL"]);
+const CURRENCY_NOT_LANGUAGE = new Set([
+  "CZK", "EUR", "USD", "GBP", "PLN", "HUF", "RON", "BGN", "CHF", "DKK", "SEK", "RSD",
+]);
+
+function explicitReverifyCountry(raw) {
+  const text = String(raw ?? "").trim().toUpperCase();
+  if (!text || /[,;/|]/.test(text) || !/^[A-Z]{2}$/.test(text)) return null;
+  if (LANGUAGE_NOT_COUNTRY.has(text) || CURRENCY_NOT_LANGUAGE.has(text)) return null;
+  return text;
+}
+
+function explicitReverifyLanguage(raw) {
+  const text = String(raw ?? "").trim().toLowerCase();
+  if (!text || /[,;/|]/.test(text) || !/^[a-z]{2,3}([_-][a-z]{2})?$/.test(text)) return null;
+  if (CURRENCY_NOT_LANGUAGE.has(text.toUpperCase())) return null;
+  return text;
+}
+
+/** Explicit locale only. Advertiser country is not a product country. */
+export function refreshLocaleFromMapped(mapped) {
+  return {
+    language: explicitReverifyLanguage(mapped?.language),
+    country:
+      explicitReverifyCountry(mapped?.country) ||
+      explicitReverifyCountry(mapped?.targetedCountries),
+  };
+}
+
 /**
  * @param {object} opts
  * @param {Array<{advertiserId:string,productId:string}>} opts.missKeys
@@ -100,6 +129,7 @@ export async function reverifyMissProductsFromCj(opts = {}) {
               currentPrice: mapped.price != null ? Number(mapped.price) || mapped.price : null,
               originalPrice: null,
               currency: mapped.currency,
+              ...refreshLocaleFromMapped(mapped),
               availability: mapped.availability,
               imageUrl: mapped.imageUrl,
               affiliateUrl: isCjTrackingUrl(click) ? click : null,
@@ -219,6 +249,7 @@ export async function reverifyMissProductsFromCj(opts = {}) {
                 currentPrice: mapped.price != null ? Number(mapped.price) || mapped.price : null,
                 originalPrice: null,
                 currency: mapped.currency,
+                ...refreshLocaleFromMapped(mapped),
                 availability: mapped.availability,
                 imageUrl: mapped.imageUrl,
                 affiliateUrl: isCjTrackingUrl(click) ? click : null,

@@ -159,6 +159,16 @@ export function indexOffersByAdvertiser(offersPublic) {
   return { byAdv, publishedKeys, heldKeys };
 }
 
+const NON_COUNTRY_DECISION = new Set(["NULL", "NONE", "N/A", "NA", "UNKNOWN", "UNDEFINED", "CS", "EN", "EL"]);
+
+export function explicitExportCountry(value) {
+  if (value == null) return null;
+  const text = String(value).trim();
+  if (!text) return null;
+  if (NON_COUNTRY_DECISION.has(text.toUpperCase())) return null;
+  return text;
+}
+
 // ───────────────────────── per-partner reconciliation ─────────────────────────
 function deriveCzStatus(p) {
   const v = p?.czMarketEligibilityVerified;
@@ -340,7 +350,7 @@ export function buildJoinedPartnerReconciliation({
       localization: {
         selectedLanguage: p.selectedLanguage || null,
         languageDecision: p.languageDecision || null,
-        countryDecision: p.countryDecision || null,
+        countryDecision: explicitExportCountry(p.countryDecision),
         targetedCountries: p.selectedTargetedCountries ?? null,
         languagePrioritySatisfied: p.languagePrioritySatisfied ?? null,
         availableLanguages: p.languageEvidence?.availableLanguages || [],
