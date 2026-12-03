@@ -219,18 +219,19 @@ export function applyCatalogCheckResult(item, result, nowMs) {
     };
   }
   const sourceUpdatedAt = result.sourceUpdatedAt ? String(result.sourceUpdatedAt) : null;
+  const authoritative = sourceUpdatedAt != null;
   return {
     ...base,
     ok: true,
     fetchedAt: nowIso,
     lastCheckedAt: nowIso,
-    lastVerifiedAt: nowIso,
-    lastSuccessfulVerificationAt: nowIso,
+    lastVerifiedAt: authoritative ? nowIso : (item && item.lastVerifiedAt ? item.lastVerifiedAt : null),
+    lastSuccessfulVerificationAt: authoritative ? nowIso : base.lastSuccessfulVerificationAt,
     sourceUpdatedAt,
-    sourceUpdatedAtStatus: sourceUpdatedAt ? "PROVIDED" : "NOT_PROVIDED",
+    sourceUpdatedAtStatus: authoritative ? "PROVIDED" : "NOT_PROVIDED",
     nextCheckAt: new Date(nowMs + interval).toISOString(),
-    lkgKept: false,
-    sourceVerified: true,
+    lkgKept: authoritative ? false : true,
+    sourceVerified: authoritative,
   };
 }
 
