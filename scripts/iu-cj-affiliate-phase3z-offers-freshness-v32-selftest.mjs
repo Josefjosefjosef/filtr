@@ -117,7 +117,23 @@ expect(
   stamped.sourceUpdatedAt == null &&
     stamped.sourceUpdatedAtStatus === SOURCE_UPDATED_AT_STATUS.NOT_PROVIDED &&
     stamped.fetchedAt === "2026-11-03T12:00:00Z" &&
-    stamped.freshnessStatus === FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN
+    stamped.freshnessStatus === FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN &&
+    stamped.sourceFreshLabelForbidden === true
+);
+
+const stampedSource = stampProductFetchClocks(
+  { productId: "p1", currentPrice: 10 },
+  "2026-11-03T12:00:00Z",
+  {
+    sourceUpdatedAt: "2026-11-03T11:00:00Z",
+    sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.PROVIDED,
+    acceptUntaggedSource: true,
+  }
+);
+expect(
+  "stamp_with_source_allows_label",
+  stampedSource.freshnessStatus === FRESHNESS_STATUS.SOURCE_FRESH &&
+    stampedSource.sourceFreshLabelForbidden === false
 );
 
 const doc = {

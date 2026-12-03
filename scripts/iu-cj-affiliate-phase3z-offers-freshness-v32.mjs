@@ -154,6 +154,7 @@ export function stampProductFetchClocks(row, nowIso, opts = {}) {
     freshnessReason: hasAuthoritativeSource
       ? "authoritative_source_timestamp"
       : "fetched_recent_source_age_unknown",
+    sourceFreshLabelForbidden: !hasAuthoritativeSource,
   };
 }
 
@@ -481,6 +482,12 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
           fr.sourceUpdatedAtStatus === SOURCE_UPDATED_AT_STATUS.PROVIDED
             ? "SOURCE_TIMESTAMP_PROVIDED"
             : "SOURCE_TIMESTAMP_UNAVAILABLE",
+        sourceFreshLabelForbidden:
+          fr.freshnessStatus === FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN
+            ? true
+            : fr.freshnessStatus === FRESHNESS_STATUS.SOURCE_FRESH
+              ? false
+              : p.sourceFreshLabelForbidden === true,
       };
       if (fr.freshnessStatus === FRESHNESS_STATUS.STALE) stats.productsStaleMarked += 1;
       if (hideStalePrices && fr.hidePublicPrice) {
@@ -591,6 +598,7 @@ export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
         lastCheckedAt: nowIso,
         freshnessStatus: FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN,
         freshnessReason: "kept_newer_authoritative_sourceUpdatedAt",
+        sourceFreshLabelForbidden: true,
         sourceUpdatedAt: prevProv.sourceUpdatedAt,
         sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.PROVIDED,
       },
