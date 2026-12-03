@@ -573,6 +573,19 @@ export async function fetchShoppingProductsByProductIds(env, partnerId, productI
  * Uses offset+limit while cumulative < 10000; then page tokens when needed.
  * Never treats a partial page set as a complete catalog (complete=false).
  */
+/**
+ * A query scoped to exactly one feed id can carry that id on the row.
+ * Several ids, or none, do not identify one feed. Never invent a country.
+ */
+export function rowWithSingleScopedFeed(row, adIds) {
+  if (!row || typeof row !== "object") return row;
+  const ids = Array.isArray(adIds) ? adIds.map((id) => String(id ?? "").trim()).filter(Boolean) : [];
+  if (ids.length !== 1) return row;
+  if (row.adId != null && String(row.adId).trim() !== "") return row;
+  if (row.feedId != null && String(row.feedId).trim() !== "") return row;
+  return { ...row, adId: ids[0] };
+}
+
 export async function fetchAllShoppingProductsForPartner(env, partnerId, opts = {}) {
   const pageSize = clampProductSearchLimit(
     opts.pageSize ?? CJ_PRODUCT_SEARCH_PAGE_SIZE_DEFAULT,
@@ -681,7 +694,7 @@ export async function fetchAllShoppingProductsForPartner(env, partnerId, opts = 
       const id = row?.id != null ? String(row.id) : null;
       if (id && seenIds.has(id)) continue;
       if (id) seenIds.add(id);
-      rows.push(row);
+      rows.push(rowWithSingleScopedFeed(row, opts.adIds));
       newInPage += 1;
     }
     if (batch.length > 0 && newInPage === 0) {
