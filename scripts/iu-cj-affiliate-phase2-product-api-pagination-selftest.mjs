@@ -85,6 +85,35 @@ expect("no_feeds_unstamped", none.adId == null);
 const kept = rowWithSingleScopedFeed({ id: "p1", adId: "existing" }, ["feed-9"]);
 expect("existing_adid_kept", kept.adId === "existing");
 expect("product_query_omits_adid_field", !/resultList \{[^}]*\badId\b/.test(qFirst));
+expect("product_query_omits_locale_fields", !/\blanguage\b/.test(qFirst) && !/advertiserCountry/.test(qFirst));
+const localized = mapGraphqlProductRow(
+  {
+    id: "p9",
+    advertiserId: "1",
+    language: "cs",
+    country: "cs",
+    advertiserCountry: "DE",
+    price: { amount: "10", currency: "EUR" },
+  },
+  "101883843"
+);
+expect(
+  "language_not_country",
+  localized.language === "cs" && localized.country == null && localized.currency === "EUR"
+);
+const priced = mapGraphqlProductRow(
+  {
+    id: "p10",
+    language: "EUR",
+    targetedCountries: "CZ",
+    price: { amount: "3", currency: "CZK" },
+  },
+  "101883843"
+);
+expect(
+  "currency_not_language_country_kept",
+  priced.language == null && priced.country === "CZ" && priced.currency === "CZK"
+);
 
 console.log(
   JSON.stringify({
