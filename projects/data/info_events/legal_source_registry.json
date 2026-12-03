@@ -1828,15 +1828,29 @@
       "distributionId": "chmi-opendata-portal-primary",
       "datasetLabel": "Národní databáze hydrometeorologických údajů a produktů / výstrahy",
       "licenseLabel": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-      "legalNotes": "Nezaměňovat placené posudkové služby ČHMÚ s otevřenými daty na opendata.chmi.cz.",
+      "legalNotes": "Nezaměňovat placené posudkové služby ČHMÚ s otevřenými daty na opendata.chmi.cz. | reaudit-renewed:2026-12-03:urls_ok",
       "rationale": "Phase-2: konkrétní CC BY 4.0 doložena z oficiálního FAQ ČHMÚ a open-data hubu; komerční použití a reklama jsou v rámci CC BY přípustné.",
       "firstReviewedAt": "2026-07-20T10:00:00.000Z",
-      "lastReviewedAt": "2026-09-04T18:00:00.000Z",
-      "reauditDue": "2026-12-03T00:00:00.000Z",
-      "recordVersion": "2026-07-20.phase2.1",
+      "lastReviewedAt": "2026-12-03T01:40:19.624Z",
+      "reauditDue": "2027-03-03T00:00:00.000Z",
+      "recordVersion": "2026-07-20.phase2.1+reaudit-2026-12-03",
       "attributionTemplateId": "attr-open-data-by-v1",
       "productionSourceActive": true,
-      "status": "APPROVED_CC_BY"
+      "status": "APPROVED_CC_BY",
+      "evidenceHashes": [
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "sha256": "b50a41ceeda16673bf99e5ba38b0a578a4ff8d3e72b5fd6cdc6b80155531554b",
+          "checkedAt": "2026-12-03T01:40:19.624Z",
+          "bytes": 32444
+        },
+        {
+          "url": "https://www.chmi.cz/o-chmu/produkty-a-sluzby/data-a-vyhodnoceni",
+          "sha256": "f67fa9f017e3bf1a9955ab912fbc329053261e6c6f18fb9c2862a31aad22ce8b",
+          "checkedAt": "2026-12-03T01:40:19.624Z",
+          "bytes": 238079
+        }
+      ]
     },
     {
       "id": "legal-mvcr",
@@ -2466,15 +2480,29 @@
       "distributionId": "cz-ndic_pull-v1.1",
       "datasetLabel": "DATEX II — Běžné dopravní informace (snímek) + TMC lokační tabulka CC2/LTN25",
       "licenseLabel": "Contract and Free of charge (NDIC / MobilityData)",
-      "legalNotes": "Nepublikovat přístupové údaje MobilityData. Nepřikládat schvalovací e-maily ani podepsané smlouvy do repozitáře ani do veřejné aplikace.",
+      "legalNotes": "Nepublikovat přístupové údaje MobilityData. Nepřikládat schvalovací e-maily ani podepsané smlouvy do repozitáře ani do veřejné aplikace. | reaudit-renewed:2026-12-03:urls_ok",
       "rationale": "Schválený odběr digitalizovaných dopravních informací NDIC a TMC LTN 25 pro lokalizaci a zobrazení ve službě InfoUzel.cz (MobilityData). Licence Contract and Free of charge dle národního registru; redistribuce raw datasetu zakázána specifickými podmínkami.",
       "firstReviewedAt": "2026-07-20T10:00:00.000Z",
-      "lastReviewedAt": "2026-09-04T18:00:00.000Z",
-      "reauditDue": "2026-12-03T00:00:00.000Z",
-      "recordVersion": "2026-07-20.phase2.1",
+      "lastReviewedAt": "2026-12-03T01:40:19.624Z",
+      "reauditDue": "2027-03-03T00:00:00.000Z",
+      "recordVersion": "2026-07-20.phase2.1+reaudit-2026-12-03",
       "attributionTemplateId": "attr-ndic-v1",
       "productionSourceActive": true,
-      "status": "APPROVED_WITH_SPECIFIC_CONDITIONS"
+      "status": "APPROVED_WITH_SPECIFIC_CONDITIONS",
+      "evidenceHashes": [
+        {
+          "url": "https://registr.dopravniinfo.cz/cs/sources/cz-ndic_d2-common-pull/",
+          "sha256": "a1e75d8276ab94a5962c6b1af2c8999fc9a1ce7681ec7f453545443ec7af9dd6",
+          "checkedAt": "2026-12-03T01:40:19.624Z",
+          "bytes": 19800
+        },
+        {
+          "url": "https://mobilitydata.rsd.cz/",
+          "sha256": "1d7dc4e8f0241743445869b17906b6085e89c133121684f15df3c17892bb6cb7",
+          "checkedAt": "2026-12-03T01:40:19.624Z",
+          "bytes": 36227
+        }
+      ]
     },
     {
       "id": "legal-sukl",
