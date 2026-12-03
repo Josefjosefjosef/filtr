@@ -141,6 +141,59 @@ export function stagingFetchComplete(audit, apiOutage) {
   return audit?.fetchComplete === true && apiOutage !== true;
 }
 
+/**
+ * When Advertiser Lookup fails after retries but a prior staging snapshot still
+ * has advertisers, carry those rows forward instead of failing the whole fetch.
+ * Never invent advertisers. Never treat the carry as a complete live lookup
+ * (ENDED inference stays blocked via fetchComplete=false / incompleteStreams).
+ *
+ * @param {{ liveOk: boolean, liveReason?: string|null, liveRecords?: array, priorAdvertisers?: array }} input
+ * @returns {{ advertisers: array, apiOutage: boolean, incompleteStream: string|null, advertiserSource: string, advertiserLiveOk: boolean }}
+ */
+export function resolveAdvertiserLookupWithLkg(input = {}) {
+  const liveOk = input.liveOk === true;
+  const liveRecords = Array.isArray(input.liveRecords) ? input.liveRecords : [];
+  const prior = Array.isArray(input.priorAdvertisers) ? input.priorAdvertisers : [];
+  const reason = String(input.liveReason || "unknown");
+  if (liveOk) {
+    return {
+      advertisers: liveRecords,
+      apiOutage: false,
+      incompleteStream: null,
+      advertiserSource: "live_lookup",
+      advertiserLiveOk: true,
+    };
+  }
+  if (prior.length > 0) {
+    return {
+      advertisers: prior.slice(),
+      apiOutage: false,
+      incompleteStream: "advertiser_lookup_lkg:" + reason,
+      advertiserSource: "prior_staging_lkg",
+      advertiserLiveOk: false,
+    };
+  }
+  return {
+    advertisers: [],
+    apiOutage: true,
+    incompleteStream: "advertiser_lookup:" + reason,
+    advertiserSource: "none",
+    advertiserLiveOk: false,
+  };
+}
+
+function readPriorStagingAdvertisers(stagingPath) {
+  try {
+    if (!fs.existsSync(stagingPath)) return [];
+    const raw = JSON.parse(fs.readFileSync(stagingPath, "utf8"));
+    if (raw && raw.apiOutage === true) return [];
+    const rows = Array.isArray(raw?.advertisers) ? raw.advertisers : [];
+    return rows.filter((r) => r && String(r.advertiserId || "").trim());
+  } catch {
+    return [];
+  }
+}
+
 export async function runCatalogSyncFetch(opts = {}) {
   const env = opts.env || process.env;
   const cfg = resolveCjApiConfig(env);
@@ -171,6 +224,9 @@ export async function runCatalogSyncFetch(opts = {}) {
   let links = [];
   let apiOutage = false;
   let emptyVerified = false;
+  let advertiserLiveOk = false;
+  const priorAdvertisers = readPriorStagingAdvertisers(stagingPath);
+  audit.priorStagingAdvertiserCount = priorAdvertisers.length;
 
   if (!execute) {
     audit.errors.push("dry_run_no_http");
@@ -193,11 +249,23 @@ export async function runCatalogSyncFetch(opts = {}) {
         audit,
         env,
       });
-      if (!adv.ok) {
+      const resolved = resolveAdvertiserLookupWithLkg({
+        liveOk: Boolean(adv.ok),
+        liveReason: adv.reason || null,
+        liveRecords: adv.records || [],
+        priorAdvertisers,
+      });
+      advertisers = resolved.advertisers;
+      advertiserLiveOk = resolved.advertiserLiveOk;
+      audit.advertiserSource = resolved.advertiserSource;
+      if (resolved.incompleteStream) {
+        audit.errors.push(resolved.incompleteStream);
+        if (!Array.isArray(audit.incompleteStreams)) audit.incompleteStreams = [];
+        audit.incompleteStreams.push(resolved.incompleteStream);
+      }
+      if (resolved.apiOutage) {
         apiOutage = true;
-        audit.errors.push("advertiser_lookup:" + adv.reason);
-      } else {
-        advertisers = adv.records;
+      } else if (adv.ok) {
         if (adv.emptySuccess) emptyVerified = true;
         audit.advertiserTotalMatched = adv.totalMatched;
         audit.advertiserUniqueIds = new Set(
@@ -208,6 +276,10 @@ export async function runCatalogSyncFetch(opts = {}) {
           audit.advertiserUniqueIds === Number(adv.records?.length || 0);
         audit.cjRelationshipStatusNote =
           "Advertiser Lookup returns relationship-status joined|notjoined only; ENDED is inferred when a prior managed/policy CID is absent from joined.";
+      } else {
+        audit.cjRelationshipStatusNote =
+          "Advertiser Lookup failed; carried prior staging advertisers. ENDED inference stays blocked (fetchComplete=false).";
+        audit.advertiserLkgCarried = priorAdvertisers.length;
       }
 
       // Confirm suspected ENDED CIDs (managed/policy leftover) via explicit ID lookup — never invent statuses.
@@ -215,7 +287,7 @@ export async function runCatalogSyncFetch(opts = {}) {
         .split(",")
         .map((s) => s.trim())
         .filter((s) => /^\d+$/.test(s));
-      if (confirmIds.length > 0 && !apiOutage) {
+      if (confirmIds.length > 0 && advertiserLiveOk && !apiOutage) {
         const conf = await fetchPagedXml({
           baseUrl: CJ_ADVERTISER_LOOKUP_BASE,
           queryBase:
@@ -275,8 +347,10 @@ export async function runCatalogSyncFetch(opts = {}) {
       });
       // V51.8: one link stream can fail transiently while the other succeeds with valid rows
       // (run 43855141956: 195 advertisers + 715 links still marked apiOutage). Fail-closed only
-      // when BOTH streams fail or advertiser lookup failed; otherwise mark incompleteStreams.
-      const incompleteStreams = [];
+      // when BOTH streams fail or advertiser lookup failed without LKG; otherwise mark incompleteStreams.
+      const incompleteStreams = Array.isArray(audit.incompleteStreams)
+        ? audit.incompleteStreams.slice()
+        : [];
       if (!lsCoupon.ok) {
         incompleteStreams.push("link_search_coupon:" + lsCoupon.reason);
         audit.errors.push("link_search_coupon:" + lsCoupon.reason);
@@ -299,7 +373,7 @@ export async function runCatalogSyncFetch(opts = {}) {
         audit.linkTotalMatchedText = lsText.ok ? lsText.totalMatched : null;
         audit.linkTotalMatched = links.length;
         audit.incompleteStreams = incompleteStreams;
-        audit.fetchComplete = incompleteStreams.length === 0 && !apiOutage;
+        audit.fetchComplete = incompleteStreams.length === 0 && !apiOutage && advertiserLiveOk;
         if (
           lsCoupon.ok &&
           lsCoupon.emptySuccess &&
