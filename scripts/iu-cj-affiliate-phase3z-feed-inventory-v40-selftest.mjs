@@ -154,6 +154,8 @@ const rejected = sanitizeFeedRow({
   currency: "CZK",
 });
 assert(rejected.language === null && rejected.advertiserCountry === null && rejected.currency === "CZK", "no invented feed locale");
+const naFeed = sanitizeFeedRow({ advertiserId: "9", language: "en", advertiserCountry: "NA", currency: "EUR" });
+assert(naFeed.language === "en" && naFeed.advertiserCountry === null && naFeed.currency === "EUR", "na is not advertiser country");
 
 console.log(
   JSON.stringify({
