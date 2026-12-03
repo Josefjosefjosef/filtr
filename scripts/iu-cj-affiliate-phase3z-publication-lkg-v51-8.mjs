@@ -1308,6 +1308,51 @@ export function computePublicGrowthBudget(prevPublicUnique, opts = {}) {
   };
 }
 
+function placedRowId(kind, row) {
+  const advertiserId = String(row && row.advertiserId || "");
+  const itemId = String(row && (row.productId || row.offerId) || "");
+  const variant = String(row && row.productVariant || "");
+  return kind + "\n" + advertiserId + "\n" + itemId + "\n" + variant;
+}
+
+/**
+ * Keep sectionKeys equal to sections that still contain the row.
+ * A growth trim can drop one placement and leave the other row listing it.
+ */
+export function reconcileSectionKeysToPlacedRows(doc) {
+  const placed = new Map();
+  for (const section of doc?.sections || []) {
+    const parent = section.sectionKey || "";
+    for (const kind of ["products", "coupons", "actions"]) {
+      for (const row of section[kind] || []) {
+        if (!row) continue;
+        const id = placedRowId(kind, row);
+        const own = row.sectionKey || parent;
+        if (!placed.has(id)) placed.set(id, []);
+        const list = placed.get(id);
+        if (own && !list.includes(own)) list.push(own);
+      }
+    }
+  }
+  for (const section of doc?.sections || []) {
+    const parent = section.sectionKey || "";
+    for (const kind of ["products", "coupons", "actions"]) {
+      for (const row of section[kind] || []) {
+        if (!row || !Array.isArray(row.sectionKeys)) continue;
+        const actual = placed.get(placedRowId(kind, row)) || [];
+        const own = row.sectionKey || parent;
+        const next = [];
+        if (own && actual.includes(own)) next.push(own);
+        for (const key of actual) {
+          if (key && !next.includes(key)) next.push(key);
+        }
+        row.sectionKeys = next;
+      }
+    }
+  }
+  return doc;
+}
+
 /**
  * Trim NEXT public doc so newly added identities respect growth budget.
  * Always keeps previously-LIVE public identities. Prefers preferredCurrency for new slots.
@@ -1436,6 +1481,7 @@ export function applyPublicGrowthBudget(nextDoc, prevDoc, opts = {}) {
   if (opts.attachDeferredNewKeys === true) {
     doc.publicGrowthBudget.deferredNewKeys = deferredNew;
   }
+  reconcileSectionKeysToPlacedRows(doc);
 
   return {
     doc,
