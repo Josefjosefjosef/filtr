@@ -8,6 +8,7 @@ import {
   SYNTHETIC_FIXTURE_MARKER,
   assessCouponTargetingForCzVisitors,
   assessProductAffiliateLink,
+  inferProductMarket,
   evaluateCouponCzPublish,
   evaluateProductBinding,
   validatePublicationCard,
@@ -57,6 +58,22 @@ const couponEval = evaluateCouponCzPublish({ bindingRow, scope, linkMeta: FIXTUR
 const refDate = new Date("2026-06-01T00:00:00Z");
 
 expect("fixture_coupon_cz_eligible", couponEval.czCouponPublishEligibility === "eligible");
+
+const czkMarket = inferProductMarket({
+  currency: "CZK",
+  affiliateClickUrl: "https://www.kqzyfj.com/click-101883843-1?url=https%3A%2F%2Fshop.example.com%2Fp%2F1",
+});
+expect("czk_currency_is_not_cz_market", czkMarket.market === "unknown" && czkMarket.source === "product_market_unverified");
+const ronMarket = inferProductMarket({
+  currency: "RON",
+  affiliateClickUrl: "https://www.kqzyfj.com/click-101883843-1?url=https%3A%2F%2Fshop.example.com%2Fp%2F1",
+});
+expect("ron_currency_is_not_ro_market", ronMarket.market === "unknown");
+const czHostMarket = inferProductMarket({
+  currency: "EUR",
+  affiliateClickUrl: "https://www.kqzyfj.com/click-101883843-1?url=https%3A%2F%2Fshop.example.cz%2Fp%2F1",
+});
+expect("cz_host_stays_cz_market", czHostMarket.market === "cz" && czHostMarket.source === "product_landing_host");
 
 const currencyTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "CZK" });
 expect(

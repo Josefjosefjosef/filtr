@@ -100,10 +100,7 @@ export function inferProductMarket(product) {
   if (host.endsWith(".ro")) return { market: "ro", source: "product_landing_host", host, currency };
   if (host.endsWith(".pl")) return { market: "pl", source: "product_landing_host", host, currency };
   if (host.includes("lelosi.ie")) return { market: "ie", source: "product_landing_host", host, currency };
-
-  if (currency === "CZK") return { market: "cz", source: "product_currency_czk", host, currency };
-  if (currency === "RON") return { market: "ro", source: "product_currency_ron", host, currency };
-  if (currency === "EUR" && host.includes("tierraverde.sk")) return { market: "sk", source: "product_landing_host", host, currency };
+  if (host.includes("tierraverde.sk")) return { market: "sk", source: "product_landing_host", host, currency };
 
   return { market: "unknown", source: "product_market_unverified", host, currency };
 }
@@ -1459,8 +1456,8 @@ function assessMarketFit(offerSignals, productMarket, linkId) {
     };
   }
 
-  if (productM === "cz" || productMarket.currency === "CZK") {
-    return { status: "pass", reason: "cz_landing_or_czk_currency", source: productMarket.source };
+  if (productM === "cz") {
+    return { status: "pass", reason: "cz_landing", source: productMarket.source };
   }
 
   if (productM === "unknown") {
