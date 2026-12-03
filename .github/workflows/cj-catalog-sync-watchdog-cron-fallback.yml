@@ -2,6 +2,7 @@
 # Observe-only /probe on schedule; authorized force dispatch only via workflow_dispatch.
 # Does NOT replace the GHA schedule-watch; CF worker remains the independent recovery path.
 # schedule-reregister: 2026-11-12T13:30Z — V51.8 autonomous readiness CF complement.
+# schedule-reregister: 2026-12-03T12:46Z — rebind complement after GHA catalog 09:17+12:17 UTC undelivered.
 name: CJ catalog-sync watchdog cron fallback
 
 on:
