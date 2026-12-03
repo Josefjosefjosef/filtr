@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+import { CJ_TRACKING_URL_SOURCE } from "./iu-cj-strict-tracking-url-source-v1.mjs";
 
 const TEMP = process.env.TEMP || process.env.TMP;
 const OUT = path.join(TEMP, "iu-v514-audit");
@@ -101,7 +102,8 @@ async function activateAffiliate(page) {
 }
 
 async function inventory(page) {
-  return page.evaluate(() => {
+  return page.evaluate((trackingSource) => {
+    const isTrackingUrl = (href) => new RegExp(trackingSource, "i").test(String(href || ""));
     const q = (sel) => Array.from(document.querySelectorAll(sel));
     const visible = (el) => {
       const r = el.getBoundingClientRect();
@@ -130,7 +132,7 @@ async function inventory(page) {
       const rel = a.getAttribute("rel") || "";
       return (
         /sponsored/i.test(rel) ||
-        /jdoqocy|tkqlhce|kqzyfj|dpbolvw|anrdoezrs|ftjcfx|pjatrk|click-101883843/i.test(href)
+        isTrackingUrl(href)
       );
     });
     const overflowX =
@@ -164,11 +166,12 @@ async function inventory(page) {
       })),
       bodyHasAffiliateTitle: /Vybrané služby a odkazy/i.test(document.body.innerText || ""),
     };
-  });
+  }, CJ_TRACKING_URL_SOURCE);
 }
 
 async function firstClickProbe(page) {
-  const candidate = await page.evaluate(() => {
+  const candidate = await page.evaluate((trackingSource) => {
+    const isTrackingUrl = (href) => new RegExp(trackingSource, "i").test(String(href || ""));
     const anchors = Array.from(document.querySelectorAll("a[href]"));
     const hit = anchors.find((a) => {
       const href = a.getAttribute("href") || "";
@@ -178,7 +181,7 @@ async function firstClickProbe(page) {
         r.width > 0 &&
         r.height > 0 &&
         (/sponsored/i.test(rel) ||
-          /jdoqocy|tkqlhce|kqzyfj|dpbolvw|anrdoezrs|ftjcfx|pjatrk|click-101883843/i.test(href))
+          isTrackingUrl(href))
       );
     });
     if (!hit) return null;
@@ -191,7 +194,7 @@ async function firstClickProbe(page) {
       inDom: true,
       visible: true,
     };
-  });
+  }, CJ_TRACKING_URL_SOURCE);
   if (!candidate) {
     return {
       status: "NOT_TESTED",

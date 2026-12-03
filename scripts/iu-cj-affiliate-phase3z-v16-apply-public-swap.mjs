@@ -120,9 +120,7 @@ export function patchCatalogJsRuntime(catalogJsText) {
     }
     function isCjUrl(u) {
       try {
-        var h = String(u || "").toLowerCase();
-        return /anrdoezrs\\.net|dpbolvw\\.net|kqzyfj\\.com|jdoqocy\\.com|tkqlhce\\.com|ftjcfx\\.com|lduhtrp\\.net|tqlkg\\.com/.test(h)
-          || /\\/click-\\d+-\\d+/.test(h);
+        return /^https:\\/\\/www\\.(anrdoezrs|jdoqocy|dpbolvw|kqzyfj|tkqlhce)\\.(com|net)\\/click-\\d+-\\d+/i.test(String(u || ""));
       } catch (_) { return false; }
     }
     for (var c = 0; c < IU_AFFILIATE_CATALOG.length; c++) {

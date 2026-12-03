@@ -83,6 +83,38 @@ assert(pending18?.classification === "PENDING_OBSERVATION", "18:17 stays pending
 assert(failedSlot.counts.hitOrDelayed === 0, "a failed run is not a hit");
 assert(failedSlot.watchResult === "FAIL", "a failed schedule slot fails the watch");
 
+const catchupOnly = [
+  {
+    id: 46366757415,
+    created_at: "2026-11-30T06:30:04Z",
+    conclusion: "success",
+    event: "workflow_dispatch",
+    display_title: "CATCHUP_DISPATCH_NOT_SCHEDULE 46366757415",
+  },
+];
+const duringBudget = classifyScheduleSlots(catchupOnly, new Date("2026-11-30T07:00:00.000Z"));
+const openSlot = duringBudget.slots.find((slot) => slot.hour === 6);
+assert(openSlot?.classification === "PENDING_OBSERVATION", "catch-up does not deliver an open slot");
+assert(openSlot?.runId == null, "catch-up run is not stored as the slot hit");
+const afterBudget = classifyScheduleSlots(catchupOnly, new Date("2026-11-30T10:00:00.000Z"));
+const missedSlot = afterBudget.slots.find((slot) => slot.hour === 6);
+assert(missedSlot?.classification === "SLOT_MISS", "catch-up does not close a missed slot");
+const withSchedule = classifyScheduleSlots(
+  [
+    {
+      id: 46328851681,
+      created_at: "2026-11-30T06:25:00Z",
+      conclusion: "success",
+      event: "schedule",
+    },
+    catchupOnly[0],
+  ],
+  new Date("2026-11-30T07:00:00.000Z")
+);
+const deliveredSlot = withSchedule.slots.find((slot) => slot.hour === 6);
+assert(deliveredSlot?.classification === "SLOT_HIT", "a schedule run still delivers the slot");
+assert(String(deliveredSlot?.runId) === "46328851681", "the schedule run is the recorded hit");
+
 console.log("PASS iu-cj-affiliate-phase3z-schedule-slot-watch-v42-selftest");
 console.log(
   JSON.stringify(
