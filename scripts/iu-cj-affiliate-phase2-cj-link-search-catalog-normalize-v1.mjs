@@ -78,6 +78,38 @@ function emptyOrNull(v) {
   return s ? s : null;
 }
 
+const NON_MARKET_VALUES = new Set([
+  "NULL",
+  "NONE",
+  "N/A",
+  "NA",
+  "UNKNOWN",
+  "UNDEFINED",
+  "CS",
+  "EN",
+  "EL",
+  "CZK",
+  "EUR",
+  "USD",
+  "GBP",
+  "PLN",
+  "HUF",
+  "RON",
+  "BGN",
+  "CHF",
+  "DKK",
+  "SEK",
+  "RSD",
+]);
+
+/** A literal null, a language code, or a currency is not a recorded market. A real list stays. */
+export function explicitRecordedMarket(value) {
+  const text = emptyOrNull(value);
+  if (!text) return null;
+  if (NON_MARKET_VALUES.has(text.toUpperCase())) return null;
+  return text;
+}
+
 function mapOfferType(link, kind) {
   if (kind === "coupon_coded") return OFFER_TYPE.coupon;
   if (kind === "candidate_discount_no_code") return OFFER_TYPE.auto_discount;
@@ -183,7 +215,7 @@ export function normalizeCjLinkToCatalogRecord(link, opts = {}) {
       network: OFFER_NETWORK.CJ,
       advertiserId: emptyOrNull(link.advertiserId),
       cjCid: emptyOrNull(link.advertiserId),
-      market: emptyOrNull(link.targetedCountries),
+      market: explicitRecordedMarket(link.targetedCountries),
       offerType,
       couponCode,
       productId: null,
@@ -237,7 +269,7 @@ export function normalizeCjLinkToCatalogRecord(link, opts = {}) {
     promotionType: emptyOrNull(link.promotionType),
     linkType: emptyOrNull(link.linkType),
     relationshipStatus: emptyOrNull(link.relationshipStatus),
-    targetedCountries: emptyOrNull(link.targetedCountries),
+    targetedCountries: explicitRecordedMarket(link.targetedCountries),
     assessmentBlockers: assessment.publishBlockers || [],
     blockers: [...new Set(blockers)],
   };
