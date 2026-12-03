@@ -687,6 +687,10 @@ export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
     explicitRefreshedCountry(refreshed.targetedCountries) ||
     explicitRefreshedCountry(card.country);
   const countryToken = String(countrySource ?? "").trim().toUpperCase();
+  const nextFeedId = refreshed.feedId != null && String(refreshed.feedId).trim() !== ""
+    ? refreshed.feedId
+    : card.feedId ?? null;
+  const nextFeedPresent = nextFeedId != null && String(nextFeedId).trim() !== "";
   const stamped = stampProductFetchClocks(
     {
       ...card,
@@ -696,8 +700,8 @@ export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
       availability: refreshed.availability != null ? refreshed.availability : card.availability,
       imageUrl: refreshed.imageUrl || card.imageUrl,
       affiliateUrl: refreshed.affiliateUrl || card.affiliateUrl,
-      feedId: refreshed.feedId != null ? refreshed.feedId : card.feedId ?? null,
-      feedIdStatus: refreshed.feedIdStatus || card.feedIdStatus || null,
+      feedId: nextFeedId,
+      feedIdStatus: nextFeedPresent ? "PROVIDED" : (refreshed.feedIdStatus || card.feedIdStatus || null),
       language: explicitRefreshedLanguage(refreshed.language != null ? refreshed.language : card.language),
       country,
     },

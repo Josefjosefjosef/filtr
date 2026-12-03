@@ -378,6 +378,15 @@ expect(
   naRefresh.card.country == null && naRefresh.card.countryUnknownReason === "AMBIGUOUS_TOKEN_NA" && naKeepsCountry.card.country === "DE" && naKeepsCountry.card.countryUnknownReason !== "AMBIGUOUS_TOKEN_NA" && naRefresh.card.currency === "EUR"
 );
 
+const keepKnownFeed = mergeRefreshedProductIntoCard(
+  { currentPrice: 10, currency: "EUR", feedId: "feed-9", feedIdStatus: "PROVIDED", language: "de" },
+  { currentPrice: 10, currency: "EUR", feedId: null, feedIdStatus: "NOT_PROVIDED", language: null, sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.NOT_PROVIDED },
+  "2026-11-03T12:00:00Z"
+);
+expect(
+  "refresh_without_feed_keeps_known_feed",
+  keepKnownFeed.card.feedId === "feed-9" && keepKnownFeed.card.feedIdStatus === "PROVIDED" && keepKnownFeed.card.language === "de"
+);
 expect("policy_defined", FRESHNESS_POLICY_V32.productPriceAvailabilityMs > 0);
 
 console.log(
