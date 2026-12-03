@@ -182,16 +182,67 @@ export function resolveAdvertiserLookupWithLkg(input = {}) {
   };
 }
 
-function readPriorStagingAdvertisers(stagingPath) {
+/**
+ * Read usable rows from a prior staging snapshot.
+ * A prior apiOutage=true must NOT discard successful streams (e.g. advertisers=198
+ * links=0, or advertisers=0 links=504) — those rows are the LKG carry source.
+ */
+function readPriorStagingSnapshot(stagingPath) {
   try {
-    if (!fs.existsSync(stagingPath)) return [];
+    if (!fs.existsSync(stagingPath)) {
+      return { advertisers: [], links: [] };
+    }
     const raw = JSON.parse(fs.readFileSync(stagingPath, "utf8"));
-    if (raw && raw.apiOutage === true) return [];
-    const rows = Array.isArray(raw?.advertisers) ? raw.advertisers : [];
-    return rows.filter((r) => r && String(r.advertiserId || "").trim());
+    const advertisers = (Array.isArray(raw?.advertisers) ? raw.advertisers : []).filter(
+      (r) => r && String(r.advertiserId || "").trim(),
+    );
+    const links = (Array.isArray(raw?.links) ? raw.links : []).filter(
+      (r) => r && String(r.linkId || r.id || "").trim(),
+    );
+    return { advertisers, links, priorApiOutage: raw?.apiOutage === true };
   } catch {
-    return [];
+    return { advertisers: [], links: [] };
   }
+}
+
+/**
+ * When BOTH link streams fail after retries but prior staging still has links,
+ * carry those rows forward. Never invent click URLs. fetchComplete stays false.
+ *
+ * @param {{ couponOk: boolean, textOk: boolean, couponReason?: string|null, textReason?: string|null, liveLinks?: array, priorLinks?: array }} input
+ */
+export function resolveLinkSearchWithLkg(input = {}) {
+  const couponOk = input.couponOk === true;
+  const textOk = input.textOk === true;
+  const liveLinks = Array.isArray(input.liveLinks) ? input.liveLinks : [];
+  const prior = Array.isArray(input.priorLinks) ? input.priorLinks : [];
+  const couponReason = String(input.couponReason || "unknown");
+  const textReason = String(input.textReason || "unknown");
+  if (couponOk || textOk) {
+    return {
+      links: liveLinks,
+      apiOutage: false,
+      incompleteStream: null,
+      linkSource: "live_link_search",
+      linkLiveOk: true,
+    };
+  }
+  if (prior.length > 0) {
+    return {
+      links: prior.slice(),
+      apiOutage: false,
+      incompleteStream: "link_search_lkg:coupon=" + couponReason + ";text=" + textReason,
+      linkSource: "prior_staging_lkg",
+      linkLiveOk: false,
+    };
+  }
+  return {
+    links: [],
+    apiOutage: true,
+    incompleteStream: "link_search_both:coupon=" + couponReason + ";text=" + textReason,
+    linkSource: "none",
+    linkLiveOk: false,
+  };
 }
 
 export async function runCatalogSyncFetch(opts = {}) {
@@ -225,8 +276,13 @@ export async function runCatalogSyncFetch(opts = {}) {
   let apiOutage = false;
   let emptyVerified = false;
   let advertiserLiveOk = false;
-  const priorAdvertisers = readPriorStagingAdvertisers(stagingPath);
+  let linkLiveOk = false;
+  const priorSnap = readPriorStagingSnapshot(stagingPath);
+  const priorAdvertisers = priorSnap.advertisers;
+  const priorLinks = priorSnap.links;
   audit.priorStagingAdvertiserCount = priorAdvertisers.length;
+  audit.priorStagingLinkCount = priorLinks.length;
+  if (priorSnap.priorApiOutage) audit.priorStagingHadApiOutage = true;
 
   if (!execute) {
     audit.errors.push("dry_run_no_http");
@@ -347,7 +403,7 @@ export async function runCatalogSyncFetch(opts = {}) {
       });
       // V51.8: one link stream can fail transiently while the other succeeds with valid rows
       // (run 43855141956: 195 advertisers + 715 links still marked apiOutage). Fail-closed only
-      // when BOTH streams fail or advertiser lookup failed without LKG; otherwise mark incompleteStreams.
+      // when BOTH streams fail without prior-link LKG, or advertiser lookup failed without LKG.
       const incompleteStreams = Array.isArray(audit.incompleteStreams)
         ? audit.incompleteStreams.slice()
         : [];
@@ -359,38 +415,58 @@ export async function runCatalogSyncFetch(opts = {}) {
         incompleteStreams.push("link_search_text:" + lsText.reason);
         audit.errors.push("link_search_text:" + lsText.reason);
       }
-      if (!lsCoupon.ok && !lsText.ok) {
-        apiOutage = true;
-      }
+      let liveLinks = [];
       if (lsCoupon.ok || lsText.ok) {
         const byId = new Map();
         for (const L of [...(lsCoupon.ok ? lsCoupon.records : []), ...(lsText.ok ? lsText.records : [])]) {
           const lid = String(L.linkId || L.id || "");
           if (lid && !byId.has(lid)) byId.set(lid, L);
         }
-        links = [...byId.values()];
+        liveLinks = [...byId.values()];
         audit.linkTotalMatchedCoupon = lsCoupon.ok ? lsCoupon.totalMatched : null;
         audit.linkTotalMatchedText = lsText.ok ? lsText.totalMatched : null;
-        audit.linkTotalMatched = links.length;
-        audit.incompleteStreams = incompleteStreams;
-        audit.fetchComplete = incompleteStreams.length === 0 && !apiOutage && advertiserLiveOk;
-        if (
-          lsCoupon.ok &&
-          lsCoupon.emptySuccess &&
-          lsText.ok &&
-          lsText.emptySuccess &&
-          emptyVerified
-        ) {
-          audit.errors.push("empty_result_verified_both");
-        } else if (
-          links.length === 0 &&
-          ((lsCoupon.ok && (lsCoupon.totalMatched || 0) > 0) ||
-            (lsText.ok && (lsText.totalMatched || 0) > 0))
-        ) {
-          apiOutage = true;
-          audit.errors.push("link_search_empty_but_total_matched");
-        }
       }
+      const linkResolved = resolveLinkSearchWithLkg({
+        couponOk: Boolean(lsCoupon.ok),
+        textOk: Boolean(lsText.ok),
+        couponReason: lsCoupon.reason || null,
+        textReason: lsText.reason || null,
+        liveLinks,
+        priorLinks,
+      });
+      links = linkResolved.links;
+      linkLiveOk = linkResolved.linkLiveOk;
+      audit.linkSource = linkResolved.linkSource;
+      audit.linkTotalMatched = links.length;
+      if (linkResolved.incompleteStream && !linkResolved.linkLiveOk) {
+        incompleteStreams.push(linkResolved.incompleteStream);
+        audit.errors.push(linkResolved.incompleteStream);
+      }
+      if (linkResolved.apiOutage) {
+        apiOutage = true;
+      } else if (!linkResolved.linkLiveOk) {
+        audit.linkLkgCarried = priorLinks.length;
+      }
+      if (
+        lsCoupon.ok &&
+        lsCoupon.emptySuccess &&
+        lsText.ok &&
+        lsText.emptySuccess &&
+        emptyVerified
+      ) {
+        audit.errors.push("empty_result_verified_both");
+      } else if (
+        linkLiveOk &&
+        links.length === 0 &&
+        ((lsCoupon.ok && (lsCoupon.totalMatched || 0) > 0) ||
+          (lsText.ok && (lsText.totalMatched || 0) > 0))
+      ) {
+        apiOutage = true;
+        audit.errors.push("link_search_empty_but_total_matched");
+      }
+      audit.incompleteStreams = incompleteStreams;
+      audit.fetchComplete =
+        incompleteStreams.length === 0 && !apiOutage && advertiserLiveOk && linkLiveOk;
 
       // Optional targeted probe (comma-separated CIDs) — all link types, no invented URLs.
       const probeIds = String(env.IU_CJ_SYNC_PROBE_ADVERTISER_IDS || "")

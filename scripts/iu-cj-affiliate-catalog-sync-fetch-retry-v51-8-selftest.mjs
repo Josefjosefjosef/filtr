@@ -4,7 +4,10 @@
  * No live CJ HTTP; exercises retry classification + outage decision rules.
  */
 import assert from "node:assert/strict";
-import { resolveAdvertiserLookupWithLkg } from "./iu-cj-affiliate-catalog-sync-fetch-v1.mjs";
+import {
+  resolveAdvertiserLookupWithLkg,
+  resolveLinkSearchWithLkg,
+} from "./iu-cj-affiliate-catalog-sync-fetch-v1.mjs";
 
 function isRetryableFetchFailure(res) {
   if (!res) return true;
@@ -109,6 +112,45 @@ assert.equal(liveOk.advertiserLiveOk, true);
 assert.equal(liveOk.advertisers[0].advertiserId, "999");
 assert.equal(liveOk.incompleteStream, null);
 
+// Catchup 47029319014 shape: advertisers live OK, both link streams fail, prior links exist.
+const linksNoLkg = resolveLinkSearchWithLkg({
+  couponOk: false,
+  textOk: false,
+  couponReason: "http_503",
+  textReason: "http_503",
+  liveLinks: [],
+  priorLinks: [],
+});
+assert.equal(linksNoLkg.apiOutage, true, "both link streams fail without LKG → apiOutage");
+assert.equal(linksNoLkg.linkSource, "none");
+
+const linksWithLkg = resolveLinkSearchWithLkg({
+  couponOk: false,
+  textOk: false,
+  couponReason: "http_503",
+  textReason: "network_error",
+  liveLinks: [],
+  priorLinks: [{ linkId: "L1" }, { linkId: "L2" }],
+});
+assert.equal(linksWithLkg.apiOutage, false, "prior staging links clear apiOutage");
+assert.equal(linksWithLkg.linkSource, "prior_staging_lkg");
+assert.equal(linksWithLkg.linkLiveOk, false);
+assert.equal(linksWithLkg.links.length, 2);
+assert.ok(String(linksWithLkg.incompleteStream || "").startsWith("link_search_lkg:"));
+
+const linksPartialLive = resolveLinkSearchWithLkg({
+  couponOk: false,
+  textOk: true,
+  couponReason: "http_503",
+  textReason: "complete",
+  liveLinks: [{ linkId: "T1" }],
+  priorLinks: [{ linkId: "OLD" }],
+});
+assert.equal(linksPartialLive.apiOutage, false);
+assert.equal(linksPartialLive.linkSource, "live_link_search");
+assert.equal(linksPartialLive.linkLiveOk, true);
+assert.equal(linksPartialLive.links[0].linkId, "T1");
+
 console.log(
   JSON.stringify({
     IU_CJ_FETCH_RETRY_PARTIAL_OUTAGE_SELFTEST: "PASS",
@@ -116,5 +158,7 @@ console.log(
     partialFetchComplete: partial.fetchComplete,
     advertiserLkgClearsOutage: withLkg.apiOutage === false,
     advertiserNoLkgOutage: noLkg.apiOutage === true,
+    linkLkgClearsOutage: linksWithLkg.apiOutage === false,
+    linkNoLkgOutage: linksNoLkg.apiOutage === true,
   })
 );
