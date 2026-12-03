@@ -94,6 +94,17 @@ assert.equal(buildSectionShardDoc(missingShardSrc, fixture.sections[0]).ok, fals
 assert.equal(buildSectionShardDoc({ ...fixture, ok: false }, fixture.sections[0]).ok, false);
 assert.equal(shard.generationId, fixture.snapshotId);
 assert.equal(verifyDocContentSha256(shard).ok, true);
+const unknownShard = buildSectionShardDoc(fixture, {
+  sectionKey: "aff-test",
+  products: [
+    { title: "Euro", freshnessStatus: "FETCH_RECENT_SOURCE_AGE_UNKNOWN", currency: "EUR" },
+    { title: "Fresh", freshnessStatus: "SOURCE_FRESH", sourceFreshLabelForbidden: false, currency: "CZK" },
+  ],
+});
+assert.equal(unknownShard.sections[0].products[0].sourceFreshLabelForbidden, true);
+assert.equal(unknownShard.sections[0].products[0].currency, "EUR");
+assert.equal(unknownShard.sections[0].products[1].sourceFreshLabelForbidden, false);
+assert.equal(unknownShard.sections[0].products[1].currency, "CZK");
 
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "iu-cj-pages-shards-"));
 const written = writePagesShards(fixture, tmpRoot, { pretty: false });
