@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import {
   PUB_STATE,
   classifyOfferPublicationState,
+  marketAllowsCzechRepublic,
   reconcilePartners,
   buildReadinessFromLiveBundles,
   emptyPublicationReadinessDoc,
@@ -143,6 +144,10 @@ expect("duplicate", c4.state === PUB_STATE.DUPLICATE);
   });
   expect("future_not_ready", f1.publicationReady !== true && (f1.reasons || []).includes("future_start"));
   expect("foreign_market_blocked", f2.publicationReady !== true && (f2.reasons || []).includes("market_not_targeting_cz"));
+expect("null_token_unknown", marketAllowsCzechRepublic("NULL") === null);
+expect("language_token_unknown", marketAllowsCzechRepublic("cs") === null && marketAllowsCzechRepublic("EN") === null);
+expect("cz_still_allowed", marketAllowsCzechRepublic("CZ, SK") === true);
+expect("de_still_blocked", marketAllowsCzechRepublic("DE") === false);
   expect("cz_market_ready", f3.state === PUB_STATE.PUBLICATION_READY);
   const missingMarket = {
     ...goodCoupon,
