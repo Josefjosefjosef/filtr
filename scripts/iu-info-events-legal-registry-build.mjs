@@ -14,9 +14,9 @@ const OUT = path.join(REPO, "projects/data/info_events/legal_source_registry.jso
 const SRC = path.join(REPO, "projects/data/info_events/source_registry.json");
 const NKOD_INV = path.join(REPO, "docs/info-system-v1/13-nkod-deep-dive-inventory.json");
 
-const NOW = "2026-07-20T10:00:00.000Z";
-const REAUDIT_DUE = "2026-10-18T00:00:00.000Z";
-const RECORD_VERSION = "2026-07-20.phase2.1";
+const NOW = "2026-12-03T01:40:00.000Z";
+const REAUDIT_DUE = "2027-03-03T00:00:00.000Z";
+const RECORD_VERSION = "2026-12-03.phase2.reaudit";
 
 const ATTR = {
   gov_link_only: {
