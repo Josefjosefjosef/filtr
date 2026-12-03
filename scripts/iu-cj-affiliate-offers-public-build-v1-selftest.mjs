@@ -16,6 +16,7 @@ import {
   validateOffersPublicPayload,
   publicProductFromEvidence,
   explicitProductCountry,
+  explicitProductLanguage,
 } from "./iu-cj-affiliate-offers-public-build-v1.mjs";
 import { normalizeCjLinkSearchXmlToCatalog } from "./iu-cj-affiliate-phase2-cj-link-search-catalog-normalize-v1.mjs";
 import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
@@ -77,6 +78,11 @@ expect("explicit_cz", explicitProductCountry("cz") === "CZ");
 expect("list_is_not_one_country", explicitProductCountry("CZ, SK") === null);
 expect("region_is_not_country", explicitProductCountry("EU") === null);
 expect("currency_code_is_not_country", explicitProductCountry("CZK") === null);
+expect("czech_language_is_not_country", explicitProductCountry("cs") === null);
+expect("english_is_not_country", explicitProductCountry("en") === null);
+expect("german_country_stays", explicitProductCountry("de") === "DE");
+expect("explicit_language_cs", explicitProductLanguage("CS") === "cs");
+expect("currency_is_not_language", explicitProductLanguage("EUR") === null);
 
 const explicitCountry = publicProductFromEvidence(
   { productId: "P2", title: "Test", price: 10, currency: "EUR", targetedCountries: "CZ" },
@@ -88,6 +94,14 @@ const manyCountries = publicProductFromEvidence(
   { affiliateUrl: "https://www.kqzyfj.com/click-101883843-1", partnerMapping: {} }
 );
 expect("many_targets_stay_blank", manyCountries.country === null);
+const languageNotCountry = publicProductFromEvidence(
+  { productId: "P4", title: "Test", price: 10, currency: "EUR", language: "cs", targetedCountries: "cs" },
+  { affiliateUrl: "https://www.kqzyfj.com/click-101883843-1", partnerMapping: {} }
+);
+expect(
+  "language_stays_off_country",
+  languageNotCountry.language === "cs" && languageNotCountry.country === null && languageNotCountry.currency === "EUR"
+);
 
 expect(
   "cj_url_gate",
