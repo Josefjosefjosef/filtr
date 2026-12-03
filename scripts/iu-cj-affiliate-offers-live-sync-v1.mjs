@@ -421,6 +421,34 @@ export const OFFER_CROSS_CATEGORY_RULES = [
   { sectionKey: "aff-ubytovani-hotely", re: /\b(hotel|ubytov[aá]n|accommodation|booking\.com)\b/i },
 ];
 
+
+export const EMPTY_NAV_SECTION_KEYS = Object.freeze([
+  "aff-letenky-letecka-doprava",
+  "aff-cestovni-pojisteni",
+  "aff-finance",
+  "aff-energie-uspor",
+  "aff-tv-streamovani",
+  "aff-realitni-kancelare",
+  "aff-reality-nemovitosti",
+]);
+
+export function ensureEmptyNavigationSections(bySection) {
+  for (const sectionKey of EMPTY_NAV_SECTION_KEYS) {
+    if (bySection.has(sectionKey)) continue;
+    bySection.set(sectionKey, {
+      sectionKey,
+      partnerSlug: null,
+      partnerName: null,
+      advertiserId: null,
+      coupons: [],
+      actions: [],
+      products: [],
+      seenOfferIds: new Set(),
+      seenProductKeys: new Set(),
+    });
+  }
+}
+
 export function resolveOfferSectionKeys({ primarySection, text, allowCrossCategory = true } = {}) {
   const keys = [];
   const add = (k) => {
@@ -1337,6 +1365,8 @@ export function buildOffersPublicFromStaging(opts = {}) {
     }
     if (!placed) bump("product_unplaced");
   }
+
+  ensureEmptyNavigationSections(bySection);
 
   const sections = [];
   const offerIdSections = new Map();
