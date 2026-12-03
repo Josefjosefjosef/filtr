@@ -54,6 +54,17 @@ const decomp = decomposeDeclaredProductCounts([
 assert(decomp.declaredProductCountSum === 250, "declared sum includes duplicate feed metadata");
 assert(decomp.duplicateFeedKeys === 1, "duplicate feed key");
 assert(decomp.byCurrency.CZK === 200, "czk");
+assert(decomp.byAdvertiserCountry.CZ === 200, "advertiser country CZ");
+assert(decomp.byAdvertiserCountry.DE === 50, "advertiser country DE");
+assert(decomp.byCountry == null, "advertiser country is not a product country");
+const locale = decomposeDeclaredProductCounts([
+  { advertiserId: "a", adId: "9", productCount: 7, currency: "CZK", language: "cs", advertiserCountry: "cs" },
+  { advertiserId: "b", adId: "8", productCount: 3, currency: "EUR", language: "en" },
+]);
+assert(locale.byAdvertiserCountry.UNKNOWN === 10, "a language code is not an advertiser country");
+assert(locale.byAdvertiserCountry.CS == null, "cs stays out of the country bucket");
+assert(locale.byAdvertiserCountry.EN == null, "en stays out of the country bucket");
+assert(locale.byCountry == null, "no product country bucket");
 
 const miss = buildMissingFeedPartnersAudit({
   funnelPartners: [
