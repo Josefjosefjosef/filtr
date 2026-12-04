@@ -337,9 +337,11 @@ assert(remGate.ok === true, "oos remediation does not trip shrinkage");
 assert(remGate.oosRemediationRemoved === 1, "oos remediation counted");
 
 const holdDoc = JSON.parse(JSON.stringify(prevWithOos));
+holdDoc.sections[0].products[0].publishable = true;
 const held = applyAvailabilityPublicationHolds(holdDoc);
 assert(held.held === 1, "apply holds oos");
 assert(holdDoc.sections[0].products[0].publicationReady === false, "oos not ready after hold");
+assert(holdDoc.sections[0].products[0].publishable === false, "oos hold clears publishable");
 
 // Availability change across runs: in_stock → out_of_stock must HOLD
 const becameOos = mergeIntoDurableCatalog(oosMerge.doc, [
