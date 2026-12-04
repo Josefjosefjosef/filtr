@@ -87,6 +87,23 @@ export function classifySourceCurrentHonesty(p, nowMs = Date.now(), policy = FRE
   };
 }
 
+/** A coupon or action that says SOURCE_FRESH without a source time is not current. */
+export function classifyOfferCurrentClaim(row) {
+  const claimed = row && row.freshnessStatus != null ? String(row.freshnessStatus) : null;
+  const claimsCurrent = claimed != null && CURRENT_CLAIMS.has(claimed);
+  const source = row && row.sourceUpdatedAt != null ? String(row.sourceUpdatedAt).trim() : "";
+  const forbidden = row && row.sourceFreshLabelForbidden === true;
+  const proved = claimsCurrent && source !== "" && !forbidden;
+  const reasons = [];
+  if (claimsCurrent && !proved) reasons.push("CLAIMED_CURRENT_WITHOUT_AUTHORITATIVE_SOURCE");
+  return {
+    claimedStatus: claimed,
+    sourceCurrent: proved,
+    dishonest: reasons.length > 0,
+    reasons,
+  };
+}
+
 function* iterProducts(doc) {
   for (const sec of doc?.sections || []) {
     for (const p of sec.products || []) yield { sec, p };
@@ -138,6 +155,21 @@ export function auditSourceCurrentHonesty(doc, opts = {}) {
       if (sample.length < sampleLimit) sample.push({ key: h.key, reasons: h.reasons, claimed: h.claimedStatus });
     }
   }
+  counts.offers = 0;
+  counts.offerSourceCurrent = 0;
+  counts.offerDishonest = 0;
+  for (const sec of doc?.sections || []) {
+    const offers = [...(sec.coupons || []), ...(sec.actions || [])];
+    for (const row of offers) {
+      counts.offers += 1;
+      const claim = classifyOfferCurrentClaim(row);
+      if (claim.sourceCurrent) counts.offerSourceCurrent += 1;
+      if (claim.dishonest) {
+        counts.offerDishonest += 1;
+        for (const reason of claim.reasons) byReason[reason] = (byReason[reason] || 0) + 1;
+      }
+    }
+  }
   const pct = counts.products > 0 ? Math.round((counts.sourceCurrent / counts.products) * 10000) / 100 : 0;
   return {
     schema: SOURCE_CURRENT_AUDIT_SCHEMA,
@@ -149,7 +181,7 @@ export function auditSourceCurrentHonesty(doc, opts = {}) {
     // FETCH_RECENT_SOURCE_AGE_UNKNOWN is verified-recent, never CURRENT.
     verifiedRecentNotCurrent: counts.fetchRecentSourceAgeUnknown,
     byReason,
-    honest: counts.dishonest === 0,
+    honest: counts.dishonest === 0 && counts.offerDishonest === 0,
     sourceCurrentProven: counts.sourceCurrent > 0,
     sample,
     note:
