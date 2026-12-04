@@ -8,6 +8,7 @@ export const PRODUCT_FUNNEL_SCHEMA = "iu-cj-affiliate-phase3z-product-funnel-v46
 export const FUNNEL_EXCLUDE = Object.freeze({
   NO_FEED: "NO_FEED",
   PRODUCT_API_EMPTY: "PRODUCT_API_EMPTY_OR_NO_ACCESS",
+  FETCH_NOT_PROVEN: "FETCH_NOT_PROVEN",
   FETCHED_NOT_READY: "FETCHED_BUT_NOT_PUBLICATION_READY",
   NO_CATEGORY: "NO_CATEGORY_SECTION",
   PRESENTATION_BUDGET: "VALID_NOT_PUBLISHED_PRESENTATION_BUDGET",
@@ -115,10 +116,15 @@ export function buildProductFunnelDocument(opts = {}) {
     const publishedOcc = pub?.occurrences != null ? Number(pub.occurrences) : 0;
     const publishedUnique = pub?.unique != null ? Number(pub.unique) : 0;
 
+    const provenComplete = fm?.fetchComplete === true || cp?.lastComplete === true;
     let excludeReason = null;
     if (!hasFeed) excludeReason = FUNNEL_EXCLUDE.NO_FEED;
     else if (publishedOcc <= 0) {
-      if (fetched === 0 && (total === 0 || total == null)) excludeReason = FUNNEL_EXCLUDE.PRODUCT_API_EMPTY;
+      const countsAbsent = fetched == null && total == null;
+      const zeroWithoutTotal = fetched === 0 && total == null;
+      const zeroPairUnproven = fetched === 0 && total === 0 && !provenComplete;
+      if (countsAbsent || zeroWithoutTotal || zeroPairUnproven) excludeReason = FUNNEL_EXCLUDE.FETCH_NOT_PROVEN;
+      else if (fetched === 0 && total === 0 && provenComplete) excludeReason = FUNNEL_EXCLUDE.PRODUCT_API_EMPTY;
       else if ((fetched || 0) > 0 && (ready == null || ready === 0)) excludeReason = FUNNEL_EXCLUDE.FETCHED_NOT_READY;
       else if ((ready || 0) > 0 && publishedOcc <= 0) excludeReason = FUNNEL_EXCLUDE.PRESENTATION_BUDGET;
       else excludeReason = FUNNEL_EXCLUDE.NOT_IN_OFFERS;
