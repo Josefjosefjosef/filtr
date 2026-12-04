@@ -16,6 +16,8 @@ import {
   resolveOfferSectionKeys,
   resolveProductLocaleFields,
   feedLanguageIndex,
+  withScopedFeedLocale,
+  backfillPublicProductLocales,
   toPublicProductCard,
   runOffersLiveSync,
   sampleProductsForManagedPartners,
@@ -654,6 +656,53 @@ function expect(name, cond) {
     "aff-moda"
   );
   expect("public_card_locale_blank", blank && blank.language == null && blank.country == null);
+
+  const scoped = withScopedFeedLocale(
+    { feedId: null, language: null, country: null },
+    ["10"],
+    idx
+  );
+  expect("scoped_feed_stamps_id", scoped.feedId === "10" && scoped.feedIdStatus === "PROVIDED");
+  expect("scoped_feed_stamps_lang", scoped.language === "cs" && scoped.country == null);
+  const multi = withScopedFeedLocale({ feedId: null }, ["10", "11"], idx);
+  expect("scoped_feed_rejects_multi", multi.feedId == null && multi.language == null);
+  const fromCardIdx = toPublicProductCard(
+    {
+      publicationReady: true,
+      affiliateUrl: goodUrl,
+      imageUrl: "https://example.com/p.jpg",
+      currentPrice: 10,
+      currency: "CZK",
+      productId: "3",
+      advertiserId: "9",
+      feedId: "10",
+      title: "t3",
+      description: "d3",
+    },
+    "aff-moda",
+    idx
+  );
+  expect("public_card_feed_lang_index", fromCardIdx && fromCardIdx.language === "cs");
+
+  const doc = {
+    sections: [
+      {
+        sectionKey: "aff-moda",
+        products: [
+          { productId: "a", feedId: "10", language: null },
+          { productId: "b", feedId: "10", language: "en" },
+          { productId: "c", feedId: null, language: null },
+          { productId: "d", feedId: "999", language: null },
+        ],
+      },
+    ],
+  };
+  const filled = backfillPublicProductLocales(doc, idx);
+  expect("backfill_filled_one", filled.filled === 1);
+  expect("backfill_sets_lang", doc.sections[0].products[0].language === "cs");
+  expect("backfill_keeps_explicit", doc.sections[0].products[1].language === "en");
+  expect("backfill_skips_no_feed", doc.sections[0].products[2].language == null);
+  expect("backfill_skips_unknown_feed", doc.sections[0].products[3].language == null);
 }
 
 {

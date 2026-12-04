@@ -176,6 +176,7 @@ function explicitAdvertiserCountry(raw) {
   const code = String(raw || "").trim().toUpperCase();
   if (!/^[A-Z]{2}$/.test(code)) return "UNKNOWN";
   if (LANGUAGE_ONLY_CODES.has(code)) return "UNKNOWN";
+  if (code === "NA") return "UNKNOWN";
   return code;
 }
 
