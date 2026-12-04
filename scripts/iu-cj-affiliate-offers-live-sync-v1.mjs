@@ -19,6 +19,7 @@ import {
   classifyOfferPublicationState,
   PUB_STATE,
 } from "./iu-cj-affiliate-phase3d-complete-validation-v1.mjs";
+import { applyRetainedOffers } from "./iu-cj-offer-retention-guard-v1.mjs";
 import {
   OFFERS_SCHEMA,
   OFFERS_PUBLIC_REL,
@@ -2928,6 +2929,8 @@ export async function runOffersLiveSync(opts = {}) {
   // Render-time + sync-time expiry / stale price hide
   const freshApplied = applyFreshnessToOffersDocument(doc, { nowMs: Date.now() });
   doc = freshApplied.doc;
+  const offerRetention = applyRetainedOffers(doc, prevPublic, staging, Date.now());
+  doc = offerRetention.doc;
 
   // V36: single authoritative stamp + counts derived from final published occurrences.
   const reconciled = reconcilePublishedProductEvidence({
