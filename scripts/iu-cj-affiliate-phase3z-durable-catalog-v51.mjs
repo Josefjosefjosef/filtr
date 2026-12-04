@@ -612,6 +612,7 @@ export function applyAvailabilityPublicationHolds(doc, opts = {}) {
       if (p.publicationEligibility === PUBLICATION_ELIGIBILITY.PUBLICATION_BLOCKED) continue;
       p.publicationEligibility = PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD;
       p.publicOffer = false;
+      p.publishable = false;
       p.lkgPublicHold = true;
       p.hideAsCurrent = true;
       p.publicationReady = false;
