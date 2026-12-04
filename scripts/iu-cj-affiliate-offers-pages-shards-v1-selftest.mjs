@@ -12,6 +12,7 @@ import {
   buildPagesLeanDoc,
   buildSectionShardDoc,
   estimateLoadPath,
+  packSectionIntoPageShards,
   writePagesShards,
   verifyPagedCatalogTree,
   verifyDocContentSha256,
@@ -168,6 +169,46 @@ const fatEst = estimateLoadPath(fatDoc, { softMaxBytes: 200_000 });
 assert.ok(fatEst.maxShardBytes <= 200_000, "paged shards must stay under soft max");
 assert.ok(fatEst.shardCount >= 2, "fat section must split into pages");
 assert.equal(fatEst.architectureSafeFor5k, true);
+const onceCoupon = {
+  couponCode: "ONCE",
+  publicationReady: true,
+  affiliateUrl: "https://www.example.com/click",
+  partnerName: "Fixture",
+};
+const onceAction = {
+  actionId: "a1",
+  publicationReady: true,
+  affiliateUrl: "https://www.example.com/action",
+};
+const pagedOffers = packSectionIntoPageShards(
+  fatDoc,
+  {
+    sectionKey: "aff-fat",
+    coupons: [onceCoupon],
+    actions: [onceAction],
+    products: fatProducts,
+  },
+  { softMaxBytes: 200_000 }
+);
+assert.ok(pagedOffers.length >= 2, "coupon section splits");
+assert.equal(pagedOffers[0].doc.sections[0].coupons.length, 1);
+assert.equal(pagedOffers[0].doc.sections[0].actions.length, 1);
+assert.equal(pagedOffers[0].doc.sections[0].coupons[0].couponCode, "ONCE");
+for (const page of pagedOffers.slice(1)) {
+  assert.equal(page.doc.sections[0].coupons.length, 0, "later page has no coupons");
+  assert.equal(page.doc.sections[0].actions.length, 0, "later page has no actions");
+}
+const pagedProductCount = pagedOffers.reduce((sum, page) => sum + page.doc.sections[0].products.length, 0);
+assert.equal(pagedProductCount, fatProducts.length, "products stay complete");
+const emptyOffers = packSectionIntoPageShards(fatDoc, {
+  sectionKey: "aff-empty-offers",
+  coupons: [onceCoupon],
+  actions: [onceAction],
+  products: [],
+});
+assert.equal(emptyOffers.length, 1);
+assert.equal(emptyOffers[0].doc.sections[0].coupons.length, 1);
+assert.equal(emptyOffers[0].doc.sections[0].actions.length, 1);
 
 assert.ok(offersJs.includes("OFFERS_SECTION_BASE"));
 assert.ok(offersJs.includes("OFFERS_PAGES_LEAN_PATH"));
