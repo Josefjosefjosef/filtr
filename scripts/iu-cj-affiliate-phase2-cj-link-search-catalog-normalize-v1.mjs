@@ -106,8 +106,11 @@ const NON_MARKET_VALUES = new Set([
 export function explicitRecordedMarket(value) {
   const text = emptyOrNull(value);
   if (!text) return null;
-  if (NON_MARKET_VALUES.has(text.toUpperCase())) return null;
-  return text;
+  const parts = text.split(/[,;/|]+/).map((part) => part.trim()).filter(Boolean);
+  const kept = parts.filter((part) => !NON_MARKET_VALUES.has(part.toUpperCase()));
+  if (kept.length === 0) return null;
+  if (kept.length === parts.length) return text;
+  return kept.join(", ");
 }
 
 function mapOfferType(link, kind) {

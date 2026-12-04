@@ -510,6 +510,40 @@ const released = releaseLkgHoldsAgainstSource(
 );
 assert(released.progress.LKG_RELEASED_TO_PUBLIC === 1, "hold released on source match");
 assert(released.publicEligibleAfter >= 3, "public eligible after release");
+const releasedProd = released.doc.sections[0].products.find((p) => p.productId === "keep-missing");
+assert(releasedProd.lkgPublicHold === false, "hold flag cleared");
+assert(releasedProd.freshnessStatus !== "SOURCE_VERIFIED", "seen key is not a verified source age");
+assert(releasedProd.sourceFreshLabelForbidden === true, "released hold still forbids a verified price label");
+const freshHeld = {
+  sections: [
+    {
+      sectionKey: "aff-test",
+      products: [
+        {
+          advertiserId: "1",
+          productId: "already-fresh",
+          lkgPublicHold: true,
+          hideAsCurrent: true,
+          publicOffer: false,
+          publicationReady: false,
+          publicationEligibility: PUBLICATION_ELIGIBILITY.PUBLICATION_HOLD,
+          freshnessStatus: "SOURCE_FRESH",
+          sourceFreshLabelForbidden: false,
+          affiliateUrl: "https://www.kqzyfj.com/click-101883843-1",
+        },
+      ],
+    },
+  ],
+};
+const freshReleased = releaseLkgHoldsAgainstSource(
+  freshHeld,
+  new Set([compoundProductKey("1", "already-fresh")]),
+  {}
+);
+const freshProd = freshReleased.doc.sections[0].products[0];
+assert(freshProd.lkgPublicHold === false, "authoritative hold can clear");
+assert(freshProd.freshnessStatus === "SOURCE_FRESH", "authoritative freshness stays");
+assert(freshProd.sourceFreshLabelForbidden === false, "authoritative row may keep a verified label");
 const stillHeld = releaseLkgHoldsAgainstSource(holdMerged.doc, new Set(), {});
 assert(stillHeld.progress.LKG_RELEASED_TO_PUBLIC === 0, "no release without source");
 // incomplete+age-exceeded product remains eligible without needing hold-release

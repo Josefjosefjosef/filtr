@@ -51,9 +51,21 @@ const succeeded = applyCatalogCheckResult(
   { ok: true },
   now,
 );
-assert.equal(succeeded.lastSuccessfulVerificationAt, "2026-11-26T19:00:00.000Z");
+assert.equal(succeeded.lastSuccessfulVerificationAt, null);
+assert.equal(succeeded.sourceVerified, false);
+assert.equal(succeeded.lkgKept, true);
+assert.equal(succeeded.lastCheckedAt, "2026-11-26T19:00:00.000Z");
 assert.equal(succeeded.sourceUpdatedAt, null);
 assert.equal(Date.parse(succeeded.nextCheckAt) > now, true);
+const authoritative = applyCatalogCheckResult(
+  { kind: "coupon", advertiserId: "E", itemId: "offer-2", nextCheckAt: "2026-11-26T08:00:00.000Z" },
+  { ok: true, sourceUpdatedAt: "2026-11-26T18:30:00.000Z" },
+  now,
+);
+assert.equal(authoritative.sourceVerified, true);
+assert.equal(authoritative.lastSuccessfulVerificationAt, "2026-11-26T19:00:00.000Z");
+assert.equal(authoritative.sourceUpdatedAt, "2026-11-26T18:30:00.000Z");
+assert.equal(authoritative.lkgKept, false);
 
 const queue = [];
 for (let i = 0; i < 20; i += 1) {
