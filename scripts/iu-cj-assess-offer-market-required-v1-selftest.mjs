@@ -42,6 +42,21 @@ const currency = assessOffer({ ...base, targetedCountries: "CZK" }, ref);
 assert.equal(currency.publishReady, false);
 assert.equal(currency.publishBlockers.includes("market_not_targeting_cz"), true);
 
+const czEur = assessOffer({ ...base, targetedCountries: "CZ, EUR" }, ref);
+assert.equal(czEur.publishReady, true);
+
+const deEur = assessOffer({ ...base, targetedCountries: "DE, EUR" }, ref);
+assert.equal(deEur.publishReady, false);
+assert.equal(deEur.publishBlockers.includes("market_not_targeting_cz"), true);
+
+const placeholderNa = assessOffer({ ...base, targetedCountries: "NA" }, ref);
+assert.equal(placeholderNa.publishReady, false);
+assert.equal(placeholderNa.publishBlockers.includes("market_targeting_unknown"), true);
+assert.equal(placeholderNa.publishBlockers.includes("market_not_targeting_cz"), false);
+
+const czNa = assessOffer({ ...base, targetedCountries: "CZ, NA" }, ref);
+assert.equal(czNa.publishReady, true);
+
 console.log(JSON.stringify({
   IU_CJ_ASSESS_OFFER_MARKET_REQUIRED_V1_SELFTEST: "PASS",
   missingReady: missing.publishReady,
