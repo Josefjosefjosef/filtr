@@ -8,6 +8,8 @@ import os from "node:os";
 import path from "node:path";
 import {
   buildOffersPublicFromStaging,
+  EMPTY_NAV_SECTION_KEYS,
+  ensureEmptyNavigationSections,
   buildSectionByAdvertiser,
   sectionIdsFromMainButtons,
   resolveOfferSectionKeys,
@@ -178,6 +180,19 @@ function expect(name, cond) {
   expect("coupon_ready", built.counts.coupons >= 1);
   expect("action_ready", built.counts.actions >= 1);
   expect("product_ready", built.counts.products === 1);
+  expect(
+    "empty_nav_present",
+    EMPTY_NAV_SECTION_KEYS.every((key) =>
+      built.doc.sections.some(
+        (sec) =>
+          sec.sectionKey === key &&
+          sec.products.length === 0 &&
+          sec.coupons.length === 0 &&
+          sec.actions.length === 0 &&
+          sec.advertiserId == null
+      )
+    )
+  );
   expect("live_false", built.doc.liveEnabled === false);
   const coupon = built.doc.sections[0].coupons[0];
   expect("coupon_code", coupon.couponCode === "SAVE10");
@@ -394,7 +409,18 @@ function expect(name, cond) {
     refDate: new Date("2026-10-28T12:00:00Z"),
   });
   expect("ended_unmapped_rejected", ended.ok === true);
-  expect("ended_no_sections", (ended.doc.sections || []).length === 0);
+  expect(
+    "ended_no_offer_rows",
+    (ended.doc.sections || []).every(
+      (sec) => sec.products.length + sec.coupons.length + sec.actions.length === 0
+    )
+  );
+  expect(
+    "ended_keeps_empty_nav",
+    EMPTY_NAV_SECTION_KEYS.every((key) =>
+      (ended.doc.sections || []).some((sec) => sec.sectionKey === key)
+    )
+  );
 }
 
 {
@@ -627,6 +653,32 @@ function expect(name, cond) {
     "aff-moda"
   );
   expect("public_card_locale_blank", blank && blank.language == null && blank.country == null);
+}
+
+{
+  const map = new Map();
+  map.set("aff-moda", {
+    sectionKey: "aff-moda",
+    partnerSlug: null,
+    partnerName: "Keep",
+    advertiserId: "100",
+    coupons: [{ couponCode: "KEEP" }],
+    actions: [],
+    products: [],
+    seenOfferIds: new Set(),
+    seenProductKeys: new Set(),
+  });
+  ensureEmptyNavigationSections(map);
+  expect("empty_nav_keeps_existing", map.get("aff-moda").coupons.length === 1);
+  for (const key of EMPTY_NAV_SECTION_KEYS) {
+    const sec = map.get(key);
+    expect(
+      "empty_nav_" + key,
+      Boolean(sec) && sec.products.length === 0 && sec.coupons.length === 0 && sec.actions.length === 0 && sec.advertiserId == null
+    );
+  }
+  ensureEmptyNavigationSections(map);
+  expect("empty_nav_no_duplicate", map.size === 1 + EMPTY_NAV_SECTION_KEYS.length);
 }
 
 console.log(

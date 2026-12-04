@@ -27,6 +27,36 @@ function stripHtmlLite(text) {
     .trim();
 }
 
+const NON_MARKET_VALUES = new Set([
+  "NULL",
+  "NONE",
+  "N/A",
+  "NA",
+  "UNKNOWN",
+  "UNDEFINED",
+  "CS",
+  "EN",
+  "EL",
+  "CZK",
+  "EUR",
+  "USD",
+  "GBP",
+  "PLN",
+  "HUF",
+  "RON",
+  "BGN",
+  "CHF",
+  "DKK",
+  "SEK",
+  "RSD",
+]);
+
+function recordedPromotionMarket(value) {
+  const text = String(value ?? "").trim();
+  if (!text || NON_MARKET_VALUES.has(text.toUpperCase())) return null;
+  return text;
+}
+
 const RE = {
   percentOff: /\d+\s*(?:%|percent|\bprocent)/i,
   amountOff: /(?:\d[\d\s.,]*)\s*(?:Kč|CZK|EUR|USD|£|\$|€)\s*(?:off|sleva|z\s*levnění)/i,
@@ -64,7 +94,7 @@ export function extractPromotionSignals(link, ref) {
       promotionEndDate: link.promotionEndDate || null,
       source: "cj_link_search_promotion_dates",
     },
-    targetedCountries: link.targetedCountries || null,
+    targetedCountries: recordedPromotionMarket(link.targetedCountries),
     signals,
     signalSources: Object.fromEntries(
       Object.entries(signals).map(([k, hit]) => [k, hit ? "creative_regex" : "not_detected_in_creative"])
