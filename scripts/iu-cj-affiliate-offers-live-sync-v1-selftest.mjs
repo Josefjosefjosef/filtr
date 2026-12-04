@@ -15,6 +15,7 @@ import {
   resolveOfferSectionKeys,
   resolveProductLocaleFields,
   feedLanguageIndex,
+  explicitFeedPublication,
   toPublicProductCard,
   runOffersLiveSync,
   sampleProductsForManagedPartners,
@@ -679,6 +680,39 @@ function expect(name, cond) {
   }
   ensureEmptyNavigationSections(map);
   expect("empty_nav_no_duplicate", map.size === 1 + EMPTY_NAV_SECTION_KEYS.length);
+}
+
+{
+  const kept = explicitFeedPublication("feed-9", "NOT_PROVIDED");
+  expect("feed_known_stays_provided", kept.feedId === "feed-9" && kept.feedIdStatus === "PROVIDED");
+  const missing = explicitFeedPublication(null, "NOT_PROVIDED");
+  expect("feed_absent_stays_not_provided", missing.feedId == null && missing.feedIdStatus === "NOT_PROVIDED");
+  const refresh = explicitFeedPublication(null, "NOT_PROVIDED", "refresh");
+  expect("refresh_without_feed_does_not_emit_status", refresh.feedId == null && refresh.feedIdStatus == null);
+  const refreshKnown = explicitFeedPublication("feed-9", "NOT_PROVIDED", "refresh");
+  expect("refresh_with_feed_is_provided", refreshKnown.feedId === "feed-9" && refreshKnown.feedIdStatus === "PROVIDED");
+  const card = toPublicProductCard(
+    {
+      publicationReady: true,
+      affiliateUrl: goodUrl,
+      imageUrl: "https://example.com/p.jpg",
+      currentPrice: 12,
+      currency: "EUR",
+      productId: "de-1",
+      advertiserId: "9",
+      feedId: "feed-9",
+      feedIdStatus: "NOT_PROVIDED",
+      language: "de",
+      country: "DE",
+      title: "de",
+      description: "de",
+    },
+    "aff-elektro"
+  );
+  expect(
+    "public_card_keeps_known_feed",
+    card && card.feedId === "feed-9" && card.feedIdStatus === "PROVIDED" && card.language === "de" && card.country === "DE"
+  );
 }
 
 console.log(
