@@ -90,10 +90,10 @@ export function selectMissingRefreshTargets(docOrAudit, opts = {}) {
   const pool = includeHoldMissing ? [...carried, ...hold] : carried;
   const selected = pool.filter((row) => {
     if (row?.causeCode === LKG_CAUSE.MISSING_REFRESH) return true;
-    if (opts.includeSourceTimestampCarry === true) {
-      return row?.causeCode === LKG_CAUSE.SOURCE_TIMESTAMP_UNAVAILABLE_CARRY;
-    }
-    return false;
+    if (row?.causeCode !== LKG_CAUSE.SOURCE_TIMESTAMP_UNAVAILABLE_CARRY) return false;
+    if (opts.includeSourceTimestampCarry === true) return true;
+    const dueAt = Date.parse(String(row.nextCheckAt || ""));
+    return !row.nextCheckAt || !Number.isFinite(dueAt) || dueAt <= nowMs;
   });
   const seen = new Set();
   const keys = [];
