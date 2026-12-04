@@ -181,6 +181,83 @@ expect("expired_row_no_source_clock", expiredCoupon.lastSuccessfulVerificationAt
 expect("future_row_unpublished", futureCoupon.publicationReady === false && futureCoupon.validityStatus === "NOT_YET_ACTIVE");
 expect("future_row_keeps_currency", futureCoupon.currency === "EUR");
 expect("active_coupon_stays_ready", activeCoupon.publicationReady === true);
+expect(
+  "active_coupon_window_is_not_source_fresh",
+  activeCoupon.freshnessStatus === FRESHNESS_STATUS.UNVERIFIED &&
+    activeCoupon.sourceFreshLabelForbidden === true &&
+    activeCoupon.freshnessReason === "never_refreshed" &&
+    activeCoupon.validityReason === "within_window" &&
+    activeCoupon.validityStatus === "BOUNDED" &&
+    activeCoupon.sourceUpdatedAt == null
+);
+const activeAction = applied.doc.sections[0].actions.find((row) => row.offerId === "a1");
+expect(
+  "active_action_window_is_not_source_fresh",
+  activeAction.publicationReady === true &&
+    activeAction.freshnessStatus === FRESHNESS_STATUS.UNVERIFIED &&
+    activeAction.sourceFreshLabelForbidden === true
+);
+const fetchedOnly = applyFreshnessToOffersDocument({
+  sections: [{
+    coupons: [{
+      offerId: "c-fetched",
+      validTo: "2026-12-31T00:00:00Z",
+      publicationReady: true,
+      fetchedAt: "2026-12-03T20:30:00.000Z",
+      lastCheckedAt: "2026-12-03T20:30:00.000Z",
+    }],
+    actions: [],
+    products: [],
+  }],
+}, { nowMs: Date.parse("2026-12-03T21:00:00.000Z") });
+expect(
+  "fetched_coupon_without_source_time",
+  fetchedOnly.doc.sections[0].coupons[0].publicationReady === true &&
+    fetchedOnly.doc.sections[0].coupons[0].freshnessStatus === FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN &&
+    fetchedOnly.doc.sections[0].coupons[0].sourceFreshLabelForbidden === true &&
+    fetchedOnly.doc.sections[0].coupons[0].sourceUpdatedAt == null &&
+    fetchedOnly.doc.sections[0].coupons[0].validityReason === "within_window"
+);
+const sourced = applyFreshnessToOffersDocument({
+  sections: [{
+    coupons: [{
+      offerId: "c-source",
+      validFrom: "2026-12-03T18:00:00Z",
+      validTo: "2026-12-31T00:00:00Z",
+      publicationReady: true,
+      sourceUpdatedAt: "2026-12-03T20:00:00.000Z",
+      sourceUpdatedAtStatus: "PROVIDED",
+    }],
+    actions: [],
+    products: [],
+  }],
+}, { nowMs: Date.parse("2026-12-03T21:00:00.000Z") });
+expect(
+  "authoritative_coupon_source_fresh",
+  sourced.doc.sections[0].coupons[0].publicationReady === true &&
+    sourced.doc.sections[0].coupons[0].freshnessStatus === FRESHNESS_STATUS.SOURCE_FRESH &&
+    sourced.doc.sections[0].coupons[0].sourceFreshLabelForbidden === false &&
+    sourced.doc.sections[0].coupons[0].sourceUpdatedAt === "2026-12-03T20:00:00.000Z"
+);
+const oldSource = applyFreshnessToOffersDocument({
+  sections: [{
+    coupons: [{
+      offerId: "c-old",
+      validTo: "2026-12-31T00:00:00Z",
+      publicationReady: true,
+      sourceUpdatedAt: "2026-12-03T10:00:00.000Z",
+      sourceUpdatedAtStatus: "PROVIDED",
+    }],
+    actions: [],
+    products: [],
+  }],
+}, { nowMs: Date.parse("2026-12-03T21:00:00.000Z") });
+expect(
+  "old_coupon_source_not_fresh",
+  oldSource.doc.sections[0].coupons[0].freshnessStatus === FRESHNESS_STATUS.STALE &&
+    oldSource.doc.sections[0].coupons[0].sourceFreshLabelForbidden === true &&
+    oldSource.doc.sections[0].coupons[0].publicationReady === true
+);
 expect("stale_product_hidden", applied.stats.productsPriceHidden === 1);
 expect("fresh_product_kept", applied.doc.sections[0].products.length === 1);
 expect(
@@ -298,9 +375,18 @@ const naKeepsCountry = mergeRefreshedProductIntoCard(
 );
 expect(
   "refresh_na_is_not_country",
-  naRefresh.card.country == null && naKeepsCountry.card.country === "DE" && naRefresh.card.currency === "EUR"
+  naRefresh.card.country == null && naRefresh.card.countryUnknownReason === "AMBIGUOUS_TOKEN_NA" && naKeepsCountry.card.country === "DE" && naKeepsCountry.card.countryUnknownReason !== "AMBIGUOUS_TOKEN_NA" && naRefresh.card.currency === "EUR"
 );
 
+const keepKnownFeed = mergeRefreshedProductIntoCard(
+  { currentPrice: 10, currency: "EUR", feedId: "feed-9", feedIdStatus: "PROVIDED", language: "de" },
+  { currentPrice: 10, currency: "EUR", feedId: null, feedIdStatus: "NOT_PROVIDED", language: null, sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.NOT_PROVIDED },
+  "2026-11-03T12:00:00Z"
+);
+expect(
+  "refresh_without_feed_keeps_known_feed",
+  keepKnownFeed.card.feedId === "feed-9" && keepKnownFeed.card.feedIdStatus === "PROVIDED" && keepKnownFeed.card.language === "de"
+);
 expect("policy_defined", FRESHNESS_POLICY_V32.productPriceAvailabilityMs > 0);
 
 console.log(
