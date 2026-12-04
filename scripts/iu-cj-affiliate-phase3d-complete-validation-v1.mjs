@@ -186,6 +186,7 @@ function isFutureStart(link, ref) {
  */
 const NON_COUNTRY_TOKENS = new Set(["NULL", "NONE", "N/A", "NA", "UNKNOWN", "UNDEFINED"]);
 const LANGUAGE_ONLY_TOKENS = new Set(["CS", "EN", "EL"]);
+const CURRENCY_ONLY_TOKENS = new Set(["CZK", "EUR", "USD", "GBP", "PLN", "HUF", "CHF", "SEK", "NOK", "DKK", "RON", "BGN"]);
 
 export function marketAllowsCzechRepublic(targetedCountries) {
   const tc = String(targetedCountries ?? "").trim();
@@ -195,7 +196,7 @@ export function marketAllowsCzechRepublic(targetedCountries) {
     .map((s) => s.trim().toUpperCase())
     .filter(Boolean);
   if (parts.length === 0) return null;
-  if (parts.every((part) => NON_COUNTRY_TOKENS.has(part) || LANGUAGE_ONLY_TOKENS.has(part))) return null;
+  if (parts.every((part) => NON_COUNTRY_TOKENS.has(part) || LANGUAGE_ONLY_TOKENS.has(part) || CURRENCY_ONLY_TOKENS.has(part))) return null;
   const czOk = new Set(["CZ", "CZE", "CZECH", "CZECHIA", "ALL", "EU", "EUROPE", "WW", "WORLDWIDE", "INT", "INTERNATIONAL"]);
   if (parts.some((p) => czOk.has(p))) return true;
   return false;
