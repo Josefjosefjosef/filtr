@@ -37,6 +37,9 @@ expect("currency_czk_market_is_unknown", explicitRecordedMarket("CZK") === null)
 expect("language_cs_market_is_unknown", explicitRecordedMarket("CS") === null);
 expect("cz_sk_market_kept", explicitRecordedMarket("CZ, SK") === "CZ, SK");
 expect("de_market_kept", explicitRecordedMarket("DE") === "DE");
+expect("placeholder_na_market_is_unknown", explicitRecordedMarket("NA") === null && explicitRecordedMarket("na") === null);
+expect("placeholder_na_dropped_from_list", explicitRecordedMarket("CZ, NA") === "CZ" && explicitRecordedMarket("NA, DE") === "DE");
+expect("only_placeholder_list_is_unknown", explicitRecordedMarket("NA, CS") === null);
 expect("czech_republic_market_kept", explicitRecordedMarket("CZECH REPUBLIC") === "CZECH REPUBLIC");
 expect("fixture_not_live_probe_claim", /NOT the live probe/i.test(fixtureXml));
 
