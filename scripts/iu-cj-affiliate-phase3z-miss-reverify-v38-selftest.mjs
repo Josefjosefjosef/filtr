@@ -115,6 +115,13 @@ const locale = refreshLocaleFromMapped({
 assert(locale.language === "cs" && locale.country === "CZ", "explicit reverify locale");
 const currencyLanguage = refreshLocaleFromMapped({ language: "CZK", currency: "CZK", advertiserCountry: "CZ" });
 assert(currencyLanguage.language == null && currencyLanguage.country == null, "currency is not a reverify language");
+const placeholderNa = refreshLocaleFromMapped({ country: "NA", language: "de", advertiserCountry: "DE" });
+assert(placeholderNa.country == null && placeholderNa.language === "de", "placeholder NA is not Namibia");
+const germany = refreshLocaleFromMapped({ country: "DE" });
+assert(germany.country === "DE", "DE stays a reverify country");
+const fallback = refreshLocaleFromMapped({ country: "NA", targetedCountries: "CZ" });
+assert(fallback.country === "CZ", "placeholder NA falls through to an explicit country");
+
 
 console.log(
   JSON.stringify({
