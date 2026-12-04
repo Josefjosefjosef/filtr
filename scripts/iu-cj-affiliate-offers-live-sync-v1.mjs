@@ -563,7 +563,62 @@ export function resolveProductLocaleFields(mappedOrRow = {}, feedLangByAdId = nu
   return { language, country };
 }
 
-export function toPublicProductCard(p, sectionKey) {
+/**
+ * A query scoped to exactly one feed id can carry that id (and its inventory language).
+ * Several ids, or none, do not identify one feed. Never invent a country.
+ */
+export function withScopedFeedLocale(mapped = {}, fetchAdIds = null, feedLangByAdId = null) {
+  const ids = Array.isArray(fetchAdIds)
+    ? fetchAdIds.map((id) => String(id ?? "").trim()).filter(Boolean)
+    : [];
+  const scopedFeedId = ids.length === 1 ? ids[0] : null;
+  const feedId =
+    mapped?.feedId != null && String(mapped.feedId).trim() !== ""
+      ? String(mapped.feedId)
+      : scopedFeedId;
+  const locale = resolveProductLocaleFields(
+    {
+      ...mapped,
+      feedId,
+    },
+    feedLangByAdId
+  );
+  return {
+    feedId,
+    feedIdStatus:
+      feedId != null && String(feedId).trim() !== ""
+        ? "PROVIDED"
+        : mapped?.feedIdStatus || "NOT_PROVIDED",
+    language: locale.language,
+    country: locale.country,
+  };
+}
+
+/**
+ * Re-apply feed language onto public cards that already carry feedId.
+ * Does not invent country; leaves explicit product language untouched.
+ */
+export function backfillPublicProductLocales(doc, feedLangByAdId = null) {
+  if (!doc || !Array.isArray(doc.sections) || !feedLangByAdId || feedLangByAdId.size === 0) {
+    return { filled: 0 };
+  }
+  let filled = 0;
+  for (const sec of doc.sections) {
+    for (const p of sec.products || []) {
+      if (!p || typeof p !== "object") continue;
+      if (explicitMappedLanguage(p.language)) continue;
+      const feedId = p.feedId != null && String(p.feedId).trim() !== "" ? String(p.feedId) : null;
+      if (!feedId) continue;
+      const lang = feedLangByAdId.get(feedId) || null;
+      if (!lang) continue;
+      p.language = lang;
+      filled += 1;
+    }
+  }
+  return { filled };
+}
+
+export function toPublicProductCard(p, sectionKey, feedLangByAdId = null) {
   if (!p || p.publicationReady !== true) return null;
   if (!isCjTrackingUrl(p.affiliateUrl)) return null;
   if (!p.imageUrl || !/^https:\/\//i.test(String(p.imageUrl))) return null;
@@ -572,7 +627,7 @@ export function toPublicProductCard(p, sectionKey) {
   if (!isPositiveSalePrice(p.currentPrice)) return null;
   const titleN = normalizeCjProductText(p.title || null);
   const descN = normalizeCjProductText(p.description || null);
-  const locale = resolveProductLocaleFields(p);
+  const locale = resolveProductLocaleFields(p, feedLangByAdId);
   return {
     productId: p.productId || null,
     productVariant: p.productVariant || null,
@@ -1273,6 +1328,15 @@ export function buildOffersPublicFromStaging(opts = {}) {
   const websitePid = String(opts.websitePid || WEBSITE_PID);
   const refDate = opts.refDate || new Date();
   const productsIn = Array.isArray(opts.products) ? opts.products : [];
+  const feedLangByAdId =
+    opts.feedLangByAdId ||
+    feedLanguageIndex(
+      Array.isArray(opts.feedInventory?.feeds)
+        ? opts.feedInventory.feeds
+        : Array.isArray(opts.feedInventory)
+          ? opts.feedInventory
+          : []
+    );
   const rejectReasons = {};
   const bump = (r) => {
     rejectReasons[r] = (rejectReasons[r] || 0) + 1;
@@ -1383,7 +1447,7 @@ export function buildOffersPublicFromStaging(opts = {}) {
     });
     let placed = 0;
     for (const sectionKey of sectionKeys) {
-      const pub = toPublicProductCard(p, sectionKey);
+      const pub = toPublicProductCard(p, sectionKey, feedLangByAdId);
       if (!pub || !pub.sectionKey) {
         bump("product_rejected");
         continue;
@@ -2025,8 +2089,12 @@ export async function sampleProductsForManagedPartners(opts = {}) {
         meta.partnersTruncatedByApiLimit += 1;
       }
       const readyRows = [];
+      const scopedMapOpts =
+        Array.isArray(fetchAdIds) && fetchAdIds.length === 1
+          ? { scopedFeedId: String(fetchAdIds[0]) }
+          : {};
       for (const item of fetched.resultList || []) {
-        const mapped = mapGraphqlProductRow(item, websitePid, {});
+        const mapped = mapGraphqlProductRow(item, websitePid, scopedMapOpts);
         const img = mapped.imageUrl;
         const amount = mapped.price;
         const currency = mapped.currency;
@@ -2042,23 +2110,23 @@ export async function sampleProductsForManagedPartners(opts = {}) {
           trusted && amount != null && currency && typeof img === "string" && /^https:\/\//i.test(img)
         );
         const publicationReady = Boolean(baseReady && !availGate.availabilityHoldReason);
-        const locale = resolveProductLocaleFields(mapped, feedLangByAdId);
+        const scopedLocale = withScopedFeedLocale(mapped, fetchAdIds, feedLangByAdId);
         const row = stampProductFetchClocks(
           {
             advertiserId: partnerId,
             partnerName: p.title || null,
             sectionKey: p.sectionId || null,
             productId: mapped.productId,
-            feedId: mapped.feedId,
-            feedIdStatus: mapped.feedIdStatus || "NOT_PROVIDED",
+            feedId: scopedLocale.feedId,
+            feedIdStatus: scopedLocale.feedIdStatus || "NOT_PROVIDED",
             title: mapped.name,
             description: mapped.description,
             imageUrl: typeof img === "string" && /^https:\/\//i.test(img) ? img : null,
             currentPrice: amount,
             originalPrice: null,
             currency,
-            language: locale.language,
-            country: locale.country,
+            language: scopedLocale.language,
+            country: scopedLocale.country,
             affiliateUrl: trusted ? click : null,
             availability: mapped.availability,
             availabilityClass: availGate.availabilityClass,
@@ -2084,9 +2152,9 @@ export async function sampleProductsForManagedPartners(opts = {}) {
             fetchedIdentityRows.push({
               advertiserId: partnerId,
               productId: String(mapped.productId),
-              feedId: mapped.feedId != null ? String(mapped.feedId) : null,
+              feedId: scopedLocale.feedId != null ? String(scopedLocale.feedId) : null,
               currency: currency || null,
-              language: locale.language || null,
+              language: scopedLocale.language || null,
               categoryKey: p.sectionId || null,
             });
           }
@@ -2539,6 +2607,7 @@ export async function runOffersLiveSync(opts = {}) {
     sectionByAdv,
     websitePid: WEBSITE_PID,
     products,
+    feedInventory,
     refDate: opts.refDate || new Date(),
   });
 
@@ -3681,6 +3750,19 @@ export async function runOffersLiveSync(opts = {}) {
         (honest.statsSemantics || "") +
         "; uniqueProducts/lkg*=compound advertiserId|productId from final sections after LKG/growth/hold",
     };
+  }
+
+  // Prefer durable inventory language for public cards that already carry feedId.
+  let localeBackfill = { filled: 0 };
+  try {
+    const feedInvPath = path.join(dataDir, "iu-affiliate-cj-feed-inventory-v40.json");
+    const invForLocale =
+      (Array.isArray(feedInventory) && feedInventory.length ? feedInventory : null) ||
+      (fs.existsSync(feedInvPath) ? readJson(feedInvPath, null)?.feeds : null) ||
+      [];
+    localeBackfill = backfillPublicProductLocales(doc, feedLanguageIndex(invForLocale));
+  } catch {
+    localeBackfill = { filled: 0 };
   }
 
   const validation = validateOffersPublicPayload(doc, {
