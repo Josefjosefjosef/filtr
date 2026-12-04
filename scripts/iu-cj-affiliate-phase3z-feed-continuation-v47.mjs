@@ -277,15 +277,19 @@ export function buildMissingFeedPartnersAudit(opts = {}) {
         lastError: cp?.lastError || null,
         lastRunAt: cp?.lastRunAt || null,
         nextAction:
-          p.excludeReason === "PRODUCT_API_EMPTY_OR_NO_ACCESS"
-            ? "KEEP_MONITOR_NO_PUBLISH_WITHOUT_API_ROWS"
-            : p.excludeReason === "NOT_IN_OFFERS_UNKNOWN"
-              ? "REVERIFY_NEXT_FULL_SYNC"
-              : "INVESTIGATE",
+          p.excludeReason === "FETCH_NOT_PROVEN"
+            ? "DO_NOT_PUBLISH_UNTIL_FETCH_PROVEN"
+            : p.excludeReason === "PRODUCT_API_EMPTY_OR_NO_ACCESS"
+              ? "KEEP_MONITOR_NO_PUBLISH_WITHOUT_API_ROWS"
+              : p.excludeReason === "NOT_IN_OFFERS_UNKNOWN"
+                ? "REVERIFY_NEXT_FULL_SYNC"
+                : "INVESTIGATE",
         rootCause:
-          p.excludeReason === "PRODUCT_API_EMPTY_OR_NO_ACCESS"
-            ? "Feed metadata present; Product Search API returns empty/no access — not a pagination bug."
-            : p.excludeReason || "unknown",
+          p.excludeReason === "FETCH_NOT_PROVEN"
+            ? "Feed metadata present; product fetch was not proven complete — not an empty API."
+            : p.excludeReason === "PRODUCT_API_EMPTY_OR_NO_ACCESS"
+              ? "Feed metadata present; Product Search API returns empty/no access — not a pagination bug."
+              : p.excludeReason || "unknown",
       };
     }),
   };
