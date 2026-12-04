@@ -35,16 +35,23 @@ function fail(id) {
 }
 
 async function clickWhenVisible(page, selector) {
-  const ok = await page.evaluate((sel) => {
-    const el = document.querySelector(sel);
-    if (!el || typeof el.click !== "function") return { ok: false, reason: "missing" };
-    const r = el.getBoundingClientRect();
-    if (r.width < 1 && r.height < 1) return { ok: false, reason: "zero_rect" };
-    el.click();
-    return { ok: true };
-  }, selector);
-  if (!ok.ok) fail("click_dom_failed:" + selector + ":" + (ok.reason || ""));
-  if (!ok.ok) throw new Error("click_dom_failed");
+  const deadline = Date.now() + 5000;
+  let last = { ok: false, reason: "missing" };
+  while (Date.now() <= deadline) {
+    last = await page.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      if (!el || typeof el.click !== "function") return { ok: false, reason: "missing" };
+      const r = el.getBoundingClientRect();
+      if (r.width < 1 && r.height < 1) return { ok: false, reason: "zero_rect" };
+      el.click();
+      return { ok: true };
+    }, selector);
+    if (last && last.ok) return;
+    await page.waitForTimeout(100);
+  }
+  const reason = last && last.reason ? last.reason : "missing";
+  fail("click_dom_failed:" + selector + ":" + reason);
+  throw new Error("click_dom_failed:" + selector + ":" + reason);
 }
 
 function staticContract() {
