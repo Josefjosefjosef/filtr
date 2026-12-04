@@ -368,6 +368,16 @@ function classifyBoundedOfferSource(row, nowMs, policy) {
   };
 }
 
+
+function offerRetryClock(row, policy) {
+  const existing = row && row.nextCheckAt ? Date.parse(String(row.nextCheckAt)) : NaN;
+  if (Number.isFinite(existing)) return String(row.nextCheckAt);
+  const basis = row?.lastCheckedAt || row?.fetchedAt || row?.offerLoadedAt || row?.sourceBatchFetchedAt || null;
+  const basisMs = basis ? Date.parse(String(basis)) : NaN;
+  if (!Number.isFinite(basisMs)) return null;
+  return new Date(basisMs + policy.couponActionSourceSyncMs).toISOString();
+}
+
 /**
  * Keep expired and not-yet-started coupons and actions in the document, unpublished.
  * Does not invent a source-verification clock or a price.
@@ -450,6 +460,7 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
         validityStatus,
         sourceFreshLabelForbidden: ex.unknownValidity ? true : source.sourceFreshLabelForbidden,
         publicationReady: c.publicationReady === true && !ex.unknownValidity && hasId,
+        nextCheckAt: offerRetryClock(c, policy),
       });
     }
     for (const a of sec.actions || []) {
@@ -492,6 +503,7 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
         validityStatus,
         sourceFreshLabelForbidden: ex.unknownValidity ? true : source.sourceFreshLabelForbidden,
         publicationReady: a.publicationReady === true && !ex.unknownValidity && hasId,
+        nextCheckAt: offerRetryClock(a, policy),
       });
     }
     for (const p of sec.products || []) {
