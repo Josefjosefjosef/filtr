@@ -361,6 +361,9 @@ export function mapGraphqlProductRow(row, websitePid, opts = {}) {
         : opts.scopedFeedId != null
           ? opts.scopedFeedId
           : null;
+  const countrySource = row?.country != null ? row.country : row?.targetedCountries;
+  const country = explicitMappedCountry(countrySource);
+  const countryToken = String(countrySource ?? "").trim().toUpperCase();
   return {
     productId: row?.id != null ? String(row.id) : null,
     advertiserId: row?.advertiserId != null ? String(row.advertiserId) : null,
@@ -378,7 +381,8 @@ export function mapGraphqlProductRow(row, websitePid, opts = {}) {
     price: price.amount != null ? String(price.amount) : null,
     currency: price.currency != null ? String(price.currency) : null,
     language: explicitMappedLanguage(row?.language),
-    country: explicitMappedCountry(row?.country != null ? row.country : row?.targetedCountries),
+    country,
+    ...(country == null && countryToken === "NA" ? { countryUnknownReason: "AMBIGUOUS_TOKEN_NA" } : {}),
     availability: row?.availability != null ? String(row.availability) : null,
     imageUrl: row?.imageLink != null ? String(row.imageLink) : null,
     affiliateClickUrl: click || null,

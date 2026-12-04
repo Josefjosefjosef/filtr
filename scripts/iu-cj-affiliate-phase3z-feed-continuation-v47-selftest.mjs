@@ -65,6 +65,14 @@ assert(locale.byAdvertiserCountry.UNKNOWN === 10, "a language code is not an adv
 assert(locale.byAdvertiserCountry.CS == null, "cs stays out of the country bucket");
 assert(locale.byAdvertiserCountry.EN == null, "en stays out of the country bucket");
 assert(locale.byCountry == null, "no product country bucket");
+const na = decomposeDeclaredProductCounts([
+  { advertiserId: "n", adId: "4", productCount: 4, currency: "EUR", language: "en", advertiserCountry: "NA" },
+  { advertiserId: "d", adId: "5", productCount: 6, currency: "EUR", language: "de", advertiserCountry: "DE" },
+]);
+assert(na.byAdvertiserCountry.NA == null, "NA is not an advertiser country bucket");
+assert(na.byAdvertiserCountry.UNKNOWN === 4, "ambiguous NA stays unknown");
+assert(na.byAdvertiserCountry.DE === 6, "DE stays");
+assert(na.byCurrency.EUR === 10, "EUR stays");
 
 const miss = buildMissingFeedPartnersAudit({
   funnelPartners: [
