@@ -10,6 +10,7 @@ import {
   buildOffersPublicFromStaging,
   EMPTY_NAV_SECTION_KEYS,
   ensureEmptyNavigationSections,
+  ensureEmptyNavigationSectionsOnDoc,
   buildSectionByAdvertiser,
   sectionIdsFromMainButtons,
   resolveOfferSectionKeys,
@@ -679,6 +680,38 @@ function expect(name, cond) {
   }
   ensureEmptyNavigationSections(map);
   expect("empty_nav_no_duplicate", map.size === 1 + EMPTY_NAV_SECTION_KEYS.length);
+
+  const doc = {
+    sections: [
+      {
+        sectionKey: "aff-moda",
+        partnerSlug: null,
+        partnerName: null,
+        advertiserId: "1",
+        coupons: [],
+        actions: [],
+        products: [{ productId: "9" }],
+      },
+    ],
+  };
+  ensureEmptyNavigationSectionsOnDoc(doc);
+  expect("empty_nav_doc_keeps_moda", doc.sections[0].sectionKey === "aff-moda");
+  expect(
+    "empty_nav_doc_adds_all",
+    doc.sections.length === 1 + EMPTY_NAV_SECTION_KEYS.length
+  );
+  expect(
+    "empty_nav_doc_finance_empty",
+    doc.sections.some(
+      (s) =>
+        s.sectionKey === "aff-finance" &&
+        s.products.length === 0 &&
+        s.coupons.length === 0 &&
+        s.actions.length === 0
+    )
+  );
+  ensureEmptyNavigationSectionsOnDoc(doc);
+  expect("empty_nav_doc_idempotent", doc.sections.length === 1 + EMPTY_NAV_SECTION_KEYS.length);
 }
 
 console.log(
