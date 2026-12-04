@@ -563,6 +563,13 @@ export function resolveProductLocaleFields(mappedOrRow = {}, feedLangByAdId = nu
   return { language, country };
 }
 
+export function explicitFeedPublication(feedId, feedIdStatus, mode = "publish") {
+  const raw = feedId == null ? "" : String(feedId).trim();
+  if (raw) return { feedId, feedIdStatus: "PROVIDED" };
+  if (mode === "refresh") return { feedId: null, feedIdStatus: null };
+  return { feedId: null, feedIdStatus: feedIdStatus || "NOT_PROVIDED" };
+}
+
 export function toPublicProductCard(p, sectionKey) {
   if (!p || p.publicationReady !== true) return null;
   if (!isCjTrackingUrl(p.affiliateUrl)) return null;
@@ -591,8 +598,7 @@ export function toPublicProductCard(p, sectionKey) {
     affiliateUrl: p.affiliateUrl,
     ctaLabel: "Zobrazit výrobek",
     advertiserId: p.advertiserId || null,
-    feedId: p.feedId != null ? p.feedId : null,
-    feedIdStatus: p.feedIdStatus || (p.feedId != null ? "PROVIDED" : "NOT_PROVIDED"),
+    ...explicitFeedPublication(p.feedId, p.feedIdStatus),
     sectionKey: sectionKey || null,
     partnerName: p.partnerName || null,
     sourceUpdatedAt: p.sourceUpdatedAt || null,
@@ -974,8 +980,7 @@ export async function refreshPublishedProductsFromCj(opts = {}) {
             {
               productId: mapped.productId,
               advertiserId,
-              feedId: mapped.feedId,
-              feedIdStatus: mapped.feedIdStatus,
+              ...explicitFeedPublication(mapped.feedId, mapped.feedIdStatus, "refresh"),
               currentPrice: mapped.price != null ? Number(mapped.price) || mapped.price : null,
               originalPrice: null,
               currency: mapped.currency,
@@ -2049,8 +2054,7 @@ export async function sampleProductsForManagedPartners(opts = {}) {
             partnerName: p.title || null,
             sectionKey: p.sectionId || null,
             productId: mapped.productId,
-            feedId: mapped.feedId,
-            feedIdStatus: mapped.feedIdStatus || "NOT_PROVIDED",
+            ...explicitFeedPublication(mapped.feedId, mapped.feedIdStatus),
             title: mapped.name,
             description: mapped.description,
             imageUrl: typeof img === "string" && /^https:\/\//i.test(img) ? img : null,
