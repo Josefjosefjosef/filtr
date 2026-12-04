@@ -451,6 +451,37 @@ export function ensureEmptyNavigationSections(bySection) {
   }
 }
 
+/**
+ * Keep empty navigation shells on a finished offers doc after LKG/growth.
+ * Does not invent products, coupons, or actions.
+ */
+export function ensureEmptyNavigationSectionsOnDoc(doc) {
+  if (!doc || typeof doc !== "object") return doc;
+  const sections = Array.isArray(doc.sections) ? doc.sections : [];
+  const have = new Set(
+    sections.map((s) => (s && s.sectionKey != null ? String(s.sectionKey) : "")).filter(Boolean)
+  );
+  const next = sections.slice();
+  let added = 0;
+  for (const sectionKey of EMPTY_NAV_SECTION_KEYS) {
+    if (have.has(sectionKey)) continue;
+    next.push({
+      sectionKey,
+      partnerSlug: null,
+      partnerName: null,
+      advertiserId: null,
+      coupons: [],
+      actions: [],
+      products: [],
+    });
+    have.add(sectionKey);
+    added += 1;
+  }
+  if (!added) return doc;
+  doc.sections = next;
+  return doc;
+}
+
 export function resolveOfferSectionKeys({ primarySection, text, allowCrossCategory = true } = {}) {
   const keys = [];
   const add = (k) => {
@@ -4138,6 +4169,9 @@ export async function runOffersLiveSync(opts = {}) {
       auditPath,
     };
   }
+
+  // Keep taxonomy navigation shells even when LKG/growth left them out (no invented offers).
+  doc = ensureEmptyNavigationSectionsOnDoc(doc);
 
   // Slim bloated audit sidecars before LKG snapshot + public write (GitHub 100MB blob guard).
   doc = slimOffersPublicAuditSidecars(doc);
