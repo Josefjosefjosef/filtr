@@ -4171,6 +4171,7 @@ export async function runOffersLiveSync(opts = {}) {
   }
 
   // Keep taxonomy navigation shells even when LKG/growth left them out (no invented offers).
+  // Re-assert on the final doc so a later LKG/growth path cannot drop empty nav keys.
   doc = ensureEmptyNavigationSectionsOnDoc(doc);
 
   // Slim bloated audit sidecars before LKG snapshot + public write (GitHub 100MB blob guard).
