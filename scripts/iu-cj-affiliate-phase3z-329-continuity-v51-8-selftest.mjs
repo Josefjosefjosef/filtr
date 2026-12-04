@@ -47,6 +47,34 @@ assert(
   "collision"
 );
 assert(out.timelines.find((t) => t.compoundIdentity === "1|b").continuityStatus !== CONTINUITY_STATUS.UNKNOWN, "hist miss");
+const missOnly = reconstruct329Continuity({
+  original329: {
+    rows: [{ compoundIdentity: "9|m", advertiserId: "9", productId: "m", decision: "KEEP_PENDING" }],
+  },
+  currentMiss: {
+    rows: [{ sourceIdentity: "9|m", decision: "KEEP_PENDING" }],
+  },
+});
+assert(
+  missOnly.timelines[0].continuityStatus === CONTINUITY_STATUS.UNKNOWN,
+  "miss ledger is not source verified"
+);
+const sourcedMiss = reconstruct329Continuity({
+  original329: {
+    rows: [{ compoundIdentity: "9|s", advertiserId: "9", productId: "s" }],
+  },
+  currentMiss: {
+    rows: [{
+      sourceIdentity: "9|s",
+      sourceUpdatedAt: "2026-12-03T20:00:00.000Z",
+      sourceUpdatedAtStatus: "PROVIDED",
+    }],
+  },
+});
+assert(
+  sourcedMiss.timelines[0].continuityStatus === CONTINUITY_STATUS.CURRENT_SOURCE_VERIFIED,
+  "provided source time can verify a miss row"
+);
 
 const popEq = assertPopulationNotEquated(
   { purpose: "historical_problem_set", uniqueIdentities: 329 },

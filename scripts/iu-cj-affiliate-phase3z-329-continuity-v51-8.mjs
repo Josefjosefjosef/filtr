@@ -183,9 +183,15 @@ export function reconstruct329Continuity(input = {}) {
       } else if (r.decision === "RECOVERED" || missHit.row?.decision === "RECOVERED") {
         status = CONTINUITY_STATUS.HISTORICALLY_RECOVERED;
         confidence = "medium";
-      } else {
+      } else if (
+        missHit.row?.sourceUpdatedAtStatus === "PROVIDED" &&
+        missHit.row?.sourceUpdatedAt
+      ) {
         status = CONTINUITY_STATUS.CURRENT_SOURCE_VERIFIED;
         confidence = "medium";
+      } else {
+        status = CONTINUITY_STATUS.UNKNOWN;
+        confidence = "low";
       }
     } else if (lkgHit) {
       status = lkgHit.hold
