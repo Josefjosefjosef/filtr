@@ -1,0 +1,152 @@
+{
+  "schema": "iu-cj-affiliate-phase3z-fetched-published-funnel-v48",
+  "at": "2026-12-05T13:24:22.416Z",
+  "runId": "47516574688",
+  "sha": "fe3d6feef5848ced71779ef2d259b9f60e2dfa56",
+  "interpretation": {
+    "fetchedRowsMeaning": "API shoppingProducts rows returned in this discovery window (sum across partners/pages). Includes duplicates across partners, window re-reads, and rows later rejected. NOT unique published catalog size.",
+    "publishedMeaning": "Offer occurrences in offers-public after presentation budget + validation gates. Unique identities ≤ occurrences. Multi-section placement is intentional, not an identity error.",
+    "whyFetchedExceedsPublished": "Presentation budget (publishPerPartner), validation rejects, empty/incomplete partners, and multi-page windows accumulate rows far above the public slice.",
+    "uniqueUnknownRule": "If uniqueInWindow was not measured, UNIQUE.accepted=null and UNIQUE.unknown=input — never UNIQUE.rejected=input."
+  },
+  "stages": [
+    {
+      "name": "API_FETCHED",
+      "input": 278950,
+      "accepted": 278950,
+      "rejected": 0,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "raw API rows this run"
+    },
+    {
+      "name": "UNIQUE_IDENTITIES",
+      "input": 278950,
+      "accepted": 278950,
+      "rejected": 0,
+      "unknown": 0,
+      "duplicates": 0,
+      "reasonCode": null,
+      "note": "unique advertiserId|productId in discovery window when measured"
+    },
+    {
+      "name": "VALIDATED",
+      "input": 278950,
+      "accepted": 260418,
+      "rejected": 18532,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "trusted URL + price + currency + https image"
+    },
+    {
+      "name": "CZ_ELIGIBLE",
+      "input": 260418,
+      "accepted": 260418,
+      "rejected": 0,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "CZ usability gates"
+    },
+    {
+      "name": "AUTHORIZED",
+      "input": 260418,
+      "accepted": 260418,
+      "rejected": 0,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "joined/managed publication permission"
+    },
+    {
+      "name": "CATEGORY_ASSIGNED",
+      "input": 260418,
+      "accepted": 260418,
+      "rejected": 0,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "section map assignment"
+    },
+    {
+      "name": "PUBLICATION_READY",
+      "input": 260418,
+      "accepted": 260418,
+      "rejected": 0,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "publicationReady=true"
+    },
+    {
+      "name": "SELECTED",
+      "input": 260418,
+      "accepted": 3662,
+      "rejected": 256756,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "presentation budget selection (publishPerPartner / rotate)"
+    },
+    {
+      "name": "PUBLISHED_UNIQUE",
+      "input": 3662,
+      "accepted": 3376,
+      "rejected": 286,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "unique identities in public catalog"
+    },
+    {
+      "name": "PUBLISHED_OCCURRENCES",
+      "input": 3376,
+      "accepted": 3662,
+      "rejected": 0,
+      "unknown": 0,
+      "duplicates": null,
+      "reasonCode": null,
+      "note": "section occurrences (one identity may appear in multiple sections)"
+    },
+    {
+      "name": "DOM_RENDERED",
+      "input": 3662,
+      "accepted": null,
+      "rejected": null,
+      "unknown": 3662,
+      "duplicates": null,
+      "reasonCode": "DOM_NOT_MEASURED",
+      "note": "requires browser proof; unknown when not measured"
+    }
+  ],
+  "rejectReasons": {
+    "market_not_targeting_cz": 1738,
+    "market_targeting_unknown": 1037,
+    "time_window": 9,
+    "future_start": 9,
+    "incomplete_fields": 1232,
+    "time_unverified": 1223,
+    "partner_not_in_approved_hint_map": 1274,
+    "time_not_proven": 1223,
+    "not_classified_as_publishable_discount": 1280,
+    "partner_section_unmapped": 2,
+    "product_rejected": 279,
+    "product_unplaced": 4276,
+    "duplicate_product": 4440,
+    "missing_https_image": 904,
+    "availability_out_of_stock": 17628
+  },
+  "snapshot": {
+    "fetchedRows": 278950,
+    "uniqueInWindow": 278950,
+    "uniqueMeasured": true,
+    "duplicateApiRows": 0,
+    "ready": 260418,
+    "selected": 3662,
+    "publishedOccurrences": 3662,
+    "publishedUnique": 3376,
+    "ratioPublishedToFetched": 0.013128
+  }
+}
