@@ -75,6 +75,30 @@ assert(funnel.counts.missingFromCatalog === 1, "missing from catalog among withF
 assert(funnel.partners.find((p) => p.advertiserId === "2").excludeReason === FUNNEL_EXCLUDE.PRODUCT_API_EMPTY, "empty api");
 assert(funnel.partners.find((p) => p.advertiserId === "3").excludeReason === FUNNEL_EXCLUDE.NO_FEED, "no feed");
 
+const unproven = buildProductFunnelDocument({
+  inventoryPartners: [
+    { advertiserId: "4", partnerName: "D", hasFeed: true, feedCount: 1 },
+    { advertiserId: "5", partnerName: "E", hasFeed: true, feedCount: 1 },
+    { advertiserId: "6", partnerName: "F", hasFeed: true, feedCount: 1 },
+  ],
+  checkpoints: {
+    "5": { lastFetchedCount: 0, lastComplete: false },
+    "6": { lastFetchedCount: 0, lastTotalCount: 0, lastComplete: false },
+  },
+  fetchMetaByAdvertiser: {
+    "5": { fetched: 0 },
+    "6": { fetched: 0, totalCount: 0, fetchComplete: false },
+  },
+  publishedByAdvertiser: {},
+  nowIso: "2026-12-04T09:29:56.096Z",
+});
+for (const id of ["4", "5", "6"]) {
+  assert(
+    unproven.partners.find((p) => p.advertiserId === id).excludeReason === FUNNEL_EXCLUDE.FETCH_NOT_PROVEN,
+    "unproven fetch " + id
+  );
+}
+
 console.log(
   JSON.stringify({
     IU_CJ_PRODUCT_FUNNEL_V46_SELFTEST: "PASS",
