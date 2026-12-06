@@ -55,6 +55,28 @@ export function validateDurableR2MigrationPlan(plan = DURABLE_R2_MIGRATION_PLAN)
   return { ok: errors.length === 0, errors, plan };
 }
 
+/**
+ * Size band for the git-tip durable blob. Never authorizes cutover.
+ * An absent blob stays ABSENT. Over-hard stays disarmed.
+ */
+export function assessDurableCatalogCutover(input = {}) {
+  const soft = DURABLE_R2_MIGRATION_PLAN.keepActive.softMaxBytes;
+  const hard = DURABLE_R2_MIGRATION_PLAN.keepActive.hardMaxBytes;
+  const bytes = Number(input.durableBytes);
+  const present = input.present === true && Number.isFinite(bytes) && bytes >= 0;
+  let band = "ABSENT";
+  if (present && bytes >= hard) band = "AT_OR_OVER_HARD";
+  else if (present && bytes >= soft) band = "BETWEEN_SOFT_AND_HARD";
+  else if (present) band = "UNDER_SOFT";
+  return {
+    band,
+    durableBytes: present ? bytes : null,
+    cutoverAllowed: false,
+    migrationActivated: false,
+    status: "PLAN_ONLY_NO_CUTOVER",
+  };
+}
+
 const isMain = process.argv[1] && String(process.argv[1]).replace(/\\/g, "/").endsWith(
   "iu-cj-affiliate-phase3z-durable-r2-migration-plan-v51-8.mjs"
 );
