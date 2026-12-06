@@ -1,0 +1,99 @@
+{
+  "schema": "iu-cj-affiliate-phase3z-cumulative-coverage-v40",
+  "evidenceClass": "CURRENT_PRODUCTION",
+  "at": "2026-12-06T16:22:28.831Z",
+  "runId": "47667279750",
+  "snapshotId": "2026-12-06T15:43:03.671Z",
+  "sha": "95ed3d36890f86dfd4c2e266444738110afe7cac",
+  "source": "iu-affiliate-cj-refresh-coverage-v35.json#cumulative",
+  "everMatchedCount": 208947,
+  "lastPass": {
+    "at": "2026-12-06T15:43:03.671Z",
+    "runId": "47667279750",
+    "refreshMode": "productIds",
+    "publishedUnique": 213668,
+    "passMatchedUnique": 208947,
+    "passNotMatchedUnique": 4721,
+    "passCoveragePct": 97.79,
+    "cumulativeMatchedUnique": 208947,
+    "cumulativeNotMatchedUnique": 4721,
+    "cumulativeCoveragePct": 97.79,
+    "apiRequests": null,
+    "repeatedProducts": null,
+    "priceChanges": null,
+    "availabilityChanges": null,
+    "errors": null,
+    "staleHidden": null,
+    "recovered": 18577,
+    "measured": true,
+    "note": "Measured pass only — not a simulation or capacity estimate."
+  },
+  "horizons": {
+    "3h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 0,
+      "requiredHours": 3,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    },
+    "6h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 0,
+      "requiredHours": 6,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    },
+    "12h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 0,
+      "requiredHours": 12,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    },
+    "24h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 0,
+      "requiredHours": 24,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    },
+    "48h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 0,
+      "requiredHours": 48,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    }
+  },
+  "snapshotCount": 2,
+  "snapshots": [
+    {
+      "at": "2026-12-06T15:43:05.842Z",
+      "runId": "47667279750",
+      "refreshMode": "productIds",
+      "publishedUnique": 213668,
+      "passMatchedUnique": 190370,
+      "passNotMatchedUnique": 23298,
+      "passCoveragePct": 89.1,
+      "cumulativeMatchedUnique": 190370,
+      "cumulativeNotMatchedUnique": 23298,
+      "cumulativeCoveragePct": 89.1,
+      "priceChanges": null,
+      "availabilityChanges": null,
+      "errors": 0,
+      "measured": true
+    },
+    {
+      "at": "2026-12-06T15:43:03.671Z",
+      "runId": "47667279750",
+      "refreshMode": "productIds",
+      "publishedUnique": 213668,
+      "passMatchedUnique": 208947,
+      "passNotMatchedUnique": 4721,
+      "passCoveragePct": 97.79,
+      "cumulativeMatchedUnique": 208947,
+      "cumulativeNotMatchedUnique": 4721,
+      "cumulativeCoveragePct": 97.79,
+      "priceChanges": null,
+      "availabilityChanges": null,
+      "errors": null,
+      "measured": true
+    }
+  ],
+  "note": "Horizons use wall-clock elapsed evidence only; never extrapolated."
+}
