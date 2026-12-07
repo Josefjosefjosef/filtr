@@ -423,25 +423,52 @@ function writeJson(p, obj) {
   fs.renameSync(tmp, p);
 }
 
+const NON_MARKET_TOKENS = new Set([
+  "NULL",
+  "UNDEFINED",
+  "NONE",
+  "N/A",
+  "NA",
+  "UNKNOWN",
+  "-",
+  "CS",
+  "EN",
+  "EL",
+  "CZK",
+  "EUR",
+  "USD",
+  "GBP",
+  "PLN",
+  "HUF",
+  "RON",
+  "BGN",
+  "CHF",
+  "DKK",
+  "SEK",
+  "RSD",
+  "NOK",
+]);
+
 export function marketAllowsCzechRepublic(targetedCountries) {
   const s = String(targetedCountries ?? "").trim();
   if (!s) return null;
-  // CJ staging sometimes serializes missing markets as the literal "null"/"undefined".
-  if (/^(null|undefined|none|n\/a|-)$/i.test(s)) return null;
+  // A currency, a language code, or a placeholder is not an explicit market.
   const parts = s
     .split(/[,;/|]+/)
     .map((x) => x.trim().toUpperCase())
     .filter(Boolean)
-    .filter((p) => !/^(NULL|UNDEFINED|NONE|N\/A|-)$/.test(p));
+    .filter((p) => !NON_MARKET_TOKENS.has(p));
   if (!parts.length) return null;
   const ok = new Set([
     "CZ",
     "CZE",
     "CZECH",
     "CZECHIA",
+    "CZECH REPUBLIC",
     "SK", // SK landings are acceptable for CZ visitors (language priority CZ>SK>EN)
     "SVK",
     "SLOVAKIA",
+    "SLOVAK REPUBLIC",
     "ALL",
     "EU",
     "EUROPE",

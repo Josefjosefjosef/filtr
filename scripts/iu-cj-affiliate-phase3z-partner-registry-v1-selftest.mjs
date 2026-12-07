@@ -60,6 +60,12 @@ expect("norm_dermacol", normalizePartnerBrand("Dermacol CZ/SK/PL/RO") === "derma
 expect("market_cz", marketAllowsCzechRepublic("CZ") === true);
 expect("market_it", marketAllowsCzechRepublic("IT, CH") === false);
 expect("market_empty_null", marketAllowsCzechRepublic("") === null);
+expect("market_currency_unknown", marketAllowsCzechRepublic("CZK") === null && marketAllowsCzechRepublic("EUR, CZK") === null);
+expect("market_language_unknown", marketAllowsCzechRepublic("CS") === null && marketAllowsCzechRepublic("NA") === null);
+expect("market_cz_with_currency", marketAllowsCzechRepublic("CZ, EUR") === true);
+expect("market_de_with_currency", marketAllowsCzechRepublic("DE, EUR") === false);
+expect("market_czech_republic", marketAllowsCzechRepublic("CZECH REPUBLIC") === true);
+expect("market_sk_stays", marketAllowsCzechRepublic("SK") === true);
 expect(
   "tracking_kqzyfj",
   isCjTrackingUrl("https://www.kqzyfj.com/click-101883843-15319224-1707865993000")
