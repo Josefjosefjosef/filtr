@@ -49,7 +49,15 @@ async function fetchOrigin(request: Request): Promise<Response> {
   return fetch(request);
 }
 
+function isStaticAssetPath(pathname: string): boolean {
+  if (pathname === "/sw.js" || pathname === "/manifest.json" || pathname === "/favicon.svg") return true;
+  if (pathname.startsWith("/assets/") || pathname.startsWith("/icons/")) return true;
+  if (/\.(?:js|css|map|png|jpe?g|gif|webp|svg|woff2?|ttf|ico|json)$/i.test(pathname)) return true;
+  return false;
+}
+
 async function fetchOriginMaybePromoteCsp(request: Request, pathname: string): Promise<Response> {
+  if (isStaticAssetPath(pathname)) return fetchOrigin(request);
   if (!isHtmlDocumentPath(pathname)) return fetchOrigin(request);
   if (request.method !== "GET" && request.method !== "HEAD") return fetchOrigin(request);
 

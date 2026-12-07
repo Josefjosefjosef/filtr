@@ -70,10 +70,14 @@ async function main() {
       prehled: !!(document.querySelector("#iuPrehledDneRoot, [data-iu-prehled-dne-root]")),
       nav: !!(document.querySelector("[data-iu-bottom-nav], .iu-bottom-nav, #iuBottomNav")),
       tt: !!(window.trustedTypes && window.__iuTrustedTypesReady),
+      ttPolicies: window.__iuTtPolicyStatus || null,
     }));
 
     if (!shell.body || !shell.prehled) fails.push(`${vp.id}:shell_missing`);
     if (!shell.tt) fails.push(`${vp.id}:tt_bootstrap_missing`);
+    if (!shell.ttPolicies || shell.ttPolicies.default !== true || shell.ttPolicies.escape !== true) {
+      fails.push(`${vp.id}:tt_policies_missing`);
+    }
     if (pageErrors.length) fails.push(`${vp.id}:pageerror=${pageErrors[0]}`);
 
     await context.close();

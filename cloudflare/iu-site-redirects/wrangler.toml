@@ -15,7 +15,13 @@ pattern = "www.infouzel.cz/projects*"
 zone_name = "infouzel.cz"
 
 # XSS-CSP-01/02: HTML documents — promote meta CSP to HTTP response header.
-# Assets (/assets/*, /sw.js, JSON) are intentionally NOT routed here.
+# Exact routes such as "infouzel.cz/" and "…/index.html" miss requests that carry a
+# query string (observed: /?section=… and /index.html?section=… skip the worker).
+# Trailing * keeps query-bearing HTML on the worker. Assets still return quickly
+# via the worker passthrough in src/index.ts.
+# Root exact routes still miss /?section=… (CF exact "/" + query quirk). Deep links
+# must use /index.html?section=… after the index.html* routes below, or a path
+# prefix that already uses a * pattern (see statistiky*).
 [[routes]]
 pattern = "infouzel.cz/"
 zone_name = "infouzel.cz"
@@ -25,11 +31,11 @@ pattern = "www.infouzel.cz/"
 zone_name = "infouzel.cz"
 
 [[routes]]
-pattern = "infouzel.cz/index.html"
+pattern = "infouzel.cz/index.html*"
 zone_name = "infouzel.cz"
 
 [[routes]]
-pattern = "www.infouzel.cz/index.html"
+pattern = "www.infouzel.cz/index.html*"
 zone_name = "infouzel.cz"
 
 [[routes]]
@@ -66,11 +72,11 @@ zone_name = "infouzel.cz"
 
 # EXT-CSP-SECONDARY-01: SW offline fallback document
 [[routes]]
-pattern = "infouzel.cz/offline.html"
+pattern = "infouzel.cz/offline.html*"
 zone_name = "infouzel.cz"
 
 [[routes]]
-pattern = "www.infouzel.cz/offline.html"
+pattern = "www.infouzel.cz/offline.html*"
 zone_name = "infouzel.cz"
 
 [vars]

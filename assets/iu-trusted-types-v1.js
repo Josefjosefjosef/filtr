@@ -562,6 +562,7 @@
     }
   }
 
+  var policyErrors = {};
   if (window.trustedTypes && typeof window.trustedTypes.createPolicy === "function") {
     try {
       // Parser-input only. Never assign to DOM sinks.
@@ -570,7 +571,9 @@
           return String(s == null ? "" : s);
         },
       });
-    } catch (_) {}
+    } catch (err) {
+      policyErrors.parser = String((err && err.message) || err).slice(0, 160);
+    }
     try {
       policies.default = window.trustedTypes.createPolicy("iu-default", {
         createHTML: sanitizeHtml,
@@ -579,13 +582,28 @@
           return url;
         },
       });
-    } catch (_) {}
+    } catch (err) {
+      policyErrors.default = String((err && err.message) || err).slice(0, 160);
+    }
     try {
       policies.escape = window.trustedTypes.createPolicy("iu-escape", {
         createHTML: escapeHtml,
       });
-    } catch (_) {}
+    } catch (err) {
+      policyErrors.escape = String((err && err.message) || err).slice(0, 160);
+    }
   }
+
+  // Browser verification without getPolicyNames (absent in some Chromium builds).
+  window.__iuTtPolicyStatus = {
+    supported: !!(window.trustedTypes && typeof window.trustedTypes.createPolicy === "function"),
+    getPolicyNamesAvailable:
+      !!(window.trustedTypes && typeof window.trustedTypes.getPolicyNames === "function"),
+    parser: !!policies.parser,
+    default: !!policies.default,
+    escape: !!policies.escape,
+    errors: policyErrors,
+  };
 
   function toTrustedHtml(html) {
     if (policies.default) return policies.default.createHTML(String(html || ""));
