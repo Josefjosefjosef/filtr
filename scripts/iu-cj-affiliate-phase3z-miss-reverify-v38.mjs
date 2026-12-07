@@ -45,13 +45,13 @@ function explicitReverifyLanguage(raw) {
   return text;
 }
 
-/** Explicit locale only. Advertiser country is not a product country. */
+/** Explicit locale only. Advertiser country / targetedCountries are not a product country. */
 export function refreshLocaleFromMapped(mapped) {
   return {
     language: explicitReverifyLanguage(mapped?.language),
-    country:
-      explicitReverifyCountry(mapped?.country) ||
-      explicitReverifyCountry(mapped?.targetedCountries),
+    // Product country comes only from an explicit country field. Offer/market
+    // targetedCountries must not invent a product.country.
+    country: explicitReverifyCountry(mapped?.country),
   };
 }
 
