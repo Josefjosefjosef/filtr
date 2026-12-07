@@ -366,7 +366,7 @@
       icon: "iu-aff-hotel",
       description: "Odkazy na vybrané služby pro ubytování a hotely.",
       items: [
-        affPartner("Booking.com", "https://www.tkqlhce.com/click-101883843-13386171-1779903990000", "5096493"),
+        affPartner("Booking.com", "https://www.anrdoezrs.net/click-101883843-13386171-1779903990000", "5096493"),
         affPartner("Spa.cz", "https://www.kqzyfj.com/click-101883843-14446400-1732816773000", "5525941")
       ],
     },
@@ -376,7 +376,7 @@
       icon: "iu-aff-transport",
       description: "Odkazy na vybrané služby související s dopravou a cestováním.",
       items: [
-        affPartner("Leo Express Europe", "https://www.dpbolvw.net/click-101883843-15237230-1753820095000", "6130482")
+        affPartner("Leo Express Europe", "https://www.kqzyfj.com/click-101883843-15237230-1753820095000", "6130482")
       ],
     },
     {
