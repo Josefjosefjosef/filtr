@@ -112,7 +112,14 @@ const locale = refreshLocaleFromMapped({
   currency: "EUR",
   advertiserCountry: "DE",
 });
-assert(locale.language === "cs" && locale.country === "CZ", "explicit reverify locale");
+assert(locale.language === "cs" && locale.country == null, "targets do not invent reverify country");
+const explicitCountry = refreshLocaleFromMapped({
+  language: "cs",
+  country: "CZ",
+  targetedCountries: "DE",
+  advertiserCountry: "DE",
+});
+assert(explicitCountry.language === "cs" && explicitCountry.country === "CZ", "explicit reverify country kept");
 const currencyLanguage = refreshLocaleFromMapped({ language: "CZK", currency: "CZK", advertiserCountry: "CZ" });
 assert(currencyLanguage.language == null && currencyLanguage.country == null, "currency is not a reverify language");
 const placeholderNa = refreshLocaleFromMapped({ country: "NA", language: "de", advertiserCountry: "DE" });
@@ -120,7 +127,7 @@ assert(placeholderNa.country == null && placeholderNa.language === "de", "placeh
 const germany = refreshLocaleFromMapped({ country: "DE" });
 assert(germany.country === "DE", "DE stays a reverify country");
 const fallback = refreshLocaleFromMapped({ country: "NA", targetedCountries: "CZ" });
-assert(fallback.country === "CZ", "placeholder NA falls through to an explicit country");
+assert(fallback.country == null, "placeholder NA does not fall through to targets");
 
 
 console.log(
