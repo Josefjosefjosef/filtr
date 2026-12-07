@@ -342,8 +342,23 @@ const localeMerge = mergeRefreshedProductIntoCard(
 expect(
   "refresh_keeps_explicit_locale",
   localeMerge.card.language === "cs" &&
-    localeMerge.card.country === "CZ" &&
+    localeMerge.card.country === "DE" &&
     localeMerge.card.currency === "EUR"
+);
+const targetsOnly = mergeRefreshedProductIntoCard(
+  { currentPrice: 10, currency: "EUR" },
+  {
+    currentPrice: 10,
+    currency: "EUR",
+    targetedCountries: "CZ",
+    advertiserCountry: "PL",
+    sourceUpdatedAtStatus: SOURCE_UPDATED_AT_STATUS.NOT_PROVIDED,
+  },
+  "2026-11-03T12:00:00Z"
+);
+expect(
+  "refresh_targets_do_not_invent_country",
+  targetsOnly.card.country == null && targetsOnly.card.currency === "EUR"
 );
 const currencyLanguage = mergeRefreshedProductIntoCard(
   { currentPrice: 10, currency: "CZK" },

@@ -693,10 +693,11 @@ export function mergeRefreshedProductIntoCard(card, refreshed, nowIso) {
     refreshed.availability != null &&
     String(refreshed.availability) !== String(card.availability ?? "");
 
-  const countrySource = refreshed.country != null ? refreshed.country : refreshed.targetedCountries;
+  // Product country comes only from an explicit country field. Offer/market
+  // targetedCountries must not invent a product.country.
+  const countrySource = refreshed.country != null ? refreshed.country : null;
   const country =
     explicitRefreshedCountry(refreshed.country) ||
-    explicitRefreshedCountry(refreshed.targetedCountries) ||
     explicitRefreshedCountry(card.country);
   const countryToken = String(countrySource ?? "").trim().toUpperCase();
   const nextFeedId = refreshed.feedId != null && String(refreshed.feedId).trim() !== ""
