@@ -152,6 +152,10 @@ expect("currency_only_unknown", marketAllowsCzechRepublic("CZK") === null && mar
 expect("placeholder_na_unknown", marketAllowsCzechRepublic("NA") === null);
 expect("cz_with_currency_allowed", marketAllowsCzechRepublic("CZ, EUR") === true);
 expect("de_with_currency_blocked", marketAllowsCzechRepublic("DE, EUR") === false);
+expect("rsd_currency_unknown", marketAllowsCzechRepublic("RSD") === null && marketAllowsCzechRepublic("EUR, RSD") === null);
+expect("czech_republic_allowed", marketAllowsCzechRepublic("CZECH REPUBLIC") === true);
+expect("czech_republic_with_currency_allowed", marketAllowsCzechRepublic("CZECH REPUBLIC, EUR") === true);
+expect("placeholder_dash_unknown", marketAllowsCzechRepublic("-") === null);
   expect("cz_market_ready", f3.state === PUB_STATE.PUBLICATION_READY);
   const missingMarket = {
     ...goodCoupon,
