@@ -78,7 +78,7 @@ expect("cz_host_stays_cz_market", czHostMarket.market === "cz" && czHostMarket.s
 const currencyTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "CZK" });
 expect(
   "currency_czk_is_not_cz_target",
-  currencyTarget.ok === false && currencyTarget.reason === "targeted_countries_exclude_cz"
+  currencyTarget.ok === false && currencyTarget.reason === "targeted_countries_missing"
 );
 const czSkTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "CZ, SK" });
 expect("cz_sk_list_includes_cz", czSkTarget.ok === true && czSkTarget.reason === "targeted_countries_include_cz");
@@ -87,7 +87,7 @@ expect("czech_republic_token_includes_cz", czechRepublicTarget.ok === true);
 const literalNullTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "null" });
 expect(
   "literal_null_is_not_cz_target",
-  literalNullTarget.ok === false && literalNullTarget.reason === "targeted_countries_exclude_cz"
+  literalNullTarget.ok === false && literalNullTarget.reason === "targeted_countries_missing"
 );
 const germanyTarget = assessCouponTargetingForCzVisitors({ targetedCountries: "DE" });
 expect("de_excludes_cz", germanyTarget.ok === false && germanyTarget.reason === "targeted_countries_exclude_cz");

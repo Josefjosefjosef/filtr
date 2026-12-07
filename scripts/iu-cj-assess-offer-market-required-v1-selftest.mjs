@@ -40,7 +40,8 @@ assert.equal(czechRepublic.publishReady, true);
 
 const currency = assessOffer({ ...base, targetedCountries: "CZK" }, ref);
 assert.equal(currency.publishReady, false);
-assert.equal(currency.publishBlockers.includes("market_not_targeting_cz"), true);
+assert.equal(currency.publishBlockers.includes("market_targeting_unknown"), true);
+assert.equal(currency.publishBlockers.includes("market_not_targeting_cz"), false);
 
 const czEur = assessOffer({ ...base, targetedCountries: "CZ, EUR" }, ref);
 assert.equal(czEur.publishReady, true);

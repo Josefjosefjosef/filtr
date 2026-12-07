@@ -96,15 +96,42 @@ export function isAutoDiscountPromotionType(pt) {
   return t === "sale/discount" || t === "free shipping";
 }
 
+const NON_MARKET_TOKENS = new Set([
+  "NULL",
+  "UNDEFINED",
+  "NONE",
+  "N/A",
+  "NA",
+  "UNKNOWN",
+  "-",
+  "CS",
+  "EN",
+  "EL",
+  "CZK",
+  "EUR",
+  "USD",
+  "GBP",
+  "PLN",
+  "HUF",
+  "RON",
+  "BGN",
+  "CHF",
+  "DKK",
+  "SEK",
+  "RSD",
+  "NOK",
+]);
+
 export function offerTargetsCzechRepublic(targetedCountries) {
   const s = String(targetedCountries ?? "").trim();
   if (!s) return null;
+  // A currency, a language code, or a placeholder is not an explicit market.
   if (/^(null|undefined|none|n\/a|na|unknown|-)$/i.test(s)) return null;
   const parts = s
     .split(/[,;/|]+/)
     .map((part) => part.trim().toUpperCase())
     .filter(Boolean)
-    .filter((part) => !/^(NULL|UNDEFINED|NONE|N\/A|NA|UNKNOWN|-)$/.test(part));
+    .filter((part) => !NON_MARKET_TOKENS.has(part));
   if (!parts.length) return null;
   const ok = new Set([
     "CZ",
