@@ -103,6 +103,16 @@ expect(
     buildCreativeGroupingStrictKey({ ...base, targetedCountries: "" })
 );
 expect(
+  "currency_in_list_does_not_split_group",
+  buildCreativeGroupingStrictKey({ ...base, targetedCountries: "CZ, EUR" }) ===
+    buildCreativeGroupingStrictKey({ ...base, targetedCountries: "CZ" })
+);
+expect(
+  "currency_list_matches_missing",
+  buildCreativeGroupingStrictKey({ ...base, targetedCountries: "CZK, EUR" }) ===
+    buildCreativeGroupingStrictKey({ ...base, targetedCountries: "" })
+);
+expect(
   "cz_stays_distinct_from_missing",
   buildCreativeGroupingStrictKey(base) !== buildCreativeGroupingStrictKey({ ...base, targetedCountries: "" })
 );
