@@ -86,11 +86,11 @@ expect("placeholder_na_lower_is_not_namibia", explicitProductCountry("na") === n
 expect("explicit_language_cs", explicitProductLanguage("CS") === "cs");
 expect("currency_is_not_language", explicitProductLanguage("EUR") === null);
 
-const explicitCountry = publicProductFromEvidence(
+const targetsOnly = publicProductFromEvidence(
   { productId: "P2", title: "Test", price: 10, currency: "EUR", targetedCountries: "CZ" },
   { affiliateUrl: "https://www.kqzyfj.com/click-101883843-1", partnerMapping: {} }
 );
-expect("single_targeted_country", explicitCountry.country === "CZ" && explicitCountry.currency === "EUR");
+expect("targets_do_not_invent_country", targetsOnly.country === null && targetsOnly.currency === "EUR");
 const manyCountries = publicProductFromEvidence(
   { productId: "P3", title: "Test", price: 10, currency: "EUR", targetedCountries: "DE, AT" },
   { affiliateUrl: "https://www.kqzyfj.com/click-101883843-1", partnerMapping: {} }
@@ -103,6 +103,14 @@ const languageNotCountry = publicProductFromEvidence(
 expect(
   "language_stays_off_country",
   languageNotCountry.language === "cs" && languageNotCountry.country === null && languageNotCountry.currency === "EUR"
+);
+const explicitCountry = publicProductFromEvidence(
+  { productId: "P5", title: "Test", price: 10, currency: "EUR", country: "CZ", targetedCountries: "DE" },
+  { affiliateUrl: "https://www.kqzyfj.com/click-101883843-1", partnerMapping: {} }
+);
+expect(
+  "explicit_country_kept_targets_ignored",
+  explicitCountry.country === "CZ" && explicitCountry.currency === "EUR"
 );
 
 expect(

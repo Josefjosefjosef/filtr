@@ -150,10 +150,11 @@ export function publicProductFromEvidence(productEvidence, catalogRecord) {
     originalPrice: card.originalPrice,
     currency: productEvidence?.currency || null,
     language: explicitProductLanguage(productEvidence?.language),
+    // Product country comes only from an explicit country field. Offer/market
+    // targetedCountries must not invent a product.country.
     country: firstExplicitCountry([
       productEvidence?.country,
-      productEvidence?.targetedCountries,
-      catalogRecord?.targetedCountries,
+      catalogRecord?.country,
     ]),
     discountLabel: null,
     savingsLabel: null,
