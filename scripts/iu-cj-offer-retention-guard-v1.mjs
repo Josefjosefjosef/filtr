@@ -14,11 +14,57 @@ function placementKey(offer) {
   return offerIdentity(offer) + "|" + String(offer.sectionKey || "");
 }
 
+const NON_MARKET_TOKENS = new Set([
+  "NULL",
+  "UNDEFINED",
+  "NONE",
+  "N/A",
+  "NA",
+  "UNKNOWN",
+  "-",
+  "CS",
+  "EN",
+  "EL",
+  "CZK",
+  "EUR",
+  "USD",
+  "GBP",
+  "PLN",
+  "HUF",
+  "RON",
+  "BGN",
+  "CHF",
+  "DKK",
+  "SEK",
+  "RSD",
+  "NOK",
+]);
+
+const CZ_OR_WORLDWIDE = new Set([
+  "CZ",
+  "CZE",
+  "CZECH",
+  "CZECHIA",
+  "CZECH REPUBLIC",
+  "ALL",
+  "EU",
+  "EUROPE",
+  "WW",
+  "WORLDWIDE",
+  "INT",
+  "INTERNATIONAL",
+]);
+
 function marketExplicitlyExcludesCz(value) {
   if (value == null || String(value).trim() === "") return false;
-  const text = String(value).toUpperCase();
-  if (/\bCZ\b|\bCZE\b|\bCZECH/.test(text)) return false;
-  if (/\b(ALL|EU|EUROPE|WW|WORLDWIDE|INT|INTERNATIONAL)\b/.test(text)) return false;
+  // A currency, a language code, or a placeholder is not an explicit market exclusion.
+  const parts = String(value)
+    .split(/[,;/|]+/)
+    .map((part) => part.trim().toUpperCase())
+    .filter(Boolean)
+    .filter((part) => !NON_MARKET_TOKENS.has(part));
+  if (!parts.length) return false;
+  if (parts.some((part) => CZ_OR_WORLDWIDE.has(part))) return false;
   return true;
 }
 
