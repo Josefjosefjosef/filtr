@@ -1079,10 +1079,12 @@ export function releaseLkgHoldsAgainstSource(doc, sourceVerifiedKeys, opts = {})
       p.publishable = true;
       p.publicationReady = true;
       p.publicationEligibility = PUBLICATION_ELIGIBILITY.PUBLICATION_ELIGIBLE;
-      p.lkgValidationClass = LKG_VALIDATION_CLASS.LKG_ELIGIBLE_VERIFIED;
       const authoritativeFresh =
         p.sourceFreshLabelForbidden !== true &&
         (p.freshnessStatus === "SOURCE_FRESH" || p.freshnessStatus === "SOURCE_VERIFIED");
+      p.lkgValidationClass = authoritativeFresh
+        ? LKG_VALIDATION_CLASS.LKG_ELIGIBLE_VERIFIED
+        : LKG_VALIDATION_CLASS.LKG_PENDING_REVERIFY;
       if (!authoritativeFresh) {
         if (
           !p.freshnessStatus ||
