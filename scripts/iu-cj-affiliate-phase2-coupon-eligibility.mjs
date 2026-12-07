@@ -336,6 +336,31 @@ export function assessOfferPresentationVariant(linkMeta = {}, offerText = "") {
 
 const CZ_COUNTRY_TOKENS = new Set(["CZ", "CZE", "CZECH", "CZECHIA", "CZECH REPUBLIC"]);
 const SK_COUNTRY_TOKENS = new Set(["SK", "SVK", "SLOVAKIA", "SLOVAK REPUBLIC"]);
+const NON_TARGET_COUNTRY_TOKENS = new Set([
+  "NULL",
+  "UNDEFINED",
+  "NONE",
+  "N/A",
+  "NA",
+  "UNKNOWN",
+  "-",
+  "CS",
+  "EN",
+  "EL",
+  "CZK",
+  "EUR",
+  "USD",
+  "GBP",
+  "PLN",
+  "HUF",
+  "RON",
+  "BGN",
+  "CHF",
+  "DKK",
+  "SEK",
+  "RSD",
+  "NOK",
+]);
 
 export function explicitTargetCountryTokens(value) {
   return String(value ?? "")
@@ -343,7 +368,8 @@ export function explicitTargetCountryTokens(value) {
     .toUpperCase()
     .split(/[,;/|]+/)
     .map((part) => part.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .filter((part) => !NON_TARGET_COUNTRY_TOKENS.has(part));
 }
 
 export function targetListIncludesCzechRepublic(value) {
@@ -358,7 +384,7 @@ export function assessCouponTargetingForCzVisitors(linkMeta = {}) {
   const tcRaw = String(linkMeta.targetedCountries || "").trim();
   const tokens = explicitTargetCountryTokens(tcRaw);
   if (tokens.length === 0) {
-    return { ok: false, reason: "targeted_countries_missing", detail: null, source: "cj_link_search_targeted_countries" };
+    return { ok: false, reason: "targeted_countries_missing", detail: tcRaw || null, source: "cj_link_search_targeted_countries" };
   }
   if (!targetListIncludesCzechRepublic(tcRaw)) {
     return { ok: false, reason: "targeted_countries_exclude_cz", detail: tcRaw, source: "cj_link_search_targeted_countries" };
