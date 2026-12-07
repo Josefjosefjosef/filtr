@@ -111,8 +111,21 @@ const priced = mapGraphqlProductRow(
   "101883843"
 );
 expect(
-  "currency_not_language_country_kept",
-  priced.language == null && priced.country === "CZ" && priced.currency === "CZK"
+  "currency_not_language_targets_not_country",
+  priced.language == null && priced.country == null && priced.currency === "CZK"
+);
+const explicitCountry = mapGraphqlProductRow(
+  {
+    id: "p10b",
+    country: "CZ",
+    targetedCountries: "DE",
+    price: { amount: "3", currency: "CZK" },
+  },
+  "101883843"
+);
+expect(
+  "explicit_country_kept_targets_ignored",
+  explicitCountry.country === "CZ" && explicitCountry.currency === "CZK"
 );
 const naCountry = mapGraphqlProductRow(
   { id: "p11", country: "NA", price: { amount: "3", currency: "EUR" } },
@@ -124,7 +137,11 @@ const naTarget = mapGraphqlProductRow(
 );
 expect(
   "na_is_not_country",
-  naCountry.country == null && naTarget.country == null && naCountry.countryUnknownReason === "AMBIGUOUS_TOKEN_NA" && naTarget.countryUnknownReason === "AMBIGUOUS_TOKEN_NA" && naCountry.currency === "EUR"
+  naCountry.country == null &&
+    naCountry.countryUnknownReason === "AMBIGUOUS_TOKEN_NA" &&
+    naTarget.country == null &&
+    naTarget.countryUnknownReason == null &&
+    naCountry.currency === "EUR"
 );
 
 console.log(
