@@ -160,12 +160,17 @@ export function indexOffersByAdvertiser(offersPublic) {
 }
 
 const NON_COUNTRY_DECISION = new Set(["NULL", "NONE", "N/A", "NA", "UNKNOWN", "UNDEFINED", "CS", "EN", "EL"]);
+const CURRENCY_NOT_COUNTRY = new Set([
+  "CZK", "EUR", "USD", "GBP", "PLN", "HUF", "RON", "BGN", "CHF", "DKK", "SEK", "RSD",
+]);
 
 export function explicitExportCountry(value) {
   if (value == null) return null;
   const text = String(value).trim();
   if (!text) return null;
-  if (NON_COUNTRY_DECISION.has(text.toUpperCase())) return null;
+  const token = text.toUpperCase();
+  // A whole-value currency is not a country. Mixed lists stay recorded text.
+  if (NON_COUNTRY_DECISION.has(token) || CURRENCY_NOT_COUNTRY.has(token)) return null;
   return text;
 }
 
