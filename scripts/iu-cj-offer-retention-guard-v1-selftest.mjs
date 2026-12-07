@@ -42,6 +42,51 @@ assert.equal(endedFetch.ledger.authoritativeRemoved, 1);
 
 const market = run("market", { linksFetchComplete: false }, [foreign], []);
 assert.equal(market.ledger.retained, 0);
+assert.equal(market.ledger.authoritativeRemoved, 1);
+
+const currencyOnly = {
+  advertiserId: "3",
+  offerId: "7",
+  validTo: "2026-12-20 22:59:00.0",
+  targetedCountries: "CZK",
+  sectionKey: "aff-fashion",
+};
+const currency = run("currency", { linksFetchComplete: false }, [currencyOnly], []);
+assert.equal(currency.ledger.retained, 1);
+assert.equal(currency.ledger.authoritativeRemoved, 0);
+
+const languageOnly = {
+  advertiserId: "4",
+  offerId: "6",
+  validTo: "2026-12-20 22:59:00.0",
+  targetedCountries: "CS",
+  sectionKey: "aff-fashion",
+};
+const language = run("language", { linksFetchComplete: false }, [languageOnly], []);
+assert.equal(language.ledger.retained, 1);
+assert.equal(language.ledger.authoritativeRemoved, 0);
+
+const czechRepublic = {
+  advertiserId: "5",
+  offerId: "5",
+  validTo: "2026-12-20 22:59:00.0",
+  targetedCountries: "CZECH REPUBLIC",
+  sectionKey: "aff-fashion",
+};
+const czechName = run("czech_republic", { linksFetchComplete: false }, [czechRepublic], []);
+assert.equal(czechName.ledger.retained, 1);
+assert.equal(czechName.ledger.authoritativeRemoved, 0);
+
+const deWithCurrency = {
+  advertiserId: "6",
+  offerId: "4",
+  validTo: "2026-12-20 22:59:00.0",
+  targetedCountries: "DE, EUR",
+  sectionKey: "aff-fashion",
+};
+const deCurrency = run("de_currency", { linksFetchComplete: false }, [deWithCurrency], []);
+assert.equal(deCurrency.ledger.retained, 0);
+assert.equal(deCurrency.ledger.authoritativeRemoved, 1);
 
 const duplicate = run("duplicate", { linksFetchComplete: false }, [valid, { ...valid }], []);
 assert.equal(duplicate.ledger.retained, 1);
