@@ -6,6 +6,12 @@ import {
 import { assessActionValidity } from "./iu-cj-affiliate-phase2-media-inventory-lib.mjs";
 import { PRODUCTION_SIGNING_ENABLED } from "./iu-cj-affiliate-phase2-email-ingest-lib.mjs";
 
+function recordedOptionText(value) {
+  if (value == null) return null;
+  const text = String(value).trim();
+  return text ? text : null;
+}
+
 export function buildEmailDerivedBannerRow(message, staging, options = {}) {
   const body = String(message.bodyText || "") + "\n" + String(message.bodyHtmlStripped || "");
   const linkIdMatch = body.match(/LINK\s*ID\s*:?\s*(\d+)/i);
@@ -16,9 +22,10 @@ export function buildEmailDerivedBannerRow(message, staging, options = {}) {
     relationshipStatus: options.relationshipStatus || "joined",
     affiliateClickUrlPresent: hasAffiliateUrl || Boolean(linkIdMatch),
     partnerLinkVerified: false,
-    marketTargeting: options.marketTargeting || (body.match(/\bCZ\b/i) ? "CZ" : "UNKNOWN"),
+    // Free-text "CZ" / diacritics must not invent a market or a country-coded language.
+    marketTargeting: recordedOptionText(options.marketTargeting),
     storeHost: options.storeHost || null,
-    languageHint: body.match(/[ěščřžýáíéúů]/i) ? "CZ" : null,
+    languageHint: recordedOptionText(options.languageHint),
     czDeliveryDocumented: false,
     czAudienceRelevanceDocumented: false,
     linkName: message.subject || null,
