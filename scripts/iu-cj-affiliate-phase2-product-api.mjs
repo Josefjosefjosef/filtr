@@ -361,7 +361,9 @@ export function mapGraphqlProductRow(row, websitePid, opts = {}) {
         : opts.scopedFeedId != null
           ? opts.scopedFeedId
           : null;
-  const countrySource = row?.country != null ? row.country : row?.targetedCountries;
+  // Product country comes only from an explicit country field. Offer/market
+  // targetedCountries must not invent a product.country.
+  const countrySource = row?.country;
   const country = explicitMappedCountry(countrySource);
   const countryToken = String(countrySource ?? "").trim().toUpperCase();
   return {
