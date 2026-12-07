@@ -174,6 +174,7 @@ check("ended_proof_scenarios_ge_7", proof.scenarios.length >= 7, proof.scenarios
 const dj = diffJoinedSets({ partners: [mk(1), mk(2)] }, { partners: [mk(1), mk(3)] }, "x");
 check("diff_joined_sets_informational", dj.absentNowButJoinedBefore.join() === "3" && dj.newlyJoined.join() === "2" && dj.productionEndedEventClaimed === false, dj);
 check("null_text_country_is_unknown", explicitExportCountry("null") === null && explicitExportCountry("NULL") === null && explicitExportCountry("N/A") === null && explicitExportCountry("CS") === null && explicitExportCountry("EN") === null && explicitExportCountry("EL") === null, null);
+check("currency_is_not_export_country", explicitExportCountry("CZK") === null && explicitExportCountry("eur") === null && explicitExportCountry("CZ, EUR") === "CZ, EUR", null);
 check("real_country_lists_stay", explicitExportCountry("CZ") === "CZ" && explicitExportCountry("CZ, SK") === "CZ, SK" && explicitExportCountry("DE") === "DE" && explicitExportCountry("CZ, SK, CS, DE") === "CZ, SK, CS, DE", null);
 const countryRows = buildJoinedPartnerReconciliation({
   registry: { partners: [mk(9, { countryDecision: "null" }), mk(8, { countryDecision: "CZ, SK" })] },
