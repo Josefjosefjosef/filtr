@@ -15,19 +15,24 @@ pattern = "www.infouzel.cz/projects*"
 zone_name = "infouzel.cz"
 
 # XSS-CSP-01/02: HTML documents — promote meta CSP to HTTP response header.
-# Exact routes such as "infouzel.cz/" and "…/index.html" miss requests that carry a
-# query string (observed: /?section=… and /index.html?section=… skip the worker).
-# Trailing * keeps query-bearing HTML on the worker. Assets still return quickly
-# via the worker passthrough in src/index.ts.
-# Root exact routes still miss /?section=… (CF exact "/" + query quirk). Deep links
-# must use /index.html?section=… after the index.html* routes below, or a path
-# prefix that already uses a * pattern (see statistiky*).
+# CF route matching includes the query string; exact paths without a trailing *
+# miss /?section=… and /index.html?section=…. Paths ending in * keep those on
+# the worker. Assets still return quickly via isStaticAssetPath passthrough.
+# Catch-all /* covers root+query (/?section=…) where exact "/" cannot.
 [[routes]]
 pattern = "infouzel.cz/"
 zone_name = "infouzel.cz"
 
 [[routes]]
 pattern = "www.infouzel.cz/"
+zone_name = "infouzel.cz"
+
+[[routes]]
+pattern = "infouzel.cz/*"
+zone_name = "infouzel.cz"
+
+[[routes]]
+pattern = "www.infouzel.cz/*"
 zone_name = "infouzel.cz"
 
 [[routes]]
