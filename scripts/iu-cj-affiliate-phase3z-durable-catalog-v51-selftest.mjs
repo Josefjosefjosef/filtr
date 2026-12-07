@@ -142,6 +142,33 @@ assert(merged.doc.products["1|b"].publicationEligibility === PUBLICATION_ELIGIBI
 assert(merged.doc.products["1|b"].freshnessStatus === "LAST_KNOWN_PENDING_REVERIFY", "b pending");
 assert(merged.doc.products["1|a"].freshnessStatus === "SOURCE_VERIFIED", "a verified");
 assert(merged.doc.products["1|a"].currentPrice === 11, "price updated");
+const unknownAge = mergeIntoDurableCatalog(
+  seed.doc,
+  [
+    {
+      advertiserId: "1",
+      productId: "a",
+      title: "A2",
+      currentPrice: 11,
+      currency: "EUR",
+      affiliateUrl: "https://www.kqzyfj.com/click-1-1",
+      imageUrl: "https://example.com/a.jpg",
+      freshnessStatus: "FETCH_RECENT_SOURCE_AGE_UNKNOWN",
+      sourceFreshLabelForbidden: true,
+    },
+  ],
+  { nowIso: now, staleAfterHours: 72 }
+);
+assert(
+  unknownAge.doc.products["1|a"].freshnessStatus === "FETCH_RECENT_SOURCE_AGE_UNKNOWN",
+  "unknown age stays"
+);
+assert(unknownAge.doc.products["1|a"].sourceFreshLabelForbidden === true, "unknown age forbids verified label");
+assert(unknownAge.doc.products["1|a"].currency === "EUR", "currency stays currency");
+assert(
+  unknownAge.doc.products["1|a"].priceVerifiedAt === seed.doc.products["1|a"].priceVerifiedAt,
+  "unknown age does not write a new price verification"
+);
 assert(merged.stats.publicEligible === 3, "a+b keep-live + c verified eligible");
 
 // Never-LIVE unseen must HOLD (catalog retain ≠ public eligible).
@@ -310,9 +337,11 @@ assert(remGate.ok === true, "oos remediation does not trip shrinkage");
 assert(remGate.oosRemediationRemoved === 1, "oos remediation counted");
 
 const holdDoc = JSON.parse(JSON.stringify(prevWithOos));
+holdDoc.sections[0].products[0].publishable = true;
 const held = applyAvailabilityPublicationHolds(holdDoc);
 assert(held.held === 1, "apply holds oos");
 assert(holdDoc.sections[0].products[0].publicationReady === false, "oos not ready after hold");
+assert(holdDoc.sections[0].products[0].publishable === false, "oos hold clears publishable");
 
 // Availability change across runs: in_stock → out_of_stock must HOLD
 const becameOos = mergeIntoDurableCatalog(oosMerge.doc, [

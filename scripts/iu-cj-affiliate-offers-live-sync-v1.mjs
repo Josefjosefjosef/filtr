@@ -19,6 +19,7 @@ import {
   classifyOfferPublicationState,
   PUB_STATE,
 } from "./iu-cj-affiliate-phase3d-complete-validation-v1.mjs";
+import { applyRetainedOffers } from "./iu-cj-offer-retention-guard-v1.mjs";
 import {
   OFFERS_SCHEMA,
   OFFERS_PUBLIC_REL,
@@ -38,7 +39,10 @@ import {
   inventoryShoppingProductFeedsForPartner,
   isProductSearchOffsetCeiling,
   mapGraphqlProductRow,
+  explicitMappedCountry,
+  explicitMappedLanguage,
 } from "./iu-cj-affiliate-phase2-product-api.mjs";
+import { explicitFeedLanguage } from "./iu-cj-affiliate-phase3z-feed-inventory-v40.mjs";
 import {
   normalizeCjProductText,
   normalizeOffersPublicDocTexts,
@@ -421,6 +425,64 @@ export const OFFER_CROSS_CATEGORY_RULES = [
   { sectionKey: "aff-ubytovani-hotely", re: /\b(hotel|ubytov[aá]n|accommodation|booking\.com)\b/i },
 ];
 
+export const EMPTY_NAV_SECTION_KEYS = Object.freeze([
+  "aff-letenky-letecka-doprava",
+  "aff-cestovni-pojisteni",
+  "aff-finance",
+  "aff-energie-uspor",
+  "aff-tv-streamovani",
+  "aff-realitni-kancelare",
+  "aff-reality-nemovitosti",
+]);
+
+export function ensureEmptyNavigationSections(bySection) {
+  for (const sectionKey of EMPTY_NAV_SECTION_KEYS) {
+    if (bySection.has(sectionKey)) continue;
+    bySection.set(sectionKey, {
+      sectionKey,
+      partnerSlug: null,
+      partnerName: null,
+      advertiserId: null,
+      coupons: [],
+      actions: [],
+      products: [],
+      seenOfferIds: new Set(),
+      seenProductKeys: new Set(),
+    });
+  }
+}
+
+/**
+ * Keep empty navigation shells on a finished offers doc after LKG/growth.
+ * Does not invent products, coupons, or actions.
+ */
+export function ensureEmptyNavigationSectionsOnDoc(doc) {
+  if (!doc || typeof doc !== "object") return doc;
+  const sections = Array.isArray(doc.sections) ? doc.sections : [];
+  const have = new Set(
+    sections.map((s) => (s && s.sectionKey != null ? String(s.sectionKey) : "")).filter(Boolean)
+  );
+  const next = sections.slice();
+  let added = 0;
+  for (const sectionKey of EMPTY_NAV_SECTION_KEYS) {
+    if (have.has(sectionKey)) continue;
+    next.push({
+      sectionKey,
+      partnerSlug: null,
+      partnerName: null,
+      advertiserId: null,
+      coupons: [],
+      actions: [],
+      products: [],
+    });
+    have.add(sectionKey);
+    added += 1;
+  }
+  if (!added) return doc;
+  doc.sections = next;
+  return doc;
+}
+
 export function resolveOfferSectionKeys({ primarySection, text, allowCrossCategory = true } = {}) {
   const keys = [];
   const add = (k) => {
@@ -505,7 +567,90 @@ function isPositiveSalePrice(raw) {
   return Number.isFinite(n) && n > 0;
 }
 
-function toPublicProductCard(p, sectionKey) {
+/**
+ * Feed language by adId. Never uses advertiserCountry as a product country.
+ */
+export function feedLanguageIndex(feeds) {
+  const map = new Map();
+  for (const f of feeds || []) {
+    const id = f && f.adId != null ? String(f.adId).trim() : "";
+    const lang = explicitFeedLanguage(f && f.language);
+    if (id && lang && !map.has(id)) map.set(id, lang);
+  }
+  return map;
+}
+
+/**
+ * Prefer an explicit product language; else one feed language when feedId is known.
+ * Currency and advertiserCountry never become a language or country here.
+ */
+export function resolveProductLocaleFields(mappedOrRow = {}, feedLangByAdId = null) {
+  const language =
+    explicitMappedLanguage(mappedOrRow.language) ||
+    (mappedOrRow.feedId != null && feedLangByAdId
+      ? feedLangByAdId.get(String(mappedOrRow.feedId)) || null
+      : null) ||
+    null;
+  const country = explicitMappedCountry(mappedOrRow.country);
+  return { language, country };
+}
+
+/**
+ * A query scoped to exactly one feed id can carry that id (and its inventory language).
+ * Several ids, or none, do not identify one feed. Never invent a country.
+ */
+export function withScopedFeedLocale(mapped = {}, fetchAdIds = null, feedLangByAdId = null) {
+  const ids = Array.isArray(fetchAdIds)
+    ? fetchAdIds.map((id) => String(id ?? "").trim()).filter(Boolean)
+    : [];
+  const scopedFeedId = ids.length === 1 ? ids[0] : null;
+  const feedId =
+    mapped?.feedId != null && String(mapped.feedId).trim() !== ""
+      ? String(mapped.feedId)
+      : scopedFeedId;
+  const locale = resolveProductLocaleFields(
+    {
+      ...mapped,
+      feedId,
+    },
+    feedLangByAdId
+  );
+  return {
+    feedId,
+    feedIdStatus:
+      feedId != null && String(feedId).trim() !== ""
+        ? "PROVIDED"
+        : mapped?.feedIdStatus || "NOT_PROVIDED",
+    language: locale.language,
+    country: locale.country,
+  };
+}
+
+/**
+ * Re-apply feed language onto public cards that already carry feedId.
+ * Does not invent country; leaves explicit product language untouched.
+ */
+export function backfillPublicProductLocales(doc, feedLangByAdId = null) {
+  if (!doc || !Array.isArray(doc.sections) || !feedLangByAdId || feedLangByAdId.size === 0) {
+    return { filled: 0 };
+  }
+  let filled = 0;
+  for (const sec of doc.sections) {
+    for (const p of sec.products || []) {
+      if (!p || typeof p !== "object") continue;
+      if (explicitMappedLanguage(p.language)) continue;
+      const feedId = p.feedId != null && String(p.feedId).trim() !== "" ? String(p.feedId) : null;
+      if (!feedId) continue;
+      const lang = feedLangByAdId.get(feedId) || null;
+      if (!lang) continue;
+      p.language = lang;
+      filled += 1;
+    }
+  }
+  return { filled };
+}
+
+export function toPublicProductCard(p, sectionKey, feedLangByAdId = null) {
   if (!p || p.publicationReady !== true) return null;
   if (!isCjTrackingUrl(p.affiliateUrl)) return null;
   if (!p.imageUrl || !/^https:\/\//i.test(String(p.imageUrl))) return null;
@@ -514,6 +659,7 @@ function toPublicProductCard(p, sectionKey) {
   if (!isPositiveSalePrice(p.currentPrice)) return null;
   const titleN = normalizeCjProductText(p.title || null);
   const descN = normalizeCjProductText(p.description || null);
+  const locale = resolveProductLocaleFields(p, feedLangByAdId);
   return {
     productId: p.productId || null,
     productVariant: p.productVariant || null,
@@ -524,6 +670,8 @@ function toPublicProductCard(p, sectionKey) {
     currentPrice: p.currentPrice,
     originalPrice: p.originalPrice ?? null,
     currency: p.currency,
+    language: locale.language,
+    country: locale.country,
     discountLabel: null,
     savingsLabel: null,
     validTo: p.validTo || null,
@@ -906,6 +1054,7 @@ export async function refreshPublishedProductsFromCj(opts = {}) {
         matchedKeys.add(key);
         const click = mapped.affiliateClickUrl;
         const trusted = isCjTrackingUrl(click);
+        const refreshLocale = resolveProductLocaleFields(mapped);
         refreshedByKey.set(
           key,
           stampProductFetchClocks(
@@ -917,6 +1066,8 @@ export async function refreshPublishedProductsFromCj(opts = {}) {
               currentPrice: mapped.price != null ? Number(mapped.price) || mapped.price : null,
               originalPrice: null,
               currency: mapped.currency,
+              language: refreshLocale.language,
+              country: refreshLocale.country,
               availability: mapped.availability,
               imageUrl: mapped.imageUrl,
               affiliateUrl: trusted ? click : null,
@@ -1209,6 +1360,15 @@ export function buildOffersPublicFromStaging(opts = {}) {
   const websitePid = String(opts.websitePid || WEBSITE_PID);
   const refDate = opts.refDate || new Date();
   const productsIn = Array.isArray(opts.products) ? opts.products : [];
+  const feedLangByAdId =
+    opts.feedLangByAdId ||
+    feedLanguageIndex(
+      Array.isArray(opts.feedInventory?.feeds)
+        ? opts.feedInventory.feeds
+        : Array.isArray(opts.feedInventory)
+          ? opts.feedInventory
+          : []
+    );
   const rejectReasons = {};
   const bump = (r) => {
     rejectReasons[r] = (rejectReasons[r] || 0) + 1;
@@ -1319,7 +1479,7 @@ export function buildOffersPublicFromStaging(opts = {}) {
     });
     let placed = 0;
     for (const sectionKey of sectionKeys) {
-      const pub = toPublicProductCard(p, sectionKey);
+      const pub = toPublicProductCard(p, sectionKey, feedLangByAdId);
       if (!pub || !pub.sectionKey) {
         bump("product_rejected");
         continue;
@@ -1337,6 +1497,8 @@ export function buildOffersPublicFromStaging(opts = {}) {
     }
     if (!placed) bump("product_unplaced");
   }
+
+  ensureEmptyNavigationSections(bySection);
 
   const sections = [];
   const offerIdSections = new Map();
@@ -1638,6 +1800,9 @@ export async function sampleProductsForManagedPartners(opts = {}) {
   const products = [];
   const sourceProducts = [];
   const feedInventory = [];
+  const feedLangByAdId = feedLanguageIndex(
+    Array.isArray(prevFeedInventory?.feeds) ? prevFeedInventory.feeds : prevFeedInventory
+  );
   const inventoriedAdvertiserIds = new Set();
   const partnerInventoryErrors = {};
   for (const p of sample) {
@@ -1671,7 +1836,7 @@ export async function sampleProductsForManagedPartners(opts = {}) {
         meta.feedsInventoried += inv.feedCount;
         meta.feedDeclaredProductCount += inv.declaredProductCount || 0;
         for (const f of inv.feeds || []) {
-          feedInventory.push({
+          const feedRow = {
             advertiserId: partnerId,
             partnerName: p.title || null,
             adId: f.adId != null ? String(f.adId) : null,
@@ -1686,7 +1851,10 @@ export async function sampleProductsForManagedPartners(opts = {}) {
             inventoryError: inv.error || null,
             inventoriedAt: new Date().toISOString(),
             runId: env.GITHUB_RUN_ID || null,
-          });
+          };
+          feedInventory.push(feedRow);
+          const lang = explicitFeedLanguage(feedRow.language);
+          if (feedRow.adId && lang) feedLangByAdId.set(String(feedRow.adId), lang);
         }
       }
       // V31: resume from durable checkpoint so successive syncs continue past prior window.
@@ -1953,8 +2121,12 @@ export async function sampleProductsForManagedPartners(opts = {}) {
         meta.partnersTruncatedByApiLimit += 1;
       }
       const readyRows = [];
+      const scopedMapOpts =
+        Array.isArray(fetchAdIds) && fetchAdIds.length === 1
+          ? { scopedFeedId: String(fetchAdIds[0]) }
+          : {};
       for (const item of fetched.resultList || []) {
-        const mapped = mapGraphqlProductRow(item, websitePid, {});
+        const mapped = mapGraphqlProductRow(item, websitePid, scopedMapOpts);
         const img = mapped.imageUrl;
         const amount = mapped.price;
         const currency = mapped.currency;
@@ -1970,20 +2142,23 @@ export async function sampleProductsForManagedPartners(opts = {}) {
           trusted && amount != null && currency && typeof img === "string" && /^https:\/\//i.test(img)
         );
         const publicationReady = Boolean(baseReady && !availGate.availabilityHoldReason);
+        const scopedLocale = withScopedFeedLocale(mapped, fetchAdIds, feedLangByAdId);
         const row = stampProductFetchClocks(
           {
             advertiserId: partnerId,
             partnerName: p.title || null,
             sectionKey: p.sectionId || null,
             productId: mapped.productId,
-            feedId: mapped.feedId,
-            feedIdStatus: mapped.feedIdStatus || "NOT_PROVIDED",
+            feedId: scopedLocale.feedId,
+            feedIdStatus: scopedLocale.feedIdStatus || "NOT_PROVIDED",
             title: mapped.name,
             description: mapped.description,
             imageUrl: typeof img === "string" && /^https:\/\//i.test(img) ? img : null,
             currentPrice: amount,
             originalPrice: null,
             currency,
+            language: scopedLocale.language,
+            country: scopedLocale.country,
             affiliateUrl: trusted ? click : null,
             availability: mapped.availability,
             availabilityClass: availGate.availabilityClass,
@@ -2009,9 +2184,9 @@ export async function sampleProductsForManagedPartners(opts = {}) {
             fetchedIdentityRows.push({
               advertiserId: partnerId,
               productId: String(mapped.productId),
-              feedId: mapped.feedId != null ? String(mapped.feedId) : null,
+              feedId: scopedLocale.feedId != null ? String(scopedLocale.feedId) : null,
               currency: currency || null,
-              language: mapped.language || null,
+              language: scopedLocale.language || null,
               categoryKey: p.sectionId || null,
             });
           }
@@ -2464,6 +2639,7 @@ export async function runOffersLiveSync(opts = {}) {
     sectionByAdv,
     websitePid: WEBSITE_PID,
     products,
+    feedInventory,
     refDate: opts.refDate || new Date(),
   });
 
@@ -2753,6 +2929,8 @@ export async function runOffersLiveSync(opts = {}) {
   // Render-time + sync-time expiry / stale price hide
   const freshApplied = applyFreshnessToOffersDocument(doc, { nowMs: Date.now() });
   doc = freshApplied.doc;
+  const offerRetention = applyRetainedOffers(doc, prevPublic, staging, Date.now());
+  doc = offerRetention.doc;
 
   // V36: single authoritative stamp + counts derived from final published occurrences.
   const reconciled = reconcilePublishedProductEvidence({
@@ -3608,6 +3786,19 @@ export async function runOffersLiveSync(opts = {}) {
     };
   }
 
+  // Prefer durable inventory language for public cards that already carry feedId.
+  let localeBackfill = { filled: 0 };
+  try {
+    const feedInvPath = path.join(dataDir, "iu-affiliate-cj-feed-inventory-v40.json");
+    const invForLocale =
+      (Array.isArray(feedInventory) && feedInventory.length ? feedInventory : null) ||
+      (fs.existsSync(feedInvPath) ? readJson(feedInvPath, null)?.feeds : null) ||
+      [];
+    localeBackfill = backfillPublicProductLocales(doc, feedLanguageIndex(invForLocale));
+  } catch {
+    localeBackfill = { filled: 0 };
+  }
+
   const validation = validateOffersPublicPayload(doc, {
     allowLive: doc.liveEnabled === true && armed,
   });
@@ -4063,6 +4254,10 @@ export async function runOffersLiveSync(opts = {}) {
       auditPath,
     };
   }
+
+  // Keep taxonomy navigation shells even when LKG/growth left them out (no invented offers).
+  // Re-assert on the final doc so a later LKG/growth path cannot drop empty nav keys.
+  doc = ensureEmptyNavigationSectionsOnDoc(doc);
 
   // Slim bloated audit sidecars before LKG snapshot + public write (GitHub 100MB blob guard).
   doc = slimOffersPublicAuditSidecars(doc);

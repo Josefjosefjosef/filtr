@@ -23,6 +23,7 @@ import {
   buildInternalProductCard,
 } from "./iu-cj-affiliate-phase2-catalog-coupon-product-cards-v1.mjs";
 import { isCjTrackingUrl } from "./iu-cj-affiliate-catalog-sync-publish-gate-v1.mjs";
+import { classifyCountryToken, COUNTRY_FIELD } from "./iu-cj-country-token-contract-v1.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const OFFERS_SCHEMA = "iu-affiliate-cj-offers-public-v1";
@@ -67,7 +68,8 @@ export function explicitProductCountry(raw) {
     .filter(Boolean);
   if (parts.length !== 1 || !/^[A-Z]{2}$/.test(parts[0])) return null;
   if (LANGUAGE_NOT_COUNTRY.has(parts[0])) return null;
-  return parts[0];
+  const classified = classifyCountryToken(parts[0], COUNTRY_FIELD.DOCUMENTED_PLACEHOLDER);
+  return classified.country;
 }
 
 /**

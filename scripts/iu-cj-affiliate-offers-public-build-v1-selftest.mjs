@@ -81,6 +81,8 @@ expect("currency_code_is_not_country", explicitProductCountry("CZK") === null);
 expect("czech_language_is_not_country", explicitProductCountry("cs") === null);
 expect("english_is_not_country", explicitProductCountry("en") === null);
 expect("german_country_stays", explicitProductCountry("de") === "DE");
+expect("placeholder_na_is_not_namibia", explicitProductCountry("NA") === null);
+expect("placeholder_na_lower_is_not_namibia", explicitProductCountry("na") === null);
 expect("explicit_language_cs", explicitProductLanguage("CS") === "cs");
 expect("currency_is_not_language", explicitProductLanguage("EUR") === null);
 

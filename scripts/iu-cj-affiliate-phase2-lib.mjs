@@ -99,21 +99,19 @@ export function isAutoDiscountPromotionType(pt) {
 export function offerTargetsCzechRepublic(targetedCountries) {
   const s = String(targetedCountries ?? "").trim();
   if (!s) return null;
-  if (/^(null|undefined|none|n\/a|-)$/i.test(s)) return null;
+  if (/^(null|undefined|none|n\/a|na|unknown|-)$/i.test(s)) return null;
   const parts = s
     .split(/[,;/|]+/)
     .map((part) => part.trim().toUpperCase())
     .filter(Boolean)
-    .filter((part) => !/^(NULL|UNDEFINED|NONE|N\/A|-)$/.test(part));
+    .filter((part) => !/^(NULL|UNDEFINED|NONE|N\/A|NA|UNKNOWN|-)$/.test(part));
   if (!parts.length) return null;
   const ok = new Set([
     "CZ",
     "CZE",
     "CZECH",
     "CZECHIA",
-    "SK",
-    "SVK",
-    "SLOVAKIA",
+    "CZECH REPUBLIC",
     "ALL",
     "EU",
     "EUROPE",
