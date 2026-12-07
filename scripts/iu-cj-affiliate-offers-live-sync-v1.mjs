@@ -583,16 +583,41 @@ export function feedLanguageIndex(feeds) {
 /**
  * Prefer an explicit product language; else one feed language when feedId is known.
  * Currency and advertiserCountry never become a language or country here.
+ * Absent values stay null with an explicit status/reason (GATE-15 honesty).
  */
 export function resolveProductLocaleFields(mappedOrRow = {}, feedLangByAdId = null) {
-  const language =
-    explicitMappedLanguage(mappedOrRow.language) ||
-    (mappedOrRow.feedId != null && feedLangByAdId
-      ? feedLangByAdId.get(String(mappedOrRow.feedId)) || null
-      : null) ||
-    null;
+  const feedId =
+    mappedOrRow.feedId != null && String(mappedOrRow.feedId).trim() !== ""
+      ? String(mappedOrRow.feedId)
+      : null;
+  const fromProduct = explicitMappedLanguage(mappedOrRow.language);
+  const fromFeed =
+    !fromProduct && feedId && feedLangByAdId ? feedLangByAdId.get(feedId) || null : null;
+  const language = fromProduct || fromFeed || null;
   const country = explicitMappedCountry(mappedOrRow.country);
-  return { language, country };
+  let languageStatus = "PROVIDED";
+  let languageAbsentReason = null;
+  if (!language) {
+    languageStatus = "NOT_PROVIDED";
+    if (!feedId) languageAbsentReason = "NO_FEED_ID_FOR_LOCALE_LOOKUP";
+    else if (!feedLangByAdId || !feedLangByAdId.has(feedId))
+      languageAbsentReason = "FEED_LANGUAGE_NOT_IN_INVENTORY";
+    else languageAbsentReason = "FEED_LANGUAGE_EMPTY";
+  }
+  let countryStatus = "PROVIDED";
+  let countryAbsentReason = null;
+  if (!country) {
+    countryStatus = "UNKNOWN";
+    countryAbsentReason = "CJ_SHOPPING_PRODUCTS_OMITS_COUNTRY";
+  }
+  return {
+    language,
+    country,
+    languageStatus,
+    languageAbsentReason,
+    countryStatus,
+    countryAbsentReason,
+  };
 }
 
 /**
@@ -623,6 +648,10 @@ export function withScopedFeedLocale(mapped = {}, fetchAdIds = null, feedLangByA
         : mapped?.feedIdStatus || "NOT_PROVIDED",
     language: locale.language,
     country: locale.country,
+    languageStatus: locale.languageStatus,
+    languageAbsentReason: locale.languageAbsentReason,
+    countryStatus: locale.countryStatus,
+    countryAbsentReason: locale.countryAbsentReason,
   };
 }
 
@@ -644,6 +673,8 @@ export function backfillPublicProductLocales(doc, feedLangByAdId = null) {
       const lang = feedLangByAdId.get(feedId) || null;
       if (!lang) continue;
       p.language = lang;
+      p.languageStatus = "PROVIDED";
+      p.languageAbsentReason = null;
       filled += 1;
     }
   }
@@ -671,7 +702,11 @@ export function toPublicProductCard(p, sectionKey, feedLangByAdId = null) {
     originalPrice: p.originalPrice ?? null,
     currency: p.currency,
     language: locale.language,
+    languageStatus: locale.languageStatus,
+    languageAbsentReason: locale.languageAbsentReason,
     country: locale.country,
+    countryStatus: locale.countryStatus,
+    countryAbsentReason: locale.countryAbsentReason,
     discountLabel: null,
     savingsLabel: null,
     validTo: p.validTo || null,
@@ -2158,7 +2193,11 @@ export async function sampleProductsForManagedPartners(opts = {}) {
             originalPrice: null,
             currency,
             language: scopedLocale.language,
+            languageStatus: scopedLocale.languageStatus,
+            languageAbsentReason: scopedLocale.languageAbsentReason,
             country: scopedLocale.country,
+            countryStatus: scopedLocale.countryStatus,
+            countryAbsentReason: scopedLocale.countryAbsentReason,
             affiliateUrl: trusted ? click : null,
             availability: mapped.availability,
             availabilityClass: availGate.availabilityClass,

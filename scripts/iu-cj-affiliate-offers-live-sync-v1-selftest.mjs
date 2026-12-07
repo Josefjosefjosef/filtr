@@ -609,9 +609,16 @@ function expect(name, cond) {
 
   const fromFeed = resolveProductLocaleFields({ feedId: "10", language: null }, idx);
   expect("locale_from_feed", fromFeed.language === "cs" && fromFeed.country == null);
+  expect("locale_from_feed_status", fromFeed.languageStatus === "PROVIDED" && fromFeed.languageAbsentReason == null);
+  expect(
+    "locale_from_feed_country_unknown",
+    fromFeed.countryStatus === "UNKNOWN" &&
+      fromFeed.countryAbsentReason === "CJ_SHOPPING_PRODUCTS_OMITS_COUNTRY"
+  );
 
   const fromMapped = resolveProductLocaleFields({ language: "en", country: "DE", feedId: "10" }, idx);
   expect("locale_mapped_wins", fromMapped.language === "en" && fromMapped.country === "DE");
+  expect("locale_mapped_country_provided", fromMapped.countryStatus === "PROVIDED");
 
   const noInvent = resolveProductLocaleFields(
     { language: "CZK", country: "CS", advertiserCountry: "CZ" },
@@ -620,6 +627,11 @@ function expect(name, cond) {
   expect("locale_no_currency_lang", noInvent.language == null);
   expect("locale_no_lang_as_country", noInvent.country == null);
   expect("locale_no_advertiser_country", noInvent.country == null);
+  expect(
+    "locale_no_feed_reason",
+    noInvent.languageStatus === "NOT_PROVIDED" &&
+      noInvent.languageAbsentReason === "NO_FEED_ID_FOR_LOCALE_LOOKUP"
+  );
 
   const card = toPublicProductCard(
     {
@@ -656,6 +668,14 @@ function expect(name, cond) {
     "aff-moda"
   );
   expect("public_card_locale_blank", blank && blank.language == null && blank.country == null);
+  expect(
+    "public_card_locale_status",
+    blank &&
+      blank.languageStatus === "NOT_PROVIDED" &&
+      blank.languageAbsentReason === "NO_FEED_ID_FOR_LOCALE_LOOKUP" &&
+      blank.countryStatus === "UNKNOWN" &&
+      blank.countryAbsentReason === "CJ_SHOPPING_PRODUCTS_OMITS_COUNTRY"
+  );
 
   const scoped = withScopedFeedLocale(
     { feedId: null, language: null, country: null },
