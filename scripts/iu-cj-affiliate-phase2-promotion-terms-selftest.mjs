@@ -23,6 +23,8 @@ expect("currency_is_unknown", marketOf("CZK") === null);
 expect("language_is_unknown", marketOf("CS") === null);
 expect("cz_stays", marketOf("CZ") === "CZ");
 expect("cz_sk_stays", marketOf("CZ, SK") === "CZ, SK");
+expect("currency_in_list_is_dropped", marketOf("CZ, EUR") === "CZ");
+expect("currency_list_is_unknown", marketOf("EUR, CZK") === null);
 expect("de_stays", marketOf("DE") === "DE");
 expect("czech_republic_stays", marketOf("CZECH REPUBLIC") === "CZECH REPUBLIC");
 
@@ -30,4 +32,4 @@ if (failures.length) {
   console.log(JSON.stringify({ IU_CJ_PROMOTION_TERMS_SELFTEST: "FAIL", failures }));
   process.exit(1);
 }
-console.log(JSON.stringify({ IU_CJ_PROMOTION_TERMS_SELFTEST: "OK", checks: 8 }));
+console.log(JSON.stringify({ IU_CJ_PROMOTION_TERMS_SELFTEST: "OK", checks: 10 }));

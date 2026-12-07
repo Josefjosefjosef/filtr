@@ -149,8 +149,11 @@ const NON_MARKET_GROUP = new Set([
 
 function groupingMarket(value) {
   const text = String(value ?? "").trim().toUpperCase();
-  if (!text || NON_MARKET_GROUP.has(text)) return "_no_tc";
-  return text;
+  if (!text) return "_no_tc";
+  const parts = text.split(/[,;/|]+/).map((part) => part.trim()).filter(Boolean);
+  const kept = parts.filter((part) => !NON_MARKET_GROUP.has(part));
+  if (kept.length === 0) return "_no_tc";
+  return kept.join(", ");
 }
 
 function groupingKeyParts(link) {

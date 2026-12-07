@@ -53,8 +53,12 @@ const NON_MARKET_VALUES = new Set([
 
 function recordedPromotionMarket(value) {
   const text = String(value ?? "").trim();
-  if (!text || NON_MARKET_VALUES.has(text.toUpperCase())) return null;
-  return text;
+  if (!text) return null;
+  const parts = text.split(/[,;/|]+/).map((part) => part.trim()).filter(Boolean);
+  const kept = parts.filter((part) => !NON_MARKET_VALUES.has(part.toUpperCase()));
+  if (kept.length === 0) return null;
+  if (kept.length === parts.length) return text;
+  return kept.join(", ");
 }
 
 const RE = {
