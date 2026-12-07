@@ -158,6 +158,16 @@ async function main() {
     pending.push("script_src_unsafe_inline_pending_deploy");
   }
 
+  // Deep links must keep HTTP CSP. Exact "/" routes miss query strings; index.html* must cover them.
+  const sectionDeep = await fetchHtml("https://infouzel.cz/index.html?section=aff-drogerie");
+  const sectionCsp = (sectionDeep.headers["content-security-policy"] || "").replace(/\s+/g, " ").trim();
+  const sectionEdge = sectionDeep.headers["x-iu-csp-edge"] || "";
+  if (!sectionCsp) fails.push("section_deep_link_missing_http_csp");
+  if (sectionEdge !== "meta-promoted-v1") fails.push("section_deep_link_bad_edge_marker");
+  if (!/require-trusted-types-for\s+'script'/.test(sectionCsp)) {
+    fails.push("section_deep_link_missing_require_trusted_types");
+  }
+
   const lastMod = root.headers["last-modified"] || "";
   console.log(
     "IU_PROD_CSP_LIVE=" +
@@ -173,6 +183,8 @@ async function main() {
         preMetaScriptsExist,
         httpClosesPreCspWindow: Boolean(httpCsp),
         projectsFinalHttpCsp: Boolean(projectsHttpCsp),
+        sectionDeepHttpCsp: Boolean(sectionCsp),
+        sectionDeepEdge: sectionEdge,
         ttEnforce: /require-trusted-types-for/.test(httpCsp || metaCsp),
         unsafeInlineScript: scriptSrcHasUnsafeInline(httpCsp || metaCsp),
         repoScriptSrcClean: repoClean,
