@@ -19,6 +19,7 @@ import {
   feedLanguageIndex,
   withScopedFeedLocale,
   backfillPublicProductLocales,
+  ensurePublicProductLocaleStatus,
   toPublicProductCard,
   runOffersLiveSync,
   sampleProductsForManagedPartners,
@@ -762,6 +763,38 @@ function expect(name, cond) {
   expect("backfill_keeps_explicit", doc.sections[0].products[1].language === "en");
   expect("backfill_skips_no_feed", doc.sections[0].products[2].language == null);
   expect("backfill_skips_unknown_feed", doc.sections[0].products[3].language == null);
+
+  const stamped = ensurePublicProductLocaleStatus(doc, idx);
+  expect("locale_status_stamped_all", stamped.stamped === 4);
+  expect(
+    "locale_status_provided_from_feed",
+    doc.sections[0].products[0].languageStatus === "PROVIDED" &&
+      doc.sections[0].products[0].languageAbsentReason == null
+  );
+  expect(
+    "locale_status_keeps_explicit",
+    doc.sections[0].products[1].languageStatus === "PROVIDED" &&
+      doc.sections[0].products[1].language === "en"
+  );
+  expect(
+    "locale_status_no_feed_reason",
+    doc.sections[0].products[2].languageStatus === "NOT_PROVIDED" &&
+      doc.sections[0].products[2].languageAbsentReason === "NO_FEED_ID_FOR_LOCALE_LOOKUP"
+  );
+  expect(
+    "locale_status_unknown_feed_reason",
+    doc.sections[0].products[3].languageStatus === "NOT_PROVIDED" &&
+      doc.sections[0].products[3].languageAbsentReason === "FEED_LANGUAGE_NOT_IN_INVENTORY"
+  );
+  expect(
+    "locale_status_country_unknown_honest",
+    doc.sections[0].products.every(
+      (row) =>
+        row.country == null &&
+        row.countryStatus === "UNKNOWN" &&
+        row.countryAbsentReason === "CJ_SHOPPING_PRODUCTS_OMITS_COUNTRY"
+    )
+  );
 }
 
 {
