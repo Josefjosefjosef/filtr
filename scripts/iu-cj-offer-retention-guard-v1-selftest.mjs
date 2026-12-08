@@ -18,6 +18,10 @@ assert.equal(incomplete.ledger.expired, 1);
 assert.equal(incomplete.offers.find((offer) => offer.offerId === "1").freshnessStatus, "LKG_PENDING_REVERIFY");
 assert.equal(incomplete.offers.find((offer) => offer.offerId === "1").validTo, valid.validTo);
 assert.equal(incomplete.offers.some((offer) => offer.offerId === "2"), false);
+const retainedOne = incomplete.offers.find((offer) => offer.offerId === "1");
+assert.equal(retainedOne.nextCheckAt, "2026-12-04T12:15:44.259Z");
+assert.equal(retainedOne.lastCheckedAt, "2026-12-04T06:15:44.259Z");
+assert.equal(retainedOne.sourceUpdatedAt == null, true);
 
 const partial = run("partial", { linksFetchComplete: false, links: [kept] }, [valid], [kept]);
 assert.equal(partial.ledger.retained, 1);
