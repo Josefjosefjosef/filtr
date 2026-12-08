@@ -14,6 +14,7 @@ import {
   buildSectionByAdvertiser,
   sectionIdsFromMainButtons,
   resolveOfferSectionKeys,
+  withMainButtonSection,
   resolveProductLocaleFields,
   feedLanguageIndex,
   withScopedFeedLocale,
@@ -84,6 +85,17 @@ function expect(name, cond) {
   });
   expect("main_does_not_override_managed", noOverride["6892836"] === "aff-sport-outdoor");
 
+  expect(
+    "main_button_section_appended",
+    JSON.stringify(withMainButtonSection(["aff-sport-outdoor"], "6892836", { "6892836": "aff-boty" })) ===
+      JSON.stringify(["aff-sport-outdoor", "aff-boty"])
+  );
+  expect(
+    "main_button_section_deduped",
+    JSON.stringify(withMainButtonSection(["aff-boty"], "6892836", { "6892836": "aff-boty" })) ===
+      JSON.stringify(["aff-boty"])
+  );
+
   const stagingSkinners = {
     apiOutage: false,
     advertisers: [{ advertiserId: "6892836", relationshipStatus: "joined" }],
@@ -118,6 +130,33 @@ function expect(name, cond) {
     refDate: new Date("2026-11-02T12:00:00Z"),
   });
   expect("skinners_recovered_with_main_map", (recovered.doc?.stats?.coupons || 0) >= 1);
+
+  const dual = buildOffersPublicFromStaging({
+    staging: stagingSkinners,
+    sectionByAdv: { "6892836": "aff-sport-outdoor" },
+    mainButtonSectionByAdv: { "6892836": "aff-boty" },
+    products: [
+      {
+        advertiserId: "6892836",
+        productId: "sku-1",
+        title: "Skinners trail sock",
+        description: "outdoor trail",
+        affiliateUrl: goodUrl,
+        imageUrl: "https://example.com/sku-1.jpg",
+        currentPrice: 10,
+        currency: "CZK",
+        publicationReady: true,
+      },
+    ],
+    refDate: new Date("2026-11-02T12:00:00Z"),
+  });
+  const dualSections = (dual.doc?.sections || []).map((s) => s.sectionKey);
+  expect("dual_keeps_managed_section", dualSections.includes("aff-sport-outdoor"));
+  expect("dual_also_places_main_button_section", dualSections.includes("aff-boty"));
+  const botyCoupons = (dual.doc?.sections || []).find((s) => s.sectionKey === "aff-boty")?.coupons || [];
+  const botyProducts = (dual.doc?.sections || []).find((s) => s.sectionKey === "aff-boty")?.products || [];
+  expect("dual_main_button_has_coupon", botyCoupons.some((c) => String(c.offerId || c.linkId || "") === "16991292" || String(c.couponCode) === "CJ15"));
+  expect("dual_main_button_has_product", botyProducts.some((p) => String(p.productId) === "sku-1"));
 }
 
 {
