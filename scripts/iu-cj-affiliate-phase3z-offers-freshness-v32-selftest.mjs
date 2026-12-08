@@ -183,19 +183,22 @@ expect("future_row_keeps_currency", futureCoupon.currency === "EUR");
 expect("active_coupon_stays_ready", activeCoupon.publicationReady === true);
 expect(
   "active_coupon_window_is_not_source_fresh",
-  activeCoupon.freshnessStatus === FRESHNESS_STATUS.UNVERIFIED &&
+  activeCoupon.freshnessStatus === FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN &&
     activeCoupon.sourceFreshLabelForbidden === true &&
-    activeCoupon.freshnessReason === "never_refreshed" &&
+    activeCoupon.freshnessReason === "fetch_recent_source_age_unknown" &&
     activeCoupon.validityReason === "within_window" &&
     activeCoupon.validityStatus === "BOUNDED" &&
-    activeCoupon.sourceUpdatedAt == null
+    activeCoupon.sourceUpdatedAt == null &&
+    activeCoupon.nextCheckAt != null
 );
 const activeAction = applied.doc.sections[0].actions.find((row) => row.offerId === "a1");
 expect(
   "active_action_window_is_not_source_fresh",
   activeAction.publicationReady === true &&
-    activeAction.freshnessStatus === FRESHNESS_STATUS.UNVERIFIED &&
-    activeAction.sourceFreshLabelForbidden === true
+    activeAction.freshnessStatus === FRESHNESS_STATUS.FETCH_RECENT_SOURCE_AGE_UNKNOWN &&
+    activeAction.sourceFreshLabelForbidden === true &&
+    activeAction.nextCheckAt != null &&
+    activeAction.sourceUpdatedAt == null
 );
 const fetchedOnly = applyFreshnessToOffersDocument({
   sections: [{

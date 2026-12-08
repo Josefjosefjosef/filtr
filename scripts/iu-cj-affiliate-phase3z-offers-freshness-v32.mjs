@@ -369,13 +369,24 @@ function classifyBoundedOfferSource(row, nowMs, policy) {
 }
 
 
-function offerRetryClock(row, policy) {
+function offerRetryClock(row, policy, nowMs = null) {
   const existing = row && row.nextCheckAt ? Date.parse(String(row.nextCheckAt)) : NaN;
   if (Number.isFinite(existing)) return String(row.nextCheckAt);
   const basis = row?.lastCheckedAt || row?.fetchedAt || row?.offerLoadedAt || row?.sourceBatchFetchedAt || null;
   const basisMs = basis ? Date.parse(String(basis)) : NaN;
-  if (!Number.isFinite(basisMs)) return null;
-  return new Date(basisMs + policy.couponActionSourceSyncMs).toISOString();
+  const startMs = Number.isFinite(basisMs)
+    ? basisMs
+    : Number.isFinite(Number(nowMs))
+      ? Number(nowMs)
+      : Date.now();
+  return new Date(startMs + policy.couponActionSourceSyncMs).toISOString();
+}
+
+function offerSyncCheckedAt(row, nowMs) {
+  const existing =
+    row?.lastCheckedAt || row?.fetchedAt || row?.offerLoadedAt || row?.sourceBatchFetchedAt || null;
+  if (existing && Number.isFinite(Date.parse(String(existing)))) return String(existing);
+  return new Date(Number.isFinite(Number(nowMs)) ? Number(nowMs) : Date.now()).toISOString();
 }
 
 /**
@@ -444,14 +455,16 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
       }
       // publicationReady must not follow from mere existence — require identity + bounded (or explicit) validity.
       const validityStatus = ex.unknownValidity ? "UNKNOWN" : "BOUNDED";
-      const source = classifyBoundedOfferSource(c, nowMs, policy);
+      const checkedAt = offerSyncCheckedAt(c, nowMs);
+      const couponForFreshness = { ...c, lastCheckedAt: checkedAt, fetchedAt: c.fetchedAt || checkedAt };
+      const source = classifyBoundedOfferSource(couponForFreshness, nowMs, policy);
       next.coupons.push({
         ...c,
         offerId: String(c.offerId),
         validFrom: c.validFrom || c.validFromDate || c.startDate || null,
         validTo: c.validTo || c.validUntil || c.endDate || null,
-        lastCheckedAt: c.lastCheckedAt || null,
-        fetchedAt: c.fetchedAt || null,
+        lastCheckedAt: checkedAt,
+        fetchedAt: c.fetchedAt || checkedAt,
         sourceUpdatedAt: source.sourceUpdatedAt,
         sourceUpdatedAtStatus: source.sourceUpdatedAtStatus,
         freshnessStatus: ex.unknownValidity ? FRESHNESS_STATUS.UNVERIFIED : source.freshnessStatus,
@@ -460,7 +473,7 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
         validityStatus,
         sourceFreshLabelForbidden: ex.unknownValidity ? true : source.sourceFreshLabelForbidden,
         publicationReady: c.publicationReady === true && !ex.unknownValidity && hasId,
-        nextCheckAt: offerRetryClock(c, policy),
+        nextCheckAt: offerRetryClock(couponForFreshness, policy, nowMs),
       });
     }
     for (const a of sec.actions || []) {
@@ -487,14 +500,16 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
         continue;
       }
       const validityStatus = ex.unknownValidity ? "UNKNOWN" : "BOUNDED";
-      const source = classifyBoundedOfferSource(a, nowMs, policy);
+      const checkedAt = offerSyncCheckedAt(a, nowMs);
+      const actionForFreshness = { ...a, lastCheckedAt: checkedAt, fetchedAt: a.fetchedAt || checkedAt };
+      const source = classifyBoundedOfferSource(actionForFreshness, nowMs, policy);
       next.actions.push({
         ...a,
         offerId: String(a.offerId),
         validFrom: a.validFrom || a.validFromDate || a.startDate || null,
         validTo: a.validTo || a.validUntil || a.endDate || null,
-        lastCheckedAt: a.lastCheckedAt || null,
-        fetchedAt: a.fetchedAt || null,
+        lastCheckedAt: checkedAt,
+        fetchedAt: a.fetchedAt || checkedAt,
         sourceUpdatedAt: source.sourceUpdatedAt,
         sourceUpdatedAtStatus: source.sourceUpdatedAtStatus,
         freshnessStatus: ex.unknownValidity ? FRESHNESS_STATUS.UNVERIFIED : source.freshnessStatus,
@@ -503,7 +518,7 @@ export function applyFreshnessToOffersDocument(doc, opts = {}) {
         validityStatus,
         sourceFreshLabelForbidden: ex.unknownValidity ? true : source.sourceFreshLabelForbidden,
         publicationReady: a.publicationReady === true && !ex.unknownValidity && hasId,
-        nextCheckAt: offerRetryClock(a, policy),
+        nextCheckAt: offerRetryClock(actionForFreshness, policy, nowMs),
       });
     }
     for (const p of sec.products || []) {
