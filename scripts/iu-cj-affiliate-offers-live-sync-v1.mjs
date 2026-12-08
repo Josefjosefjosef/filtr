@@ -499,6 +499,19 @@ export function resolveOfferSectionKeys({ primarySection, text, allowCrossCatego
   return keys;
 }
 
+/**
+ * Keep the published main-button section in the placement set even when
+ * managed-public/policy mapped the advertiser elsewhere. Does not invent
+ * sections: only adds an already-published aff-* main-button id.
+ */
+export function withMainButtonSection(sectionKeys, advertiserId, mainButtonSectionByAdv = {}) {
+  const keys = Array.isArray(sectionKeys) ? sectionKeys.filter(Boolean) : [];
+  const mainSec = String(mainButtonSectionByAdv?.[String(advertiserId || "")] || "").trim();
+  if (!mainSec.startsWith("aff-")) return keys;
+  if (keys.includes(mainSec)) return keys;
+  return keys.concat([mainSec]);
+}
+
 export function offerEvidenceText(linkOrProduct = {}) {
   return [
     linkOrProduct.linkName,
@@ -1392,6 +1405,7 @@ export function crossCategoryPlacementKey(item) {
 export function buildOffersPublicFromStaging(opts = {}) {
   const staging = opts.staging || { advertisers: [], links: [], apiOutage: true };
   const sectionByAdv = opts.sectionByAdv || {};
+  const mainButtonSectionByAdv = opts.mainButtonSectionByAdv || {};
   const websitePid = String(opts.websitePid || WEBSITE_PID);
   const refDate = opts.refDate || new Date();
   const productsIn = Array.isArray(opts.products) ? opts.products : [];
@@ -1483,11 +1497,15 @@ export function buildOffersPublicFromStaging(opts = {}) {
       bump("public_card_rejected");
       continue;
     }
-    const sectionKeys = resolveOfferSectionKeys({
-      primarySection: pubBase.sectionKey,
-      text: offerEvidenceText(link) + " " + offerEvidenceText(card),
-      allowCrossCategory: opts.allowCrossCategory !== false,
-    });
+    const sectionKeys = withMainButtonSection(
+      resolveOfferSectionKeys({
+        primarySection: pubBase.sectionKey,
+        text: offerEvidenceText(link) + " " + offerEvidenceText(card),
+        allowCrossCategory: opts.allowCrossCategory !== false,
+      }),
+      pubBase.advertiserId,
+      mainButtonSectionByAdv
+    );
     let placed = 0;
     for (const sectionKey of sectionKeys) {
       const pub = { ...pubBase, sectionKey, sectionKeys };
@@ -1507,11 +1525,15 @@ export function buildOffersPublicFromStaging(opts = {}) {
   for (const p of productsIn) {
     const primary =
       sectionByAdv[String(p.advertiserId || "")] || p.sectionKey || null;
-    const sectionKeys = resolveOfferSectionKeys({
-      primarySection: primary,
-      text: offerEvidenceText(p),
-      allowCrossCategory: opts.allowCrossCategory !== false,
-    });
+    const sectionKeys = withMainButtonSection(
+      resolveOfferSectionKeys({
+        primarySection: primary,
+        text: offerEvidenceText(p),
+        allowCrossCategory: opts.allowCrossCategory !== false,
+      }),
+      p.advertiserId,
+      mainButtonSectionByAdv
+    );
     let placed = 0;
     for (const sectionKey of sectionKeys) {
       const pub = toPublicProductCard(p, sectionKey, feedLangByAdId);
@@ -2676,6 +2698,7 @@ export async function runOffersLiveSync(opts = {}) {
   const built = buildOffersPublicFromStaging({
     staging,
     sectionByAdv,
+    mainButtonSectionByAdv: sectionIdsFromMainButtons(mainButtons),
     websitePid: WEBSITE_PID,
     products,
     feedInventory,
