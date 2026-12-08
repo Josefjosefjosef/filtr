@@ -694,6 +694,36 @@ export function backfillPublicProductLocales(doc, feedLangByAdId = null) {
   return { filled };
 }
 
+/**
+ * Stamp language/country status on every public product row.
+ * Never invents language or country values; only records PROVIDED/UNKNOWN reasons.
+ */
+export function ensurePublicProductLocaleStatus(doc, feedLangByAdId = null) {
+  if (!doc || !Array.isArray(doc.sections)) return { stamped: 0, languageFilled: 0 };
+  let stamped = 0;
+  let languageFilled = 0;
+  for (const sec of doc.sections) {
+    for (const p of sec.products || []) {
+      if (!p || typeof p !== "object") continue;
+      const beforeLang = explicitMappedLanguage(p.language);
+      const locale = resolveProductLocaleFields(p, feedLangByAdId);
+      if (!beforeLang && locale.language) {
+        p.language = locale.language;
+        languageFilled += 1;
+      }
+      p.languageStatus = locale.languageStatus;
+      p.languageAbsentReason = locale.languageAbsentReason;
+      if (p.country == null || String(p.country).trim() === "") {
+        p.country = locale.country;
+      }
+      p.countryStatus = locale.countryStatus;
+      p.countryAbsentReason = locale.countryAbsentReason;
+      stamped += 1;
+    }
+  }
+  return { stamped, languageFilled };
+}
+
 export function toPublicProductCard(p, sectionKey, feedLangByAdId = null) {
   if (!p || p.publicationReady !== true) return null;
   if (!isCjTrackingUrl(p.affiliateUrl)) return null;
@@ -3850,15 +3880,19 @@ export async function runOffersLiveSync(opts = {}) {
 
   // Prefer durable inventory language for public cards that already carry feedId.
   let localeBackfill = { filled: 0 };
+  let localeStatus = { stamped: 0, languageFilled: 0 };
   try {
     const feedInvPath = path.join(dataDir, "iu-affiliate-cj-feed-inventory-v40.json");
     const invForLocale =
       (Array.isArray(feedInventory) && feedInventory.length ? feedInventory : null) ||
       (fs.existsSync(feedInvPath) ? readJson(feedInvPath, null)?.feeds : null) ||
       [];
-    localeBackfill = backfillPublicProductLocales(doc, feedLanguageIndex(invForLocale));
+    const feedLangByAdId = feedLanguageIndex(invForLocale);
+    localeBackfill = backfillPublicProductLocales(doc, feedLangByAdId);
+    localeStatus = ensurePublicProductLocaleStatus(doc, feedLangByAdId);
   } catch {
     localeBackfill = { filled: 0 };
+    localeStatus = ensurePublicProductLocaleStatus(doc, null);
   }
 
   const validation = validateOffersPublicPayload(doc, {
