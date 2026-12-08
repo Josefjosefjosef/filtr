@@ -104,6 +104,16 @@ export function retainPreviousOffers({ previousOffers, nextOffers, staging, nowM
       authoritativeRemoved.push(offer);
       continue;
     }
+    const checkedAt =
+      offer.lastCheckedAt ||
+      offer.fetchedAt ||
+      offer.offerLoadedAt ||
+      offer.sourceBatchFetchedAt ||
+      new Date(now).toISOString();
+    const existingNext = offer.nextCheckAt ? Date.parse(String(offer.nextCheckAt)) : NaN;
+    const nextCheckAt = Number.isFinite(existingNext)
+      ? String(offer.nextCheckAt)
+      : new Date(Date.parse(String(checkedAt)) + 6 * 60 * 60 * 1000).toISOString();
     retained.push({
       ...offer,
       publicationReady: false,
@@ -111,6 +121,11 @@ export function retainPreviousOffers({ previousOffers, nextOffers, staging, nowM
       retention: "LKG_PENDING_REVERIFY",
       retentionReason: staging && staging.apiOutage === true ? "API_OUTAGE" : "FETCH_NOT_PROVEN_COMPLETE",
       freshnessStatus: "LKG_PENDING_REVERIFY",
+      lastCheckedAt: checkedAt,
+      fetchedAt: offer.fetchedAt || checkedAt,
+      nextCheckAt,
+      // Sync observation clock only — never invent sourceUpdatedAt.
+      sourceUpdatedAt: offer.sourceUpdatedAt || null,
     });
   }
   const added = next.filter((offer) => !previousIds.has(offerIdentity(offer))).length;
