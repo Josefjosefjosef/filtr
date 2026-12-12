@@ -345,6 +345,17 @@ assert.ok(dryExec.dryRunBatch.batchSize <= 25);
 assert.equal(dryExec.pipelineArming, null);
 assert.equal(dryExec.auth.consumed, false);
 
+const explicitLivePrechecks = {
+  backupPlanReady: true,
+  requiredCiPass: true,
+  pagesPass: true,
+  joinedRegistryPass: true,
+  czEligibilityPass: true,
+  paidPositionsPass: true,
+  stopMechanismPass: true,
+  rollbackReady: true,
+};
+
 /* Live without gate → locked */
 const liveNoGate = await executeGrowthActivation({
   ownerApprovalToken: dryToken.token,
@@ -356,7 +367,7 @@ const liveNoGate = await executeGrowthActivation({
   offersDoc,
   durableProducts: durable,
   joinedPartners: [{ advertiserId: "222", name: "PartnerX", status: "JOINED" }],
-  backupPlanReady: true,
+  ...explicitLivePrechecks,
   env: { IU_CJ_PUBLIC_GROWTH_UNCAPPED: "0", IU_CJ_GROWTH_NONCE_ALLOW_INSECURE_LOCAL: "1" },
 });
 assert.equal(liveNoGate.reason, "GROWTH_GATE_LOCKED");
@@ -393,9 +404,7 @@ const liveArm = await executeGrowthActivation({
   offersDoc,
   durableProducts: durable,
   joinedPartners: [{ advertiserId: "222", name: "PartnerX", status: "JOINED" }],
-  backupPlanReady: true,
-  requiredCiPass: true,
-  pagesPass: true,
+  ...explicitLivePrechecks,
   env: { IU_CJ_PUBLIC_GROWTH_UNCAPPED: "1", IU_CJ_GROWTH_NONCE_ALLOW_INSECURE_LOCAL: "1" },
   armReceiptPath: armPath,
 });
@@ -417,9 +426,36 @@ const liveReplay = await executeGrowthActivation({
   mainSha,
   dryRun: false,
   env: { IU_CJ_PUBLIC_GROWTH_UNCAPPED: "1", IU_CJ_GROWTH_NONCE_ALLOW_INSECURE_LOCAL: "1" },
-  backupPlanReady: true,
+  ...explicitLivePrechecks,
 });
 assert.equal(liveReplay.reason, "OWNER_APPROVAL_REPLAY");
+
+/* Omitted live precheck stays closed and does not arm */
+const omittedToken = mintOwnerApprovalToken({
+  hmacSecret,
+  generationId,
+  mainSha,
+  firstBatchMax: 25,
+  nonce: "omit-precheck-" + Date.now(),
+});
+const withoutRollback = { ...explicitLivePrechecks };
+delete withoutRollback.rollbackReady;
+const omittedLive = await executeGrowthActivation({
+  ownerApprovalToken: omittedToken.token,
+  hmacSecret,
+  ...localStoreOpts,
+  generationId,
+  mainSha,
+  dryRun: false,
+  offersDoc,
+  durableProducts: durable,
+  joinedPartners: [{ advertiserId: "222", name: "PartnerX", status: "JOINED" }],
+  ...withoutRollback,
+  env: { IU_CJ_PUBLIC_GROWTH_UNCAPPED: "1", IU_CJ_GROWTH_NONCE_ALLOW_INSECURE_LOCAL: "1" },
+});
+assert.equal(omittedLive.reason, "PRECHECK_FAILED");
+assert.equal(omittedLive.executed, false);
+assert.ok(omittedLive.precheckFails.includes("rollback_not_ready"));
 
 /* Offline canary */
 const canary = runSafeAutonomousGrowthCanary({
