@@ -126,3 +126,39 @@ export function measureCatalogCapacity(input = {}) {
     note: "ETA uses declared remaining totals (may include duplicates across feeds) — upper-bound, not unique identity guarantee. Do not present as validated until reproducible=true with timed run evidence.",
   };
 }
+
+export const PUBLIC_GROWTH_CAP_ABS = 500;
+
+/**
+ * Read a public growth budget. Never raises the cap and never arms growth.
+ * A stored feed of new products stays inside the 500 cumulative cap.
+ */
+export function assessPublicGrowthCap(budget = {}) {
+  const maxCumulativeAbs = Number(budget.maxCumulativeAbs);
+  const added = Number(budget.cumulativeAddedSinceBaseline);
+  const remaining = Number(budget.cumulativeRemaining);
+  const allowedNew = Number(budget.allowedNew);
+  const keptNew = Number(budget.keptNew);
+  const uncappedMode = budget.uncappedMode === true;
+  const reasons = [];
+  if (uncappedMode) reasons.push("UNCAPPED");
+  if (!Number.isFinite(maxCumulativeAbs) || maxCumulativeAbs !== PUBLIC_GROWTH_CAP_ABS) reasons.push("CAP_NOT_500");
+  if (!Number.isFinite(added) || added < 0 || added > PUBLIC_GROWTH_CAP_ABS) reasons.push("ADDED_OUTSIDE_CAP");
+  if (!Number.isFinite(remaining) || remaining < 0 || remaining > PUBLIC_GROWTH_CAP_ABS) reasons.push("REMAINING_OUTSIDE_CAP");
+  if (Number.isFinite(added) && Number.isFinite(remaining) && added + remaining !== PUBLIC_GROWTH_CAP_ABS) reasons.push("BUDGET_SUM");
+  if (!Number.isFinite(allowedNew) || allowedNew < 0 || !Number.isFinite(remaining) || allowedNew > remaining) reasons.push("ALLOWED_NEW");
+  if (!Number.isFinite(keptNew) || keptNew < 0 || !Number.isFinite(allowedNew) || keptNew > allowedNew) reasons.push("KEPT_NEW");
+  return {
+    schema: "iu-cj-affiliate-public-growth-cap-v51",
+    capped: reasons.length === 0,
+    raiseCap: false,
+    armGrowth: false,
+    maxCumulativeAbs: Number.isFinite(maxCumulativeAbs) ? maxCumulativeAbs : null,
+    cumulativeAddedSinceBaseline: Number.isFinite(added) ? added : null,
+    cumulativeRemaining: Number.isFinite(remaining) ? remaining : null,
+    allowedNew: Number.isFinite(allowedNew) ? allowedNew : null,
+    keptNew: Number.isFinite(keptNew) ? keptNew : null,
+    uncappedMode,
+    reasons,
+  };
+}
