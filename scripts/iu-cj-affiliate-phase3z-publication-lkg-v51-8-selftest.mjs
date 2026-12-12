@@ -514,6 +514,10 @@ const releasedProd = released.doc.sections[0].products.find((p) => p.productId =
 assert(releasedProd.lkgPublicHold === false, "hold flag cleared");
 assert(releasedProd.freshnessStatus !== "SOURCE_VERIFIED", "seen key is not a verified source age");
 assert(releasedProd.sourceFreshLabelForbidden === true, "released hold still forbids a verified price label");
+assert(
+  releasedProd.lkgValidationClass === LKG_VALIDATION_CLASS.LKG_PENDING_REVERIFY,
+  "seen hold is not labeled verified"
+);
 const freshHeld = {
   sections: [
     {
@@ -544,6 +548,10 @@ const freshProd = freshReleased.doc.sections[0].products[0];
 assert(freshProd.lkgPublicHold === false, "authoritative hold can clear");
 assert(freshProd.freshnessStatus === "SOURCE_FRESH", "authoritative freshness stays");
 assert(freshProd.sourceFreshLabelForbidden === false, "authoritative row may keep a verified label");
+assert(
+  freshProd.lkgValidationClass === LKG_VALIDATION_CLASS.LKG_ELIGIBLE_VERIFIED,
+  "authoritative hold stays verified"
+);
 const stillHeld = releaseLkgHoldsAgainstSource(holdMerged.doc, new Set(), {});
 assert(stillHeld.progress.LKG_RELEASED_TO_PUBLIC === 0, "no release without source");
 // incomplete+age-exceeded product remains eligible without needing hold-release
