@@ -155,8 +155,18 @@ export function buildSectionShardDoc(offersDoc, section, opts = {}) {
   return sealDocIntegrity(doc, { generationId });
 }
 
+function sectionProductsForPage(section, products, pageIndex) {
+  const next = { ...section, products };
+  if (pageIndex > 0) {
+    next.coupons = [];
+    next.actions = [];
+  }
+  return next;
+}
+
 /**
  * Pack one section into one or more page shard docs under soft max bytes.
+ * Coupons and actions stay on the first page. Later pages carry products only.
  */
 export function packSectionIntoPageShards(offersDoc, section, opts = {}) {
   const softMax = Math.max(
@@ -179,7 +189,7 @@ export function packSectionIntoPageShards(offersDoc, section, opts = {}) {
     while (lo <= hi) {
       const mid = Math.floor((lo + hi) / 2);
       const slice = products.slice(cursor, cursor + mid);
-      const probeSec = { ...section, products: slice };
+      const probeSec = sectionProductsForPage(section, slice, pages.length);
       const probe = buildSectionShardDoc(offersDoc, probeSec, {
         pageIndex: pages.length,
         pageCount: 1,
@@ -201,7 +211,7 @@ export function packSectionIntoPageShards(offersDoc, section, opts = {}) {
 
   const pageCount = pages.length;
   return pages.map((slice, pageIndex) => {
-    const sec = { ...section, products: slice };
+    const sec = sectionProductsForPage(section, slice, pageIndex);
     const doc = buildSectionShardDoc(offersDoc, sec, { pageIndex, pageCount });
     const fileName =
       pageIndex === 0 ? key + ".json" : key + "__p" + String(pageIndex + 1) + ".json";
