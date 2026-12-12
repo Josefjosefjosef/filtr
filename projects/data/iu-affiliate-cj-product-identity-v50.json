@@ -1,0 +1,8027 @@
+{
+  "schema": "iu-cj-affiliate-phase3z-product-identity-v50",
+  "at": "2026-12-12T19:39:11.896Z",
+  "runId": "49007172721",
+  "sha": "b60f54321617e040e01bc040142600a406364851",
+  "note": "UNIQUE = distinct compoundIdentity(advertiserId|productId|variant when present) in this fetch window. Same productId across partners is NOT a collision. UNIQUE ≠ fetchedRows unless zero duplicates.",
+  "accounting": {
+    "fetchedRowsWithIdentity": 268812,
+    "uniqueIdentitiesInRun": 268812,
+    "duplicateApiRows": 0,
+    "uniqueEqualsFetchedRows": true,
+    "publishedUnique": 3364,
+    "publishedOccurrences": 4053,
+    "duplicateSameFeedSignals": 0,
+    "duplicateCrossFeedSamePartner": 0,
+    "crossPartnerSameProductIdCount": 1
+  },
+  "presentationBudgetNote": "READY→PUBLISHED gap is driven by per-partner presentation budget (selectPresentationSlice), not by wiping UNIQUE identities.",
+  "rows": [
+    {
+      "advertiserId": "5284288",
+      "productId": "1000413",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1000413",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1001623",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1001623",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1002487",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1002487",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "100541",
+      "productVariant": null,
+      "compoundIdentity": "5284288|100541",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1021159",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1021159",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1021161",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1021161",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1021629",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1021629",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1022271",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1022271",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1023117",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1023117",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1024631",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1024631",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1026289",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1026289",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "102678",
+      "productVariant": null,
+      "compoundIdentity": "5284288|102678",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "102896",
+      "productVariant": null,
+      "compoundIdentity": "5284288|102896",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "103431",
+      "productVariant": null,
+      "compoundIdentity": "5284288|103431",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "103846",
+      "productVariant": null,
+      "compoundIdentity": "5284288|103846",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "103946",
+      "productVariant": null,
+      "compoundIdentity": "5284288|103946",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1040801",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1040801",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "104239",
+      "productVariant": null,
+      "compoundIdentity": "5284288|104239",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "104283",
+      "productVariant": null,
+      "compoundIdentity": "5284288|104283",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1045335",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1045335",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1045935",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1045935",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1051599",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1051599",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1053855",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1053855",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1055227",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1055227",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1058423",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1058423",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1058983",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1058983",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1060589",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1060589",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1061331",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1061331",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1062201",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1062201",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1063973",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1063973",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1064025",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1064025",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "106504",
+      "productVariant": null,
+      "compoundIdentity": "5284288|106504",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "106662",
+      "productVariant": null,
+      "compoundIdentity": "5284288|106662",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "106841",
+      "productVariant": null,
+      "compoundIdentity": "5284288|106841",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1070515",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1070515",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1072",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1072",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "107236",
+      "productVariant": null,
+      "compoundIdentity": "5284288|107236",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "107397",
+      "productVariant": null,
+      "compoundIdentity": "5284288|107397",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1075233",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1075233",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1075525",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1075525",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "107705",
+      "productVariant": null,
+      "compoundIdentity": "5284288|107705",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1080633",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1080633",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1081895",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1081895",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1082263",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1082263",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1083189",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1083189",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "108423",
+      "productVariant": null,
+      "compoundIdentity": "5284288|108423",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1086217",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1086217",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1086325",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1086325",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1086383",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1086383",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1086829",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1086829",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1087871",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1087871",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "109045",
+      "productVariant": null,
+      "compoundIdentity": "5284288|109045",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1090993",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1090993",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1091059",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1091059",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1094173",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1094173",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1095553",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1095553",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "109637",
+      "productVariant": null,
+      "compoundIdentity": "5284288|109637",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1097159",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1097159",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1097181",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1097181",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "110404",
+      "productVariant": null,
+      "compoundIdentity": "5284288|110404",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1105255",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1105255",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1108037",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1108037",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1108071",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1108071",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1108685",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1108685",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1109547",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1109547",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1110727",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1110727",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1111001",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1111001",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1111229",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1111229",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1111241",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1111241",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "111135",
+      "productVariant": null,
+      "compoundIdentity": "5284288|111135",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1114319",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1114319",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1115021",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1115021",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1115685",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1115685",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "111804",
+      "productVariant": null,
+      "compoundIdentity": "5284288|111804",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1118193",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1118193",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "112130",
+      "productVariant": null,
+      "compoundIdentity": "5284288|112130",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1122781",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1122781",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1122793",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1122793",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "112369",
+      "productVariant": null,
+      "compoundIdentity": "5284288|112369",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1124031",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1124031",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1126053",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1126053",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1126605",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1126605",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1126813",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1126813",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1126821",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1126821",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1127157",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1127157",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1127205",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1127205",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1127775",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1127775",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1128371",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1128371",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1129375",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1129375",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "113033",
+      "productVariant": null,
+      "compoundIdentity": "5284288|113033",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1133129",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1133129",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1135723",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1135723",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1138067",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1138067",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1138419",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1138419",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1138557",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1138557",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1139189",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1139189",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1140317",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1140317",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1140379",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1140379",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1140541",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1140541",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1143813",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1143813",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "114477",
+      "productVariant": null,
+      "compoundIdentity": "5284288|114477",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1145035",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1145035",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1146657",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1146657",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "11496",
+      "productVariant": null,
+      "compoundIdentity": "5284288|11496",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1150729",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1150729",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "115079",
+      "productVariant": null,
+      "compoundIdentity": "5284288|115079",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1154101",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1154101",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1158703",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1158703",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1158715",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1158715",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "115883",
+      "productVariant": null,
+      "compoundIdentity": "5284288|115883",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "115978",
+      "productVariant": null,
+      "compoundIdentity": "5284288|115978",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1163411",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1163411",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1163841",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1163841",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1168651",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1168651",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "117232",
+      "productVariant": null,
+      "compoundIdentity": "5284288|117232",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "117309",
+      "productVariant": null,
+      "compoundIdentity": "5284288|117309",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1173783",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1173783",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "117387",
+      "productVariant": null,
+      "compoundIdentity": "5284288|117387",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1175361",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1175361",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1175765",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1175765",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "117753",
+      "productVariant": null,
+      "compoundIdentity": "5284288|117753",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "117965",
+      "productVariant": null,
+      "compoundIdentity": "5284288|117965",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "118261",
+      "productVariant": null,
+      "compoundIdentity": "5284288|118261",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "118558",
+      "productVariant": null,
+      "compoundIdentity": "5284288|118558",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "118919",
+      "productVariant": null,
+      "compoundIdentity": "5284288|118919",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "119029",
+      "productVariant": null,
+      "compoundIdentity": "5284288|119029",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "119700",
+      "productVariant": null,
+      "compoundIdentity": "5284288|119700",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1198123",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1198123",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1199117",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1199117",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1199331",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1199331",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "119954",
+      "productVariant": null,
+      "compoundIdentity": "5284288|119954",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1200979",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1200979",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1202543",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1202543",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1202769",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1202769",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "120430",
+      "productVariant": null,
+      "compoundIdentity": "5284288|120430",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1204743",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1204743",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "120713",
+      "productVariant": null,
+      "compoundIdentity": "5284288|120713",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1212483",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1212483",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "121801",
+      "productVariant": null,
+      "compoundIdentity": "5284288|121801",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "122903",
+      "productVariant": null,
+      "compoundIdentity": "5284288|122903",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1230557",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1230557",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1231445",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1231445",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1231621",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1231621",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "123174",
+      "productVariant": null,
+      "compoundIdentity": "5284288|123174",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "123366",
+      "productVariant": null,
+      "compoundIdentity": "5284288|123366",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1235725",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1235725",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1236743",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1236743",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "124132",
+      "productVariant": null,
+      "compoundIdentity": "5284288|124132",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1243941",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1243941",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1245933",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1245933",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "124967",
+      "productVariant": null,
+      "compoundIdentity": "5284288|124967",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1251221",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1251221",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1255191",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1255191",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1255499",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1255499",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1257301",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1257301",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1266357",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1266357",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1266737",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1266737",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "126748",
+      "productVariant": null,
+      "compoundIdentity": "5284288|126748",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1267881",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1267881",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1270627",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1270627",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1270783",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1270783",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1271023",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1271023",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "127243",
+      "productVariant": null,
+      "compoundIdentity": "5284288|127243",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "127505",
+      "productVariant": null,
+      "compoundIdentity": "5284288|127505",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "127798",
+      "productVariant": null,
+      "compoundIdentity": "5284288|127798",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1278417",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1278417",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1278441",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1278441",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "128045",
+      "productVariant": null,
+      "compoundIdentity": "5284288|128045",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "128124",
+      "productVariant": null,
+      "compoundIdentity": "5284288|128124",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "128269",
+      "productVariant": null,
+      "compoundIdentity": "5284288|128269",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "128313",
+      "productVariant": null,
+      "compoundIdentity": "5284288|128313",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1285165",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1285165",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1287195",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1287195",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1287223",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1287223",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1287231",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1287231",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1287233",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1287233",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1287613",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1287613",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1292733",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1292733",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1295785",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1295785",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1296641",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1296641",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1304605",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1304605",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1309923",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1309923",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1309957",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1309957",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "131496",
+      "productVariant": null,
+      "compoundIdentity": "5284288|131496",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1315745",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1315745",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1319493",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1319493",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1319505",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1319505",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1319609",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1319609",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "132027",
+      "productVariant": null,
+      "compoundIdentity": "5284288|132027",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "132118",
+      "productVariant": null,
+      "compoundIdentity": "5284288|132118",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "132264",
+      "productVariant": null,
+      "compoundIdentity": "5284288|132264",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1324325",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1324325",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1325333",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1325333",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "132848",
+      "productVariant": null,
+      "compoundIdentity": "5284288|132848",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1328735",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1328735",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1329733",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1329733",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1333473",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1333473",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "133377",
+      "productVariant": null,
+      "compoundIdentity": "5284288|133377",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1335901",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1335901",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1336159",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1336159",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1336631",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1336631",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "133908",
+      "productVariant": null,
+      "compoundIdentity": "5284288|133908",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1341491",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1341491",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1342477",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1342477",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1346335",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1346335",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1346357",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1346357",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1346633",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1346633",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1348895",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1348895",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1349357",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1349357",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1349755",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1349755",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "135116",
+      "productVariant": null,
+      "compoundIdentity": "5284288|135116",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1356675",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1356675",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1357955",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1357955",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1359189",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1359189",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1362241",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1362241",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1362727",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1362727",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1363369",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1363369",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "136457",
+      "productVariant": null,
+      "compoundIdentity": "5284288|136457",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1364917",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1364917",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1364941",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1364941",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1365845",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1365845",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1369817",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1369817",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1370019",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1370019",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1370225",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1370225",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1370625",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1370625",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "137084",
+      "productVariant": null,
+      "compoundIdentity": "5284288|137084",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1371781",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1371781",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1372053",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1372053",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "137290",
+      "productVariant": null,
+      "compoundIdentity": "5284288|137290",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1373501",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1373501",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1373503",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1373503",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1373565",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1373565",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1373875",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1373875",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1376769",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1376769",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1377899",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1377899",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1378013",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1378013",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1378017",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1378017",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1378697",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1378697",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1378983",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1378983",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1386003",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1386003",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "138770",
+      "productVariant": null,
+      "compoundIdentity": "5284288|138770",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1390871",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1390871",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1393405",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1393405",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1394279",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1394279",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1394523",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1394523",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1395445",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1395445",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1395519",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1395519",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1395559",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1395559",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1396389",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1396389",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1397287",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1397287",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1397893",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1397893",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1397937",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1397937",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "139842",
+      "productVariant": null,
+      "compoundIdentity": "5284288|139842",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1398541",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1398541",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "13987",
+      "productVariant": null,
+      "compoundIdentity": "5284288|13987",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1399901",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1399901",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1404543",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1404543",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1405403",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1405403",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1405897",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1405897",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1405925",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1405925",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1406095",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1406095",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1407493",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1407493",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1408015",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1408015",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1408193",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1408193",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1408303",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1408303",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "140895",
+      "productVariant": null,
+      "compoundIdentity": "5284288|140895",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1409001",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1409001",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1409087",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1409087",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1409537",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1409537",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1410823",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1410823",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1411225",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1411225",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1412025",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1412025",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "141484",
+      "productVariant": null,
+      "compoundIdentity": "5284288|141484",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1415767",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1415767",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1416015",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1416015",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1416701",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1416701",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1417135",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1417135",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1417345",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1417345",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1419849",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1419849",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "141992",
+      "productVariant": null,
+      "compoundIdentity": "5284288|141992",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1420355",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1420355",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1420759",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1420759",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "142078",
+      "productVariant": null,
+      "compoundIdentity": "5284288|142078",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "142775",
+      "productVariant": null,
+      "compoundIdentity": "5284288|142775",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "142843",
+      "productVariant": null,
+      "compoundIdentity": "5284288|142843",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "143034",
+      "productVariant": null,
+      "compoundIdentity": "5284288|143034",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1433289",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1433289",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1434983",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1434983",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1435491",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1435491",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1435629",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1435629",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1436825",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1436825",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1438221",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1438221",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1438305",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1438305",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1442223",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1442223",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1442605",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1442605",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1443309",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1443309",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1443329",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1443329",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1443383",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1443383",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "144851",
+      "productVariant": null,
+      "compoundIdentity": "5284288|144851",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "144956",
+      "productVariant": null,
+      "compoundIdentity": "5284288|144956",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1454393",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1454393",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1454769",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1454769",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1455163",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1455163",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1455453",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1455453",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1455783",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1455783",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1457495",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1457495",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1458145",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1458145",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "145816",
+      "productVariant": null,
+      "compoundIdentity": "5284288|145816",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1458741",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1458741",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "146007",
+      "productVariant": null,
+      "compoundIdentity": "5284288|146007",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1460683",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1460683",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1460771",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1460771",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1464213",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1464213",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1464561",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1464561",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1465751",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1465751",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1466089",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1466089",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1466641",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1466641",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1467007",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1467007",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1467079",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1467079",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1467141",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1467141",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1468321",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1468321",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1468525",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1468525",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1469557",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1469557",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1469677",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1469677",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1469929",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1469929",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "146994",
+      "productVariant": null,
+      "compoundIdentity": "5284288|146994",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1470105",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1470105",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1470351",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1470351",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1470591",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1470591",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1471391",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1471391",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1471749",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1471749",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1471753",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1471753",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1471757",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1471757",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1471807",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1471807",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1471817",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1471817",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "147280",
+      "productVariant": null,
+      "compoundIdentity": "5284288|147280",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1473021",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1473021",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "147812",
+      "productVariant": null,
+      "compoundIdentity": "5284288|147812",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "147843",
+      "productVariant": null,
+      "compoundIdentity": "5284288|147843",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1480649",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1480649",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1483021",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1483021",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1483047",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1483047",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "148921",
+      "productVariant": null,
+      "compoundIdentity": "5284288|148921",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1490405",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1490405",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1490615",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1490615",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1493257",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1493257",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1493697",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1493697",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "149378",
+      "productVariant": null,
+      "compoundIdentity": "5284288|149378",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1495023",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1495023",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1495571",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1495571",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1495743",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1495743",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1495793",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1495793",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1496293",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1496293",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1497453",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1497453",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1497553",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1497553",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1497739",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1497739",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1500791",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1500791",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1501529",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1501529",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1501683",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1501683",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1501693",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1501693",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1502475",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1502475",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1503601",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1503601",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1505139",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1505139",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1505197",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1505197",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1505589",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1505589",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1506157",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1506157",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1508587",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1508587",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1509189",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1509189",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1511987",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1511987",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "151331",
+      "productVariant": null,
+      "compoundIdentity": "5284288|151331",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1514183",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1514183",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1514287",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1514287",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1514531",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1514531",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "151482",
+      "productVariant": null,
+      "compoundIdentity": "5284288|151482",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "151489",
+      "productVariant": null,
+      "compoundIdentity": "5284288|151489",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1515067",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1515067",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1515857",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1515857",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1515969",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1515969",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1516061",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1516061",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1516181",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1516181",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1516613",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1516613",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1518163",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1518163",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "15190",
+      "productVariant": null,
+      "compoundIdentity": "5284288|15190",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1519409",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1519409",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1519849",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1519849",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1519981",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1519981",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1521211",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1521211",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "152132",
+      "productVariant": null,
+      "compoundIdentity": "5284288|152132",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1521931",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1521931",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1522459",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1522459",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1522541",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1522541",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1522607",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1522607",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "152593",
+      "productVariant": null,
+      "compoundIdentity": "5284288|152593",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "152644",
+      "productVariant": null,
+      "compoundIdentity": "5284288|152644",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1526599",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1526599",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1526861",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1526861",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1527137",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1527137",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1529555",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1529555",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1529867",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1529867",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "153368",
+      "productVariant": null,
+      "compoundIdentity": "5284288|153368",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1534279",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1534279",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1534479",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1534479",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1535389",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1535389",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1535569",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1535569",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "153837",
+      "productVariant": null,
+      "compoundIdentity": "5284288|153837",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1538633",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1538633",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1540933",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1540933",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1541533",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1541533",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1542003",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1542003",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "154302",
+      "productVariant": null,
+      "compoundIdentity": "5284288|154302",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1543121",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1543121",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1543507",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1543507",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "154528",
+      "productVariant": null,
+      "compoundIdentity": "5284288|154528",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1545547",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1545547",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1545571",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1545571",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1548791",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1548791",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1548951",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1548951",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1548953",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1548953",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1549617",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1549617",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1554051",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1554051",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1554665",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1554665",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1554995",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1554995",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "155572",
+      "productVariant": null,
+      "compoundIdentity": "5284288|155572",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1555961",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1555961",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "155689",
+      "productVariant": null,
+      "compoundIdentity": "5284288|155689",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "155781",
+      "productVariant": null,
+      "compoundIdentity": "5284288|155781",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "156025",
+      "productVariant": null,
+      "compoundIdentity": "5284288|156025",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1560271",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1560271",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "156056",
+      "productVariant": null,
+      "compoundIdentity": "5284288|156056",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1562525",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1562525",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1562579",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1562579",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1562731",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1562731",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "156671",
+      "productVariant": null,
+      "compoundIdentity": "5284288|156671",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1568857",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1568857",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1569699",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1569699",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1571367",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1571367",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1573561",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1573561",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1575261",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1575261",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1575481",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1575481",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "157597",
+      "productVariant": null,
+      "compoundIdentity": "5284288|157597",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1576399",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1576399",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1576491",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1576491",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1578137",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1578137",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1581545",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1581545",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1581711",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1581711",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "158262",
+      "productVariant": null,
+      "compoundIdentity": "5284288|158262",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1582785",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1582785",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1583717",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1583717",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "158416",
+      "productVariant": null,
+      "compoundIdentity": "5284288|158416",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1584183",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1584183",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1585473",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1585473",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1589539",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1589539",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1590971",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1590971",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1595519",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1595519",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1595835",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1595835",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "159778",
+      "productVariant": null,
+      "compoundIdentity": "5284288|159778",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "159806",
+      "productVariant": null,
+      "compoundIdentity": "5284288|159806",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1601027",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1601027",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1601507",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1601507",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "160692",
+      "productVariant": null,
+      "compoundIdentity": "5284288|160692",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1610211",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1610211",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1610451",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1610451",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1610741",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1610741",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "161220",
+      "productVariant": null,
+      "compoundIdentity": "5284288|161220",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "161329",
+      "productVariant": null,
+      "compoundIdentity": "5284288|161329",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1615117",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1615117",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1615803",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1615803",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1616817",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1616817",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1619011",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1619011",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1619711",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1619711",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1621033",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1621033",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1623143",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1623143",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "162330",
+      "productVariant": null,
+      "compoundIdentity": "5284288|162330",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "162334",
+      "productVariant": null,
+      "compoundIdentity": "5284288|162334",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1624351",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1624351",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1625075",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1625075",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1625163",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1625163",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1629623",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1629623",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1630481",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1630481",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "163189",
+      "productVariant": null,
+      "compoundIdentity": "5284288|163189",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1633345",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1633345",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "163551",
+      "productVariant": null,
+      "compoundIdentity": "5284288|163551",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1639925",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1639925",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1640461",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1640461",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "164100",
+      "productVariant": null,
+      "compoundIdentity": "5284288|164100",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "164236",
+      "productVariant": null,
+      "compoundIdentity": "5284288|164236",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1642865",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1642865",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1643093",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1643093",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "164576",
+      "productVariant": null,
+      "compoundIdentity": "5284288|164576",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "164854",
+      "productVariant": null,
+      "compoundIdentity": "5284288|164854",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "164856",
+      "productVariant": null,
+      "compoundIdentity": "5284288|164856",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "165170",
+      "productVariant": null,
+      "compoundIdentity": "5284288|165170",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1652469",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1652469",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1654087",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1654087",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1654759",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1654759",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "165728",
+      "productVariant": null,
+      "compoundIdentity": "5284288|165728",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1663847",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1663847",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1663929",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1663929",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1664233",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1664233",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    },
+    {
+      "advertiserId": "5284288",
+      "productId": "1665293",
+      "productVariant": null,
+      "compoundIdentity": "5284288|1665293",
+      "occurrenceCount": 1,
+      "feedIds": [],
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [],
+      "categories": [
+        "aff-knihy"
+      ],
+      "published": false
+    }
+  ],
+  "sampleRows": 5000,
+  "sampleCapped": true,
+  "presentationBudgetDeferred": 3808439,
+  "publishPerPartner": null,
+  "evidenceClass": "COMPOUND_IDENTITY_SET_PLUS_SAMPLES",
+  "publicationGate": "PUBLICATION_PIPELINE"
+}
