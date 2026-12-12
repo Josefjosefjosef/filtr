@@ -115,10 +115,17 @@ export function buildJoinedEndedInventory({
   const endedIdsFromDiff = new Set();
   let endedDiffSkippedReason = null;
   if (previousRegistry && Array.isArray(previousRegistry.partners)) {
+    let previousJoined = 0;
+    for (const prev of previousRegistry.partners) {
+      const prevId = idOf(prev);
+      if (prevId && normalizeRelationshipStatus(prev.relationshipStatus) === "joined") previousJoined += 1;
+    }
     if (!fetchComplete) {
       endedDiffSkippedReason = "current_fetch_incomplete_or_not_cj_authoritative";
     } else if (isEndedApiDownFalsePositive(endedSample)) {
       endedDiffSkippedReason = "cj_api_down_false_positive";
+    } else if (currentFetchComplete !== true && previousJoined > joinedIds.size) {
+      endedDiffSkippedReason = "joined_shrink_without_explicit_complete_fetch";
     } else {
       for (const p of previousRegistry.partners) {
         const id = idOf(p);
@@ -297,6 +304,7 @@ export function loadInventoryFromArtifacts(env = process.env) {
     registry: readJson(registryPath),
     offersPublic: readJson(offersPath),
     previousRegistry,
+    currentFetchComplete: env.IU_CJ_CURRENT_FETCH_COMPLETE === "true" ? true : undefined,
   });
   if (previousUnreadable) inv.ended.diffSkippedReason = "previous_registry_unreadable";
   return inv;
