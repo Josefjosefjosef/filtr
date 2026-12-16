@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-16T01:07:49.366Z",
+  "generatedAt": "2026-12-16T12:21:28.586Z",
   "catalogCount": 31,
   "items": {
     "eur_czk": {
@@ -24,22 +24,22 @@
       "legalStatus": "verified_requires_attribution"
     },
     "bitcoin": {
-      "value": 1011880,
+      "value": 1006853,
       "unit": "Kč",
       "primaryLabel": "",
-      "secondaryValue": "▼ 2,58 %",
+      "secondaryValue": "▼ 2,97 %",
       "trendDirection": "down",
-      "updatedAt": "2026-12-16T01:07:49.366Z",
+      "updatedAt": "2026-12-16T12:21:28.586Z",
       "isLive": true,
       "legalStatus": "verified_requires_attribution"
     },
     "gold": {
-      "value": 83750,
+      "value": 83435,
       "unit": "Kč",
       "primaryLabel": "PAX Gold",
-      "secondaryValue": "▲ 0,46 %",
-      "trendDirection": "up",
-      "updatedAt": "2026-12-16T01:07:49.366Z",
+      "secondaryValue": "▼ 0,76 %",
+      "trendDirection": "down",
+      "updatedAt": "2026-12-16T12:21:28.586Z",
       "isLive": true,
       "legalStatus": "verified_requires_attribution"
     },
@@ -193,15 +193,15 @@
       "referencePeriod": "říjen 2026"
     },
     "agriculture": {
-      "value": 100.8,
+      "value": 97.9,
       "unit": "index",
       "primaryLabel": "Ceny výrobců",
-      "secondaryValue": "▲ 0,10",
-      "trendDirection": "up",
-      "updatedAt": "říjen 2026",
+      "secondaryValue": "beze změny",
+      "trendDirection": "flat",
+      "updatedAt": "listopad 2026",
       "isLive": true,
       "legalStatus": "verified_requires_attribution",
-      "referencePeriod": "říjen 2026"
+      "referencePeriod": "listopad 2026"
     },
     "employment": {
       "value": 5253.2931074,
@@ -215,15 +215,15 @@
       "referencePeriod": "2025"
     },
     "population": {
-      "value": 10903655,
+      "value": 10901776,
       "unit": "",
       "primaryLabel": "Počet obyvatel",
-      "secondaryValue": "▲ 4 533",
-      "trendDirection": "up",
-      "updatedAt": "30.06.2026",
+      "secondaryValue": "▼ 3 077",
+      "trendDirection": "down",
+      "updatedAt": "30.09.2026",
       "isLive": true,
       "legalStatus": "verified_requires_attribution",
-      "referencePeriod": "30.06.2026"
+      "referencePeriod": "30.09.2026"
     },
     "births": {
       "value": 77636,
@@ -350,16 +350,64 @@
   "errors": [],
   "scheduler": {
     "checkedBuckets": [
+      "csu_fuel",
       "cnb",
-      "coingecko"
+      "csu_coicop",
+      "coingecko",
+      "csu_inflation",
+      "mpsv_labor",
+      "csu_wage_q",
+      "csu_wage_y",
+      "csu_gdp",
+      "csu_industry",
+      "csu_construction",
+      "csu_retail",
+      "csu_agriculture",
+      "csu_employment",
+      "csu_population",
+      "csu_births",
+      "csu_deaths",
+      "csu_marriages",
+      "csu_divorces",
+      "csu_foreigners",
+      "csu_seniors",
+      "csu_migration",
+      "csu_education",
+      "csu_health",
+      "csu_crime",
+      "csu_elections"
     ],
-    "skippedBuckets": []
+    "skippedBuckets": [
+      "csu_fuel",
+      "cnb",
+      "csu_coicop",
+      "csu_inflation",
+      "mpsv_labor",
+      "csu_wage_q",
+      "csu_wage_y",
+      "csu_gdp",
+      "csu_industry",
+      "csu_construction",
+      "csu_retail",
+      "csu_employment",
+      "csu_births",
+      "csu_deaths",
+      "csu_marriages",
+      "csu_divorces",
+      "csu_foreigners",
+      "csu_seniors",
+      "csu_migration",
+      "csu_education",
+      "csu_health",
+      "csu_crime",
+      "csu_elections"
+    ]
   },
   "bucketFetchedAt": {
     "csu_fuel": "2026-12-12T11:02:24.102Z",
     "cnb": "2026-12-16T01:07:49.366Z",
     "csu_coicop": "2026-12-11T03:23:49.304Z",
-    "coingecko": "2026-12-16T01:07:49.366Z",
+    "coingecko": "2026-12-16T12:21:28.586Z",
     "csu_inflation": "2026-12-11T03:23:49.304Z",
     "mpsv_labor": "2026-12-09T20:52:26.525Z",
     "csu_wage_q": "2026-12-04T16:58:08.741Z",
@@ -368,9 +416,9 @@
     "csu_industry": "2026-12-08T07:40:10.715Z",
     "csu_construction": "2026-12-08T07:40:10.715Z",
     "csu_retail": "2026-12-09T20:52:26.525Z",
-    "csu_agriculture": "2026-11-16T20:27:02.788Z",
+    "csu_agriculture": "2026-12-16T12:21:28.586Z",
     "csu_employment": "2026-07-16T00:27:30.151Z",
-    "csu_population": "2026-09-11T21:44:41.565Z",
+    "csu_population": "2026-12-16T12:21:28.586Z",
     "csu_births": "2026-07-16T00:27:30.151Z",
     "csu_deaths": "2026-07-16T00:27:30.151Z",
     "csu_marriages": "2026-07-16T00:27:30.151Z",
