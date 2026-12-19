@@ -1,0 +1,555 @@
+{
+  "schema": "iu-cj-affiliate-phase3z-lkg-missing-refresh-attempts-v51-8",
+  "at": "2026-12-19T15:14:29.693Z",
+  "source": "post_lkg_merge",
+  "runId": "50498848696",
+  "targetCount": 24,
+  "byStatus": {
+    "REFRESHED": 22,
+    "SOURCE_UNAVAILABLE": 0,
+    "PRODUCT_NOT_FOUND": 0,
+    "PARTNERSHIP_ENDED": 0,
+    "INVALID_DATA": 1,
+    "RETRY_SCHEDULED": 1,
+    "TECHNICAL_FAILURE": 0
+  },
+  "reverifyMeta": {
+    "missIn": 24,
+    "recoveredScoped": 22,
+    "recoveredIdentityProbe": 0,
+    "stillMissing": 2,
+    "identityRepairCandidates": 1,
+    "apiRequests": 12,
+    "errors": 0,
+    "identityCollisions": 1
+  },
+  "credentialsPresent": true,
+  "attempts": [
+    {
+      "key": "5335380|800002005260",
+      "advertiserId": "5335380",
+      "productId": "800002005260",
+      "productVariant": null,
+      "feedId": null,
+      "title": "ALTDECOR KONTINENTÁLNÍ POSTEL s matrací H4 - EVON - 200x200 cm Bílá",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5335380|800000505043",
+      "advertiserId": "5335380",
+      "productId": "800000505043",
+      "productVariant": null,
+      "feedId": null,
+      "title": "ALTDECOR KONTINENTÁLNÍ POSTEL s matrací H4 - EDITA - 120x200 cm Tmavě šedá",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5335380|800001223681",
+      "advertiserId": "5335380",
+      "productId": "800001223681",
+      "productVariant": null,
+      "feedId": null,
+      "title": "ALTDECOR ČALOUNĚNÁ POSTEL s úložným prostorem a roštem, postel bez matrace - NOMA-v1 200x200 Béžová",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5335380|800001965659",
+      "advertiserId": "5335380",
+      "productId": "800001965659",
+      "productVariant": null,
+      "feedId": null,
+      "title": "MKS POSTEL BOXSPRING NORDIC ZERO KING 200/200 - Béžová Manšestr - Topper T25 - H4",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5335380|800001512452",
+      "advertiserId": "5335380",
+      "productId": "800001512452",
+      "productVariant": null,
+      "feedId": null,
+      "title": "MKS ČALOUNĚNÁ POSTEL SAVINO CLASSIC 200/200 - Béžová Manšestr - s pěnovou matrací",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5335380|800001990489",
+      "advertiserId": "5335380",
+      "productId": "800001990489",
+      "productVariant": null,
+      "feedId": null,
+      "title": "MKS KONTINENTÁLNÍ POSTEL DELVIT DUO 140/200 - Béžová Samet - Topper T25 - H3",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5335380|800001990306",
+      "advertiserId": "5335380",
+      "productId": "800001990306",
+      "productVariant": null,
+      "feedId": null,
+      "title": "MKS KONTINENTÁLNÍ POSTEL DELVIT DUO 180/200 - Béžová Samet - Topper Visco - H3",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5335380|800001512252",
+      "advertiserId": "5335380",
+      "productId": "800001512252",
+      "productVariant": null,
+      "feedId": null,
+      "title": "MKS ČALOUNĚNÁ POSTEL CORIVO CLASSIC 200/200 - Oranžová Plyš - s pěnovou matrací",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5335380|800000650766",
+      "advertiserId": "5335380",
+      "productId": "800000650766",
+      "productVariant": null,
+      "feedId": null,
+      "title": "ALTDECOR KONTINENTÁLNÍ POSTEL s matrací H3 - BOXI1-Z - 200x200 cm Bílá",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "4932883|MBNA910X",
+      "advertiserId": "4932883",
+      "productId": "MBNA910X",
+      "productVariant": null,
+      "feedId": "17035844",
+      "title": "Vestavná mikrovlnná trouba Whirlpool: barva nerezové oceli - MBNA910X",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "4432968|P63710",
+      "advertiserId": "4432968",
+      "productId": "P63710",
+      "productVariant": null,
+      "feedId": null,
+      "title": "CORAL COAST Váza mořské plody 33 cm - tm. modrá",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-07T06:58:48.090Z",
+      "priorDataAgeHours": 296.262,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "omitPartner_productIds_miss",
+      "identityRepair": null,
+      "status": "RETRY_SCHEDULED",
+      "evidence": {
+        "recovered": false,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5954793|100401369002",
+      "advertiserId": "5954793",
+      "productId": "100401369002",
+      "productVariant": null,
+      "feedId": null,
+      "title": "Puma Dámské legíny (M)",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5954793|100410899003",
+      "advertiserId": "5954793",
+      "productId": "100410899003",
+      "productVariant": null,
+      "feedId": null,
+      "title": "Esmara Kids Dívčí termo legíny, 2 kusy (černá, 158/164)",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5954793|100393883005",
+      "advertiserId": "5954793",
+      "productId": "100393883005",
+      "productVariant": null,
+      "feedId": null,
+      "title": "Esmara® Dámská žebrovaná trička s dlouhým rukávem, 2 ks. (tmavě hnědá / oranžová, Xs(32/34))",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5954793|100393277004",
+      "advertiserId": "5954793",
+      "productId": "100393277004",
+      "productVariant": null,
+      "feedId": null,
+      "title": "Lupilu® Dětská lehká bunda Lehká dětská bunda Dětská bunda Lightweight (khaki, 98/104)",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5316217|730888",
+      "advertiserId": "5316217",
+      "productId": "730888",
+      "productVariant": null,
+      "feedId": "13899884",
+      "title": "Dámská kožená lakovaná peněženka červená - Gregorio Sisiko",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-09T09:42:09.157Z",
+      "priorDataAgeHours": 245.539,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "omitPartner_productId_collision_hold",
+      "identityRepair": null,
+      "status": "INVALID_DATA",
+      "evidence": {
+        "recovered": false,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "4327375|PPYA-BID0K6_99X",
+      "advertiserId": "4327375",
+      "productId": "PPYA-BID0K6_99X",
+      "productVariant": null,
+      "feedId": "13735003",
+      "title": "adidas Originals  Plavková podprsenka  ESSNTLS BIK TOP",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "4921612|08773726",
+      "advertiserId": "4921612",
+      "productId": "08773726",
+      "productVariant": null,
+      "feedId": "13357098",
+      "title": "Zásuvka jednonásobná ABEX NT-16B2 šedá",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "5723506|3133",
+      "advertiserId": "5723506",
+      "productId": "3133",
+      "productVariant": null,
+      "feedId": null,
+      "title": "Světlo do sauny",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T13:59:56.946Z",
+      "priorDataAgeHours": 73.242,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "6358042|34522",
+      "advertiserId": "6358042",
+      "productId": "34522",
+      "productVariant": null,
+      "feedId": "17175842",
+      "title": "Nimco Unix - Tablette avec porte-serviettes, chromée UN 13062A-26",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "7816491|141426",
+      "advertiserId": "7816491",
+      "productId": "141426",
+      "productVariant": null,
+      "feedId": null,
+      "title": "MEXEN - umyvadlová výpusť otočná pro umyvadla s přepadem chrom 79923-00",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "6857406|5443619",
+      "advertiserId": "6857406",
+      "productId": "5443619",
+      "productVariant": null,
+      "feedId": null,
+      "title": "Weka Přístavba pro zahradní domek vel. 1, 150 x 200 cm",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "6857406|6205108",
+      "advertiserId": "6857406",
+      "productId": "6205108",
+      "productVariant": null,
+      "feedId": null,
+      "title": "GARDENA Šroubení pr. 33,3 mm (G 1\")",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    },
+    {
+      "key": "6857406|7029283",
+      "advertiserId": "6857406",
+      "productId": "7029283",
+      "productVariant": null,
+      "feedId": null,
+      "title": "Cattara Nabíjecí XP-E LED čelovka SCORPION, 90 lm, ZOOM",
+      "priorCauseCode": "MISSING_REFRESH",
+      "priorLastVerifiedAt": "2026-12-16T14:59:50.202Z",
+      "priorDataAgeHours": 72.244,
+      "attemptedAt": "2026-12-19T15:14:29.693Z",
+      "apiResult": "scoped_productIds_hit",
+      "identityRepair": null,
+      "status": "REFRESHED",
+      "evidence": {
+        "recovered": true,
+        "emptyApiPartner": false,
+        "incompletePartner": true,
+        "partnershipStatus": null
+      }
+    }
+  ],
+  "note": "Every MISSING_REFRESH key listed was attempted via shoppingProducts(productIds) scoped + omitPartner reverify. Miss ≠ mass delete.",
+  "auditSummary": {
+    "carriedCount": 1385,
+    "holdCount": 0,
+    "byCause": {
+      "SOURCE_TIMESTAMP_UNAVAILABLE_CARRY": 1191,
+      "MISSING_REFRESH": 194
+    }
+  },
+  "queueMerge": {
+    "selectedOnly": 194,
+    "dueFromQueue": 2,
+    "deferredNotDue": 271,
+    "attemptedUnique": 24
+  },
+  "retryQueueCounts": {
+    "open": 273,
+    "closed": 673,
+    "scheduledThisPass": 1,
+    "closedThisPass": 22,
+    "invalidHeldThisPass": 1
+  }
+}

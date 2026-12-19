@@ -1,0 +1,2855 @@
+{
+  "schema": "iu-cj-affiliate-phase3z-feed-continuation-v47",
+  "evidenceClass": "CURRENT_PRODUCTION",
+  "at": "2026-12-19T14:40:36.515Z",
+  "runId": "50498848696",
+  "sha": "4967f8f158cfe4995fad70838d38e80f0372b33f",
+  "note": "Continuation proof across durable checkpoints. Declared feed metadata counts are not loaded products. Presentation budget ≠ API source cap.",
+  "counts": {
+    "partnersTracked": 105,
+    "withFeedTracked": 105,
+    "advanced": 89,
+    "completedPass": 48,
+    "stuck": 0,
+    "emptyApi": 13,
+    "firstSeen": 0,
+    "resumeOffsetGtFirst": 44
+  },
+  "partners": [
+    {
+      "advertiserId": "2624620",
+      "partnerName": "ABBYY",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 8,
+      "currentLoaded": 8,
+      "previousTotal": 40,
+      "currentTotal": 40,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 264,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:31.670Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 8→8"
+    },
+    {
+      "advertiserId": "4322332",
+      "partnerName": "Nazuby.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 330,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:40:34.270Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "4327375",
+      "partnerName": "Answear.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 3000,
+      "currentLoaded": 4812,
+      "previousTotal": 137033,
+      "currentTotal": 137033,
+      "productsRemainingEstimate": 131033,
+      "completePassCount": 5,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:32:32.239Z",
+      "progressed": false,
+      "emptyApi": false,
+      "proofLine": "9001→6001 | loaded 3000→4812"
+    },
+    {
+      "advertiserId": "4384608",
+      "partnerName": "Vivantis.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 8001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1828,
+      "currentLoaded": 1000,
+      "previousTotal": 20346,
+      "currentTotal": 20346,
+      "productsRemainingEstimate": 11346,
+      "completePassCount": 29,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:34:51.075Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "8001→9001 | loaded 1828→1000"
+    },
+    {
+      "advertiserId": "4686326",
+      "partnerName": "Paragon Software Group",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 12,
+      "currentLoaded": 12,
+      "previousTotal": 22,
+      "currentTotal": 22,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 330,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:33.128Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 12→12"
+    },
+    {
+      "advertiserId": "4758296",
+      "partnerName": "SUPERZOO.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 520,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:43.833Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "4786110",
+      "partnerName": "4camping.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 262,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:45.078Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "4851178",
+      "partnerName": "Kytary Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 8001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1647,
+      "currentLoaded": 1000,
+      "previousTotal": 16879,
+      "currentTotal": 16879,
+      "productsRemainingEstimate": 7879,
+      "completePassCount": 0,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:35:02.995Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "8001→9001 | loaded 1647→1000"
+    },
+    {
+      "advertiserId": "4901154",
+      "partnerName": "Feedo.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1939,
+      "currentLoaded": 1827,
+      "previousTotal": 3828,
+      "currentTotal": 3828,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 147,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:59.291Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1939→1827"
+    },
+    {
+      "advertiserId": "4921612",
+      "partnerName": "TIPA.EU",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1874,
+      "currentLoaded": 1881,
+      "previousTotal": 22663,
+      "currentTotal": 22663,
+      "productsRemainingEstimate": 18663,
+      "completePassCount": 0,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:34:27.506Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1874→1881"
+    },
+    {
+      "advertiserId": "4927529",
+      "partnerName": "KÄRCHER.CZ",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1850,
+      "currentLoaded": 1131,
+      "previousTotal": 3171,
+      "currentTotal": 3171,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 148,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:19.645Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1850→1131"
+    },
+    {
+      "advertiserId": "4932883",
+      "partnerName": "SIKO.CZ",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 5083,
+      "currentLoaded": 3000,
+      "previousTotal": 57907,
+      "currentTotal": 57907,
+      "productsRemainingEstimate": 48907,
+      "completePassCount": 2,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:33:19.246Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "6001→9001 | loaded 5083→3000"
+    },
+    {
+      "advertiserId": "4949011",
+      "partnerName": "BAMBULE.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 2625,
+      "currentLoaded": 5381,
+      "previousTotal": 39682,
+      "currentTotal": 39682,
+      "productsRemainingEstimate": 33682,
+      "completePassCount": 1,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:33:34.848Z",
+      "progressed": false,
+      "emptyApi": false,
+      "proofLine": "9001→6001 | loaded 2625→5381"
+    },
+    {
+      "advertiserId": "5005974",
+      "partnerName": "SoftCotton Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1313,
+      "currentLoaded": 1382,
+      "previousTotal": 1485,
+      "currentTotal": 1485,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 304,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:20.379Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 1313→1382"
+    },
+    {
+      "advertiserId": "5006891",
+      "partnerName": "Dr.Max.SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 2000,
+      "previousTotal": 0,
+      "currentTotal": 106427,
+      "productsRemainingEstimate": 104427,
+      "completePassCount": 177,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:38.330Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 0→2000"
+    },
+    {
+      "advertiserId": "5021212",
+      "partnerName": "DECATHLON.CZ",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 330,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:40:31.981Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "5047092",
+      "partnerName": "SEPHORA.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1733,
+      "currentLoaded": 1784,
+      "previousTotal": 7441,
+      "currentTotal": 7441,
+      "productsRemainingEstimate": 3441,
+      "completePassCount": 86,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:30.688Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1733→1784"
+    },
+    {
+      "advertiserId": "5078957",
+      "partnerName": "AUKRO CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 192,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:45.063Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "5096017",
+      "partnerName": "Mentislab.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 113,
+      "currentLoaded": 113,
+      "previousTotal": 113,
+      "currentTotal": 113,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 319,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:28.609Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 113→113"
+    },
+    {
+      "advertiserId": "5147910",
+      "partnerName": "T-shock.eu",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 2000,
+      "currentLoaded": 1889,
+      "previousTotal": 13480,
+      "currentTotal": 13480,
+      "productsRemainingEstimate": 9480,
+      "completePassCount": 2,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:34:57.876Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 2000→1889"
+    },
+    {
+      "advertiserId": "5153670",
+      "partnerName": "4kids.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1730,
+      "currentLoaded": 1528,
+      "previousTotal": 16406,
+      "currentTotal": 16406,
+      "productsRemainingEstimate": 12406,
+      "completePassCount": 0,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:34:48.927Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1730→1528"
+    },
+    {
+      "advertiserId": "5177969",
+      "partnerName": "Sportisimo Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 4339,
+      "currentLoaded": 3000,
+      "previousTotal": 133445,
+      "currentTotal": 133445,
+      "productsRemainingEstimate": 124445,
+      "completePassCount": 31,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:32:37.541Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "6001→9001 | loaded 4339→3000"
+    },
+    {
+      "advertiserId": "5193265",
+      "partnerName": "LAMAX / LAUBEN / TRUELIFE",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 210,
+      "currentLoaded": 210,
+      "previousTotal": 400,
+      "currentTotal": 400,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 263,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:20.158Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 210→210"
+    },
+    {
+      "advertiserId": "5217822",
+      "partnerName": "Decoronline Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1903,
+      "currentLoaded": 1010,
+      "previousTotal": 3064,
+      "currentTotal": 3064,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 190,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:17.069Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1903→1010"
+    },
+    {
+      "advertiserId": "5234320",
+      "partnerName": "Gourmetkava Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1096,
+      "currentLoaded": 1073,
+      "previousTotal": 4814,
+      "currentTotal": 4814,
+      "productsRemainingEstimate": 814,
+      "completePassCount": 137,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:11.063Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1096→1073"
+    },
+    {
+      "advertiserId": "5260576",
+      "partnerName": "Activa CZ_Bibelot CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1885,
+      "currentLoaded": 988,
+      "previousTotal": 2989,
+      "currentTotal": 2989,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 58,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:38.993Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1885→988"
+    },
+    {
+      "advertiserId": "5277391",
+      "partnerName": "Bezvasport cz/sk",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 4789,
+      "currentLoaded": 3000,
+      "previousTotal": 250883,
+      "currentTotal": 250883,
+      "productsRemainingEstimate": 241883,
+      "completePassCount": 6,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:32:04.241Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "6001→9001 | loaded 4789→3000"
+    },
+    {
+      "advertiserId": "5284767",
+      "partnerName": "Gorila.sk",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 5040,
+      "currentLoaded": 3000,
+      "previousTotal": 175661,
+      "currentTotal": 175661,
+      "productsRemainingEstimate": 166661,
+      "completePassCount": 22,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:32:16.235Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "6001→9001 | loaded 5040→3000"
+    },
+    {
+      "advertiserId": "5300173",
+      "partnerName": "Pneuboss",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 5249,
+      "currentLoaded": 2903,
+      "previousTotal": 115636,
+      "currentTotal": 115636,
+      "productsRemainingEstimate": 106636,
+      "completePassCount": 2,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:32:43.239Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "6001→9001 | loaded 5249→2903"
+    },
+    {
+      "advertiserId": "5306925",
+      "partnerName": "Reedog Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1843,
+      "currentLoaded": 1174,
+      "previousTotal": 3295,
+      "currentTotal": 3295,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 182,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:14.110Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1843→1174"
+    },
+    {
+      "advertiserId": "5316217",
+      "partnerName": "Kabea",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1930,
+      "currentLoaded": 1923,
+      "previousTotal": 4418,
+      "currentTotal": 4418,
+      "productsRemainingEstimate": 418,
+      "completePassCount": 262,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:41.529Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1930→1923"
+    },
+    {
+      "advertiserId": "5320945",
+      "partnerName": "Expondo GMBH",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1350,
+      "currentLoaded": 1269,
+      "previousTotal": 1493,
+      "currentTotal": 1329,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 264,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:36.377Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 1350→1269"
+    },
+    {
+      "advertiserId": "5321357",
+      "partnerName": "Grada CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1388,
+      "currentLoaded": 1839,
+      "previousTotal": 10580,
+      "currentTotal": 10580,
+      "productsRemainingEstimate": 4580,
+      "completePassCount": 1,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:12.642Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "4001→6001 | loaded 1388→1839"
+    },
+    {
+      "advertiserId": "5381657",
+      "partnerName": "Dermalogica.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 165,
+      "currentLoaded": 165,
+      "previousTotal": 165,
+      "currentTotal": 165,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 318,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:42.498Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 165→165"
+    },
+    {
+      "advertiserId": "5393861",
+      "partnerName": "Zlatezrnko cz/sk",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1012,
+      "currentLoaded": 1005,
+      "previousTotal": 1091,
+      "currentTotal": 1091,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 284,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:07.630Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 1012→1005"
+    },
+    {
+      "advertiserId": "5398156",
+      "partnerName": "Petissimo Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1063,
+      "currentLoaded": 1887,
+      "previousTotal": 6064,
+      "currentTotal": 7030,
+      "productsRemainingEstimate": 5030,
+      "completePassCount": 99,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:02.244Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 1063→1887"
+    },
+    {
+      "advertiserId": "5401824",
+      "partnerName": "Bushman CZ SK EU",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1825,
+      "currentLoaded": 1240,
+      "previousTotal": 3359,
+      "currentTotal": 3359,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 185,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:49.800Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1825→1240"
+    },
+    {
+      "advertiserId": "5402439",
+      "partnerName": "Factcool Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 8001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 2000,
+      "currentLoaded": 4758,
+      "previousTotal": 273805,
+      "currentTotal": 273805,
+      "productsRemainingEstimate": 265805,
+      "completePassCount": 47,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:31:59.278Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→8001 | loaded 2000→4758"
+    },
+    {
+      "advertiserId": "5404810",
+      "partnerName": "Husky cz/sk",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1646,
+      "currentLoaded": 1793,
+      "previousTotal": 10277,
+      "currentTotal": 10277,
+      "productsRemainingEstimate": 4277,
+      "completePassCount": 1,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:15.500Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "4001→6001 | loaded 1646→1793"
+    },
+    {
+      "advertiserId": "5408233",
+      "partnerName": "Sensilab Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 739,
+      "currentLoaded": 806,
+      "previousTotal": 739,
+      "currentTotal": 806,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 266,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:42.532Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 739→806"
+    },
+    {
+      "advertiserId": "5417788",
+      "partnerName": "Vesely-drak",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 908,
+      "currentLoaded": 1856,
+      "previousTotal": 5909,
+      "currentTotal": 5909,
+      "productsRemainingEstimate": 3909,
+      "completePassCount": 186,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:05.308Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 908→1856"
+    },
+    {
+      "advertiserId": "5421525",
+      "partnerName": "Libristo Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1000,
+      "currentLoaded": 1000,
+      "previousTotal": 1000,
+      "currentTotal": 1000,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 240,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:26.104Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 1000→1000"
+    },
+    {
+      "advertiserId": "5444910",
+      "partnerName": "Zahradajezek.cz/Odsuseda.sk/Jeza.hu",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 588,
+      "currentLoaded": 1950,
+      "previousTotal": 588,
+      "currentTotal": 1951,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 379,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:32.320Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 588→1950"
+    },
+    {
+      "advertiserId": "5493238",
+      "partnerName": "Dxracer cz-sk/Kancelarskezidle.com",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 730,
+      "currentLoaded": 1810,
+      "previousTotal": 5739,
+      "currentTotal": 5739,
+      "productsRemainingEstimate": 3739,
+      "completePassCount": 114,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:08.577Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 730→1810"
+    },
+    {
+      "advertiserId": "5525941",
+      "partnerName": "Spa.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 330,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:40:04.603Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "5554901",
+      "partnerName": "Nature's Finest",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 574,
+      "currentLoaded": 453,
+      "previousTotal": 3448,
+      "currentTotal": 3448,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 148,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:12.395Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 574→453"
+    },
+    {
+      "advertiserId": "5611262",
+      "partnerName": "SvetKadernictvi.cz / SvetKadernictva.sk",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 882,
+      "currentLoaded": 1843,
+      "previousTotal": 8883,
+      "currentTotal": 8883,
+      "productsRemainingEstimate": 6883,
+      "completePassCount": 146,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:56.145Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 882→1843"
+    },
+    {
+      "advertiserId": "5614135",
+      "partnerName": "Gavri.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 66,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-11-12T20:31:51.791Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "5654758",
+      "partnerName": "Unizdrav",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1102,
+      "currentLoaded": 1133,
+      "previousTotal": 4290,
+      "currentTotal": 4290,
+      "productsRemainingEstimate": 290,
+      "completePassCount": 138,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:45.817Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1102→1133"
+    },
+    {
+      "advertiserId": "5701422",
+      "partnerName": "Bodyworld Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1822,
+      "currentLoaded": 1494,
+      "previousTotal": 3585,
+      "currentTotal": 3585,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 159,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:49.823Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1822→1494"
+    },
+    {
+      "advertiserId": "5706839",
+      "partnerName": "Amix-store / Meliora CZ",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1666,
+      "currentLoaded": 1679,
+      "previousTotal": 6809,
+      "currentTotal": 6809,
+      "productsRemainingEstimate": 4809,
+      "completePassCount": 94,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:50.326Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 1666→1679"
+    },
+    {
+      "advertiserId": "5725783",
+      "partnerName": "Bauerhockey.cz/Kappa-sport.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1807,
+      "currentLoaded": 1560,
+      "previousTotal": 3641,
+      "currentTotal": 3641,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 147,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:05.057Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1807→1560"
+    },
+    {
+      "advertiserId": "5744714",
+      "partnerName": "EZshop CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 35,
+      "currentLoaded": 35,
+      "previousTotal": 70,
+      "currentTotal": 70,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 330,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:30.337Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 35→35"
+    },
+    {
+      "advertiserId": "5755636",
+      "partnerName": "Foreo",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 327,
+      "currentLoaded": 327,
+      "previousTotal": 327,
+      "currentTotal": 327,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 307,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:21.674Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 327→327"
+    },
+    {
+      "advertiserId": "5780936",
+      "partnerName": "Horsefeathers Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1207,
+      "currentLoaded": 1843,
+      "previousTotal": 3244,
+      "currentTotal": 3242,
+      "productsRemainingEstimate": 1242,
+      "completePassCount": 207,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:14.648Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 1207→1843"
+    },
+    {
+      "advertiserId": "5823422",
+      "partnerName": "Dedra /pl",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1353,
+      "currentLoaded": 1309,
+      "previousTotal": 4764,
+      "currentTotal": 4764,
+      "productsRemainingEstimate": 764,
+      "completePassCount": 131,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:08.205Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1353→1309"
+    },
+    {
+      "advertiserId": "5870560",
+      "partnerName": "Benlemi Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 855,
+      "currentLoaded": 146,
+      "previousTotal": 855,
+      "currentTotal": 146,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 189,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:00.216Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 855→146"
+    },
+    {
+      "advertiserId": "5884820",
+      "partnerName": "Scandishop cz/sk/hu/ro",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1845,
+      "currentLoaded": 1215,
+      "previousTotal": 3245,
+      "currentTotal": 3245,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 216,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:00.357Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1845→1215"
+    },
+    {
+      "advertiserId": "5889034",
+      "partnerName": "VidaXL",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1017,
+      "currentLoaded": 2000,
+      "previousTotal": 7018,
+      "currentTotal": 323888,
+      "productsRemainingEstimate": 321888,
+      "completePassCount": 34,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:47.711Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 1017→2000"
+    },
+    {
+      "advertiserId": "5938081",
+      "partnerName": "Trenyrkarna Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 8001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 2000,
+      "currentLoaded": 5369,
+      "previousTotal": 30612,
+      "currentTotal": 30612,
+      "productsRemainingEstimate": 22612,
+      "completePassCount": 4,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:33:57.876Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→8001 | loaded 2000→5369"
+    },
+    {
+      "advertiserId": "5992572",
+      "partnerName": "Bohempia Global",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 240,
+      "currentLoaded": 0,
+      "previousTotal": 2241,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 256,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:28.689Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 240→0"
+    },
+    {
+      "advertiserId": "6002445",
+      "partnerName": "Svět Plodů CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 630,
+      "currentLoaded": 630,
+      "previousTotal": 630,
+      "currentTotal": 630,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 524,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:11.176Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 630→630"
+    },
+    {
+      "advertiserId": "6065245",
+      "partnerName": "Dopplershop cz/sk",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1898,
+      "currentLoaded": 1144,
+      "previousTotal": 3176,
+      "currentTotal": 3176,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 305,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:26.084Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1898→1144"
+    },
+    {
+      "advertiserId": "6065327",
+      "partnerName": "Ecomodi",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 6,
+      "currentLoaded": 6,
+      "previousTotal": 12,
+      "currentTotal": 12,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 330,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:34.648Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 6→6"
+    },
+    {
+      "advertiserId": "6109393",
+      "partnerName": "Vyprodejpovleceni CZ/SK/HU/RO",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1845,
+      "currentLoaded": 1981,
+      "previousTotal": 6897,
+      "currentTotal": 6897,
+      "productsRemainingEstimate": 897,
+      "completePassCount": 82,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:27.990Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "4001→6001 | loaded 1845→1981"
+    },
+    {
+      "advertiserId": "6112132",
+      "partnerName": "Gorenje.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 705,
+      "currentLoaded": 705,
+      "previousTotal": 705,
+      "currentTotal": 705,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 530,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:12.627Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 705→705"
+    },
+    {
+      "advertiserId": "6127623",
+      "partnerName": "Urbane.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 704,
+      "currentLoaded": 704,
+      "previousTotal": 704,
+      "currentTotal": 704,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 284,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:14.086Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 704→704"
+    },
+    {
+      "advertiserId": "6203294",
+      "partnerName": "Tvrzenaskla/Momanio Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 893,
+      "currentLoaded": 1933,
+      "previousTotal": 8894,
+      "currentTotal": 8902,
+      "productsRemainingEstimate": 6902,
+      "completePassCount": 29,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:22.089Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 893→1933"
+    },
+    {
+      "advertiserId": "6215286",
+      "partnerName": "E-sportshop CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1832,
+      "currentLoaded": 1011,
+      "previousTotal": 3012,
+      "currentTotal": 3012,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 309,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:28.852Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1832→1011"
+    },
+    {
+      "advertiserId": "6253448",
+      "partnerName": "Monkeymum.com",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 66,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-11-12T20:31:44.168Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "6256015",
+      "partnerName": "Lelosi Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1887,
+      "currentLoaded": 1632,
+      "previousTotal": 5674,
+      "currentTotal": 5674,
+      "productsRemainingEstimate": 1674,
+      "completePassCount": 124,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:44.080Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1887→1632"
+    },
+    {
+      "advertiserId": "6258510",
+      "partnerName": "Jeans-shop CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1764,
+      "currentLoaded": 1780,
+      "previousTotal": 9155,
+      "currentTotal": 9155,
+      "productsRemainingEstimate": 3155,
+      "completePassCount": 72,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:21.600Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "4001→6001 | loaded 1764→1780"
+    },
+    {
+      "advertiserId": "6294181",
+      "partnerName": "Rehabilitacnipomucky.cz/sk/pl",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 639,
+      "currentLoaded": 640,
+      "previousTotal": 1452,
+      "currentTotal": 1452,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 273,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:57.646Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 639→640"
+    },
+    {
+      "advertiserId": "6298382",
+      "partnerName": "Picasee",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 5989,
+      "currentLoaded": 2479,
+      "previousTotal": 185714,
+      "currentTotal": 185714,
+      "productsRemainingEstimate": 176714,
+      "completePassCount": 14,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:32:10.234Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "6001→9001 | loaded 5989→2479"
+    },
+    {
+      "advertiserId": "6358042",
+      "partnerName": "Sanitino Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 4346,
+      "currentLoaded": 3000,
+      "previousTotal": 84881,
+      "currentTotal": 84881,
+      "productsRemainingEstimate": 75881,
+      "completePassCount": 0,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:32:55.241Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "6001→9001 | loaded 4346→3000"
+    },
+    {
+      "advertiserId": "6393044",
+      "partnerName": "Exejeans.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 2000,
+      "currentLoaded": 2000,
+      "previousTotal": 13301,
+      "currentTotal": 13301,
+      "productsRemainingEstimate": 9301,
+      "completePassCount": 0,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:00.609Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 2000→2000"
+    },
+    {
+      "advertiserId": "6464420",
+      "partnerName": "Allegro.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 6001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 6000,
+      "currentLoaded": 3000,
+      "previousTotal": 1323622,
+      "currentTotal": 1323622,
+      "productsRemainingEstimate": 1314622,
+      "completePassCount": 31,
+      "lastComplete": false,
+      "lastError": "http_400",
+      "lastRunAt": "2026-12-19T14:31:37.539Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "6001→9001 | loaded 6000→3000"
+    },
+    {
+      "advertiserId": "6466592",
+      "partnerName": "Mojelekarna.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1898,
+      "currentLoaded": 1918,
+      "previousTotal": 9539,
+      "currentTotal": 9539,
+      "productsRemainingEstimate": 5539,
+      "completePassCount": 112,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:41.457Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1898→1918"
+    },
+    {
+      "advertiserId": "6492736",
+      "partnerName": "Ahifi",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1825,
+      "currentLoaded": 2000,
+      "previousTotal": 17737,
+      "currentTotal": 17737,
+      "productsRemainingEstimate": 13737,
+      "completePassCount": 0,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:34:42.874Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→4001 | loaded 1825→2000"
+    },
+    {
+      "advertiserId": "6492944",
+      "partnerName": "Soaphoria SK/CZ",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 747,
+      "currentLoaded": 747,
+      "previousTotal": 747,
+      "currentTotal": 747,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 508,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:09.776Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 747→747"
+    },
+    {
+      "advertiserId": "6511227",
+      "partnerName": "Vitapur Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 1395,
+      "previousTotal": 0,
+      "currentTotal": 1436,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 284,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:42.507Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 0→1395"
+    },
+    {
+      "advertiserId": "6659563",
+      "partnerName": "Shapenbarefoot.com",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 243,
+      "currentLoaded": 243,
+      "previousTotal": 243,
+      "currentTotal": 243,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 286,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:06.795Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 243→243"
+    },
+    {
+      "advertiserId": "6721278",
+      "partnerName": "Eobaly CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 735,
+      "currentLoaded": 1279,
+      "previousTotal": 2857,
+      "currentTotal": 2857,
+      "productsRemainingEstimate": 857,
+      "completePassCount": 201,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:27.756Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 735→1279"
+    },
+    {
+      "advertiserId": "6748811",
+      "partnerName": "Impresi",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 224,
+      "currentLoaded": 1080,
+      "previousTotal": 2236,
+      "currentTotal": 2236,
+      "productsRemainingEstimate": 236,
+      "completePassCount": 192,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:35.322Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 224→1080"
+    },
+    {
+      "advertiserId": "6785595",
+      "partnerName": "Tui.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 330,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:40:00.376Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "6796197",
+      "partnerName": "Warsawsneakerstore.com",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 1690,
+      "previousTotal": 0,
+      "currentTotal": 16781,
+      "productsRemainingEstimate": 14781,
+      "completePassCount": 79,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:39.623Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 0→1690"
+    },
+    {
+      "advertiserId": "6892836",
+      "partnerName": "Skinners Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 211,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:43.705Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "6972484",
+      "partnerName": "imago.cz",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 520,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:39:42.060Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "6976980",
+      "partnerName": "Dormeo Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 228,
+      "currentLoaded": 542,
+      "previousTotal": 228,
+      "currentTotal": 542,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 335,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:21.307Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 228→542"
+    },
+    {
+      "advertiserId": "7133039",
+      "partnerName": "Byrokko World",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 62,
+      "currentLoaded": 62,
+      "previousTotal": 62,
+      "currentTotal": 62,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 275,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:33.345Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 62→62"
+    },
+    {
+      "advertiserId": "7149746",
+      "partnerName": "Diablochairs Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 235,
+      "currentLoaded": 235,
+      "previousTotal": 235,
+      "currentTotal": 235,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 312,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:47.157Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 235→235"
+    },
+    {
+      "advertiserId": "7260722",
+      "partnerName": "Rajhraciek Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 0,
+      "currentLoaded": 0,
+      "previousTotal": 0,
+      "currentTotal": 0,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 93,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:47.111Z",
+      "progressed": false,
+      "emptyApi": true,
+      "proofLine": "1→1 | loaded 0→0"
+    },
+    {
+      "advertiserId": "7327751",
+      "partnerName": "KitchenShop Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 7001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1935,
+      "currentLoaded": 58,
+      "previousTotal": 7059,
+      "currentTotal": 7059,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 85,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:35:51.295Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "7001→1 | loaded 1935→58"
+    },
+    {
+      "advertiserId": "7341377",
+      "partnerName": "Zepter Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 45,
+      "currentLoaded": 699,
+      "previousTotal": 5048,
+      "currentTotal": 5048,
+      "productsRemainingEstimate": 3048,
+      "completePassCount": 137,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:38:17.032Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→2001 | loaded 45→699"
+    },
+    {
+      "advertiserId": "7401912",
+      "partnerName": "Manboxeo CZ/SK/HU/DE",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 1336,
+      "currentLoaded": 1064,
+      "previousTotal": 3402,
+      "currentTotal": 3402,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 146,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:09.430Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "2001→1 | loaded 1336→1064"
+    },
+    {
+      "advertiserId": "7416299",
+      "partnerName": "BAMchocolate Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 190,
+      "currentLoaded": 190,
+      "previousTotal": 190,
+      "currentTotal": 190,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 317,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:16.792Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 190→190"
+    },
+    {
+      "advertiserId": "7424533",
+      "partnerName": "Bruderland Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1112,
+      "currentLoaded": 1133,
+      "previousTotal": 1178,
+      "currentTotal": 1178,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 291,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:56.091Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 1112→1133"
+    },
+    {
+      "advertiserId": "7474250",
+      "partnerName": "Brainmarket Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1914,
+      "currentLoaded": 112,
+      "previousTotal": 4113,
+      "currentTotal": 4113,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 147,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:18.296Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "4001→1 | loaded 1914→112"
+    },
+    {
+      "advertiserId": "7612998",
+      "partnerName": "Tierraverde CZ/SK",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "offset"
+      },
+      "previousLoaded": 361,
+      "currentLoaded": 361,
+      "previousTotal": 674,
+      "currentTotal": 674,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 284,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:31:31.848Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 361→361"
+    },
+    {
+      "advertiserId": "7643241",
+      "partnerName": "Puella Europe",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 127,
+      "currentLoaded": 110,
+      "previousTotal": 127,
+      "currentTotal": 110,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 307,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:38.029Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 127→110"
+    },
+    {
+      "advertiserId": "7702047",
+      "partnerName": "Dermacol",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 3,
+      "currentLoaded": 800,
+      "previousTotal": 3,
+      "currentTotal": 800,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 366,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:36.907Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 3→800"
+    },
+    {
+      "advertiserId": "7745362",
+      "partnerName": "Decoled /DE",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1194,
+      "currentLoaded": 1235,
+      "previousTotal": 1252,
+      "currentTotal": 1236,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 371,
+      "lastComplete": true,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:34.881Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 1194→1235"
+    },
+    {
+      "advertiserId": "7787127",
+      "partnerName": "Musclesupplements EU",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 4001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 1967,
+      "currentLoaded": 319,
+      "previousTotal": 4320,
+      "currentTotal": 4320,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 117,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:36:04.957Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "4001→1 | loaded 1967→319"
+    },
+    {
+      "advertiserId": "7793108",
+      "partnerName": "Veneti CZ/SK/HU",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 9001,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 2001,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 2723,
+      "currentLoaded": 2000,
+      "previousTotal": 33042,
+      "currentTotal": 86617,
+      "productsRemainingEstimate": 84617,
+      "completePassCount": 3,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:34:15.668Z",
+      "progressed": false,
+      "emptyApi": false,
+      "proofLine": "9001→2001 | loaded 2723→2000"
+    },
+    {
+      "advertiserId": "7859657",
+      "partnerName": "Jan Nowak EU",
+      "hasFeed": true,
+      "previousCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "nextCursor": {
+        "offset": 1,
+        "page": null,
+        "mode": "feed"
+      },
+      "previousLoaded": 810,
+      "currentLoaded": 811,
+      "previousTotal": 810,
+      "currentTotal": 811,
+      "productsRemainingEstimate": 0,
+      "completePassCount": 321,
+      "lastComplete": false,
+      "lastError": null,
+      "lastRunAt": "2026-12-19T14:37:02.606Z",
+      "progressed": true,
+      "emptyApi": false,
+      "proofLine": "1→1 | loaded 810→811"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "iu-cj-affiliate-phase3z-cumulative-coverage-v40",
+  "evidenceClass": "CURRENT_PRODUCTION",
+  "at": "2026-12-19T15:23:36.542Z",
+  "runId": "50498848696",
+  "snapshotId": "2026-12-19T14:40:53.983Z",
+  "sha": "4967f8f158cfe4995fad70838d38e80f0372b33f",
+  "source": "iu-affiliate-cj-refresh-coverage-v35.json#cumulative",
+  "everMatchedCount": 382190,
+  "lastPass": {
+    "at": "2026-12-19T14:40:53.983Z",
+    "runId": "50498848696",
+    "refreshMode": "productIds",
+    "publishedUnique": 212579,
+    "passMatchedUnique": 208490,
+    "passNotMatchedUnique": 4089,
+    "passCoveragePct": 98.08,
+    "cumulativeMatchedUnique": 209413,
+    "cumulativeNotMatchedUnique": 3166,
+    "cumulativeCoveragePct": 98.51,
+    "apiRequests": null,
+    "repeatedProducts": null,
+    "priceChanges": null,
+    "availabilityChanges": null,
+    "errors": null,
+    "staleHidden": null,
+    "recovered": 17060,
+    "measured": true,
+    "note": "Measured pass only — not a simulation or capacity estimate."
+  },
+  "horizons": {
+    "3h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 1.99,
+      "requiredHours": 3,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    },
+    "6h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 1.99,
+      "requiredHours": 6,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    },
+    "12h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 1.99,
+      "requiredHours": 12,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    },
+    "24h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 1.99,
+      "requiredHours": 24,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    },
+    "48h": {
+      "status": "PENDING_OBSERVATION",
+      "elapsedHours": 1.99,
+      "requiredHours": 48,
+      "note": "Wall-clock horizon not yet elapsed; not extrapolated."
+    }
+  },
+  "snapshotCount": 4,
+  "snapshots": [
+    {
+      "at": "2026-12-19T12:41:33.179Z",
+      "runId": "50487338020",
+      "refreshMode": "productIds",
+      "publishedUnique": 233408,
+      "passMatchedUnique": 211454,
+      "passNotMatchedUnique": 21954,
+      "passCoveragePct": 90.59,
+      "cumulativeMatchedUnique": 211454,
+      "cumulativeNotMatchedUnique": 21954,
+      "cumulativeCoveragePct": 90.59,
+      "priceChanges": null,
+      "availabilityChanges": null,
+      "errors": 0,
+      "measured": true
+    },
+    {
+      "at": "2026-12-19T12:41:30.979Z",
+      "runId": "50487338020",
+      "refreshMode": "productIds",
+      "publishedUnique": 233408,
+      "passMatchedUnique": 229086,
+      "passNotMatchedUnique": 4322,
+      "passCoveragePct": 98.15,
+      "cumulativeMatchedUnique": 229086,
+      "cumulativeNotMatchedUnique": 4322,
+      "cumulativeCoveragePct": 98.15,
+      "priceChanges": null,
+      "availabilityChanges": null,
+      "errors": null,
+      "measured": true
+    },
+    {
+      "at": "2026-12-19T14:40:56.384Z",
+      "runId": "50498848696",
+      "refreshMode": "productIds",
+      "publishedUnique": 212579,
+      "passMatchedUnique": 191430,
+      "passNotMatchedUnique": 21149,
+      "passCoveragePct": 90.05,
+      "cumulativeMatchedUnique": 196980,
+      "cumulativeNotMatchedUnique": 15599,
+      "cumulativeCoveragePct": 92.66,
+      "priceChanges": null,
+      "availabilityChanges": null,
+      "errors": 0,
+      "measured": true
+    },
+    {
+      "at": "2026-12-19T14:40:53.983Z",
+      "runId": "50498848696",
+      "refreshMode": "productIds",
+      "publishedUnique": 212579,
+      "passMatchedUnique": 208490,
+      "passNotMatchedUnique": 4089,
+      "passCoveragePct": 98.08,
+      "cumulativeMatchedUnique": 209413,
+      "cumulativeNotMatchedUnique": 3166,
+      "cumulativeCoveragePct": 98.51,
+      "priceChanges": null,
+      "availabilityChanges": null,
+      "errors": null,
+      "measured": true
+    }
+  ],
+  "note": "Horizons use wall-clock elapsed evidence only; never extrapolated."
+}
