@@ -635,14 +635,17 @@ export async function executeGrowthActivation(opts = {}) {
   const precheckFails = [];
   if (!generationId) precheckFails.push("missing_generationId");
   if (!/^[0-9a-f]{40}$/i.test(mainSha)) precheckFails.push("missing_mainSha");
-  if (opts.backupPlanReady === false) precheckFails.push("backup_not_ready");
-  if (opts.requiredCiPass === false) precheckFails.push("required_ci_failed");
-  if (opts.pagesPass === false) precheckFails.push("pages_failed");
-  if (opts.joinedRegistryPass === false) precheckFails.push("joined_registry_failed");
-  if (opts.czEligibilityPass === false) precheckFails.push("cz_eligibility_failed");
-  if (opts.paidPositionsPass === false) precheckFails.push("paid_positions_failed");
-  if (opts.stopMechanismPass === false) precheckFails.push("stop_mechanism_failed");
-  if (opts.rollbackReady === false) precheckFails.push("rollback_not_ready");
+  const closed = (value, code) => {
+    if (!dryRun ? value !== true : value === false) precheckFails.push(code);
+  };
+  closed(opts.backupPlanReady, "backup_not_ready");
+  closed(opts.requiredCiPass, "required_ci_failed");
+  closed(opts.pagesPass, "pages_failed");
+  closed(opts.joinedRegistryPass, "joined_registry_failed");
+  closed(opts.czEligibilityPass, "cz_eligibility_failed");
+  closed(opts.paidPositionsPass, "paid_positions_failed");
+  closed(opts.stopMechanismPass, "stop_mechanism_failed");
+  closed(opts.rollbackReady, "rollback_not_ready");
 
   if (precheckFails.length && (opts.requirePrechecks !== false || !dryRun)) {
     if (!dryRun || opts.requirePrechecks === true) {
