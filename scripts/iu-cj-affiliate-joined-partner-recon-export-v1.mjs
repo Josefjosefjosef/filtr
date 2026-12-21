@@ -631,7 +631,7 @@ export function buildEndedLongitudinalProof({ observedPrevious = [] } = {}) {
   const scenarios = [];
   const add = (name, ok, detail) => scenarios.push({ name, ok: ok === true, detail });
 
-  const d1 = buildJoinedEndedInventory({ registry: t1, offersPublic, previousRegistry: t0 });
+  const d1 = buildJoinedEndedInventory({ registry: t1, offersPublic, previousRegistry: t0, currentFetchComplete: true });
   add("T0->T1_joined_to_absent_is_ENDED", d1.lists.endedIds.join(",") === "1003" && d1.denominators.joined === 2 && d1.denominators.ended === 1, d1.denominators);
   const tr = classifyPartnerLifecycleTransition("joined", "ended");
   const rules = evaluatePartnerLifecyclePublicRules({ relationshipStatus: "ended" });

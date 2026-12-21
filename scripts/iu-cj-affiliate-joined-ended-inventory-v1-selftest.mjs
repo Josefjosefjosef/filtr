@@ -55,7 +55,9 @@ check("fixture_joined_ended_disjoint", inv.guards.joinedEndedDisjoint === true, 
 
 // 2) ENDED via previous-registry diff on a complete CJ fetch
 const prev = { partners: [mk(1, "joined"), mk(2, "joined"), mk(3, "joined"), mk(4, "joined"), mk(6, "joined")] };
-const diff = buildJoinedEndedInventory({ registry, offersPublic, previousRegistry: prev });
+const diff = buildJoinedEndedInventory({ registry, offersPublic, previousRegistry: prev, currentFetchComplete: true });
+const shrink = buildJoinedEndedInventory({ registry, offersPublic, previousRegistry: prev });
+check("shrink_without_explicit_complete_is_not_ended", shrink.lists.endedIds.join(",") === "5" && shrink.ended.diffSkippedReason === "joined_shrink_without_explicit_complete_fetch", shrink.ended);
 check("diff_ended_includes_6_and_5", diff.lists.endedIds.join(",") === "5,6", diff.lists.endedIds);
 check("diff_joined_stays_4", diff.denominators.joined === 4, diff.denominators);
 
@@ -73,6 +75,7 @@ check("diff_joined_stays_4", diff.denominators.joined === 4, diff.denominators);
       IU_CJ_REGISTRY_PATH: curPath,
       IU_CJ_OFFERS_PUBLIC_PATH: offPath,
       IU_CJ_PREVIOUS_REGISTRY_PATH: prevPath,
+      IU_CJ_CURRENT_FETCH_COMPLETE: "true",
     });
     check("env_prev_ended_diff_emitted", withPrev.lists.endedIds.join(",") === "5,6" && withPrev.ended.fromPreviousRegistryDiff === 1 && withPrev.ended.diffSkippedReason === null, withPrev.ended);
     check("env_prev_joined_ended_disjoint", withPrev.guards.joinedEndedDisjoint === true && withPrev.denominators.joined === 4, withPrev.denominators);
