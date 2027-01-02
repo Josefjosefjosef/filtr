@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "at": "2027-01-02T10:16:39.749Z",
+  "mode": "live_fetch_xml_paginated",
+  "websitePid": "101883843",
+  "publisherCidConfigured": true,
+  "patConfigured": true,
+  "secretNames": {
+    "pat": [
+      "CJ_API_PAT",
+      "IU_CJ_PAT",
+      "CJ_PERSONAL_ACCESS_TOKEN"
+    ],
+    "publisherCid": "IU_CJ_PUBLISHER_CID",
+    "websitePid": "IU_CJ_WEBSITE_PID"
+  },
+  "http": [
+    {
+      "kind": "advertiser_lookup_joined",
+      "page": 1,
+      "attempt": 1,
+      "status": 400,
+      "ok": false,
+      "networkError": false,
+      "authReason": "not_authorized",
+      "retryable": false
+    },
+    {
+      "kind": "link_search_coupon_joined",
+      "page": 1,
+      "attempt": 1,
+      "status": 400,
+      "ok": false,
+      "networkError": false,
+      "authReason": "api_error",
+      "retryable": false
+    },
+    {
+      "kind": "link_search_text_joined",
+      "page": 1,
+      "attempt": 1,
+      "status": 400,
+      "ok": false,
+      "networkError": false,
+      "authReason": "api_error",
+      "retryable": false
+    },
+    {
+      "kind": "link_search_probe_advertisers",
+      "page": 1,
+      "attempt": 1,
+      "status": 400,
+      "ok": false,
+      "networkError": false,
+      "authReason": "api_error",
+      "retryable": false
+    }
+  ],
+  "errors": [
+    "advertiser_lookup_lkg:http_400",
+    "link_search_coupon:http_400",
+    "link_search_text:http_400",
+    "link_search_lkg:coupon=http_400;text=http_400",
+    "link_search_probe:http_400"
+  ],
+  "note": "PAT never logged; fetch writes staging only (not public catalog). XML Accept + pagination.",
+  "priorStagingAdvertiserCount": 175,
+  "priorStagingLinkCount": 3904,
+  "advertiserSource": "prior_staging_lkg",
+  "incompleteStreams": [
+    "advertiser_lookup_lkg:http_400",
+    "link_search_coupon:http_400",
+    "link_search_text:http_400",
+    "link_search_lkg:coupon=http_400;text=http_400"
+  ],
+  "cjRelationshipStatusNote": "Advertiser Lookup failed; carried prior staging advertisers. ENDED inference stays blocked (fetchComplete=false).",
+  "advertiserLkgCarried": 175,
+  "linkSource": "prior_staging_lkg",
+  "linkTotalMatched": 3904,
+  "linkLkgCarried": 3904,
+  "fetchComplete": false,
+  "probeAdvertiserIds": [
+    "6466592",
+    "5578976",
+    "7804601",
+    "5725783"
+  ]
+}
